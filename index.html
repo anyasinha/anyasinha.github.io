@@ -4,7 +4,7 @@
 <head>
 	<title>Anya Sinha | Portfolio</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
@@ -224,492 +224,589 @@
 
 
 	/* =========================================================
-	   EDUCATION
+	   CASTLE HERO — a full-screen night sky above the whole page.
+	   The castle sits on clouds that melt into the pastel page.
+	   The castle doors are the Education doors.
 	   ========================================================= */
 
-	#education header.major {
-		text-align: center;
+	html {
+		scroll-behavior: smooth;
 	}
 
-	.education-note {
-		margin-top: -1.4em;
-
-		font-size: 1.05em;
-
-		font-weight: 400 !important;
-
-		letter-spacing: 0.03em;
-
-		opacity: 0;
-
-		transform: translateY(10px);
-
-		text-align: center;
+	/* the old page header is replaced by the hero's own nav */
+	body.has-castle #header {
+		display: none !important;
 	}
 
-	#education.visible .education-note {
-		animation:
-			education-note-reveal 0.8s ease-out 0.25s forwards;
+	/* first section no longer needs the big top gap */
+	body.has-castle #main > .inner > section:first-of-type {
+		padding-top: 3em !important;
 	}
 
-	@keyframes education-note-reveal {
-
-		from {
-			opacity: 0;
-			transform: translateY(10px);
+	/* wide screens: see-through sidebar that sticks while scrolling,
+	   so the page reads as one continuous canvas */
+	@media screen and (min-width: 1281px) {
+		body.has-castle #sidebar,
+		body.has-castle #sidebar > .inner,
+		body.has-castle #sidebar > .inner > section {
+			background: transparent !important;
 		}
-
-		to {
-			opacity: 1;
-			transform: translateY(0);
+		body.has-castle #sidebar {
+			border-right: 1px solid rgba(110, 60, 140, 0.1);
 		}
-
+		body.has-castle #sidebar > .inner {
+			position: sticky !important;
+			top: var(--sb-top, 0px) !important;
+		}
 	}
 
+	/* menu button: keep the icon centred (a global line-height rule was pushing it up) */
+	body.has-castle #sidebar .toggle {
+		line-height: 7.5em !important;
+	}
+	@media screen and (max-width: 1680px) {
+		body.has-castle #sidebar .toggle {
+			line-height: 6.25em !important;
+		}
+	}
 
-	/* =========================================================
-	   EDUCATION ARCHWAY / DOME
-	   ========================================================= */
+	/* smaller screens: the menu button floats over the night sky, so make it glassy there */
+	@media screen and (max-width: 1280px) {
+		body.has-castle.on-hero #sidebar .toggle::before {
+			color: #fff !important;
+		}
+		body.has-castle.on-hero #sidebar .toggle::after {
+			background: rgba(255, 255, 255, 0.14) !important;
+			border: 1px solid rgba(255, 255, 255, 0.3) !important;
+		}
+	}
 
-	.archway {
+	#castle-hero {
 		position: relative;
-
-		width: 100%;
-
-		max-width: 480px;
-
-		margin: 40px auto 0;
-
-		height: 300px;
-
-		border-radius:
-			180px 180px 14px 14px;
-
-		background:
-			linear-gradient(
-				180deg,
-				#f7c9e0 0%,
-				#e8a0c8 100%
-			);
-
-		padding: 14px;
-
-		box-shadow:
-			0 24px 50px rgba(
-				150,
-				60,
-				120,
-				0.22
-			);
-	}
-
-	.glow {
-		position: absolute;
-
-		inset: 14px;
-
-		border-radius:
-			170px 170px 6px 6px;
-
-		background:
-			radial-gradient(
-				ellipse at 50% 30%,
-				#fff3fa 0%,
-				#ffd3ec 35%,
-				#eaa8d6 70%,
-				transparent 100%
-			);
-
-		opacity: 0;
-
-		transition:
-			opacity 1s ease;
-
 		z-index: 1;
-
-		pointer-events: none;
-	}
-
-	.archway.open .glow {
-		opacity: 0.9;
-	}
-
-
-	/* =========================================================
-	   DOORS
-	   ========================================================= */
-
-	.doors {
-		position: absolute;
-
-		inset: 14px;
-
-		border-radius:
-			170px 170px 6px 6px;
-
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100svh;
 		overflow: hidden;
-
-		display: flex;
-
-		perspective: 900px;
-
-		z-index: 2;
+		background: linear-gradient(180deg,
+			#0d0a2b 0%,
+			#1b1146 28%,
+			#381c68 50%,
+			#74378c 68%,
+			#c468a6 84%,
+			#f0a8cf 100%);
 	}
 
-	.door {
-		position: relative;
-
-		width: 50%;
-
-		height: 100%;
-
-		background:
-			linear-gradient(
-				180deg,
-				#f0a8c6 0%,
-				#d97fae 100%
-			);
-
-		transition:
-			transform 1.2s
-			cubic-bezier(
-				0.6,
-				-0.1,
-				0.3,
-				1
-			);
-
-		transform-style: preserve-3d;
-
-		cursor: pointer;
-
-		display: flex;
-
-		align-items: flex-end;
-
-		justify-content: center;
-
-		padding-bottom: 24px;
-	}
-
-
-	/* =========================================================
-	   DOME-SHAPED DOOR PANELS
-	   ========================================================= */
-
-	.door::before {
-		content: '';
-
-		position: absolute;
-
-		left: 15px;
-		right: 15px;
-		top: 15px;
-		bottom: 15px;
-
-		border: 2px solid
-			rgba(
-				255,
-				255,
-				255,
-				0.38
-			) !important;
-
-		border-bottom: none;
-
-		border-radius:
-			150px 150px 0 0;
-
-		pointer-events: none;
-	}
-
-	.door::after {
-		content: '';
-
-		position: absolute;
-
-		left: 30px;
-		right: 30px;
-		top: 30px;
-		bottom: 15px;
-
-		border:
-			1.5px solid
-			rgba(
-				255,
-				255,
-				255,
-				0.24
-			) !important;
-
-		border-bottom: none;
-
-		border-radius:
-			120px 120px 0 0;
-
-		pointer-events: none;
-	}
-
-	.door-label {
-		position: relative;
-
-		z-index: 5;
-
-		font-family:
-			'Cormorant Garamond',
-			serif !important;
-
-		font-weight: 700 !important;
-
-		font-size: 1.65em !important;
-
+	#castle-hero,
+	#castle-hero * {
 		color: #fff !important;
-
-		letter-spacing: 0.05em;
+	}
+	#castle-hero a {
+		border-bottom: 0 !important;
+		text-decoration: none !important;
 	}
 
-	.door-left {
-		transform-origin: left center;
-
-		border-right:
-			1px solid
-			rgba(
-				150,
-				60,
-				110,
-				0.3
-			);
-	}
-
-	.door-right {
-		transform-origin: right center;
-
-		border-left:
-			1px solid
-			rgba(
-				150,
-				60,
-				110,
-				0.3
-			);
-	}
-
-	.door-left.opened {
-		transform:
-			rotateY(-112deg);
-	}
-
-	.door-right.opened {
-		transform:
-			rotateY(112deg);
-	}
-
-	.knob {
+	/* ---------- sky ---------- */
+	#castle-hero .sky {
 		position: absolute;
-
-		top: 50%;
-
-		width: 10px;
-
-		height: 10px;
-
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+	#skyCanvas {
+		position: absolute;
+		top: 0;
+		left: 0;
+		will-change: transform;
+	}
+	#castle-hero .moon {
+		position: absolute;
+		top: 13vh;
+		right: 7vw;
+		width: 54px;
+		height: 54px;
 		border-radius: 50%;
-
-		background: #fff3fa;
-
-		box-shadow:
-			0 0 6px #fff3fa;
-
-		transform:
-			translateY(-50%);
-
-		z-index: 6;
+		box-shadow: 13px 9px 0 0 #fff3cf;
+		filter: drop-shadow(0 0 16px rgba(255, 236, 190, 0.7));
+		will-change: transform;
 	}
 
-	.door-left .knob {
-		right: 14px;
+	/* ---------- nav ---------- */
+	#castle-hero .hero-nav {
+		position: relative;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		width: 100%;
+		max-width: 1480px;
+		margin: 0 auto;
+		padding: 28px 5vw 0;
+	}
+	#castle-hero .hero-name {
+		font-family: 'Cormorant Garamond', serif !important;
+		font-size: 1.55rem;
+		font-weight: 700;
+		letter-spacing: 0.01em;
+	}
+	#castle-hero .hero-links {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	#castle-hero .hero-links li {
+		margin: 0;
+		padding: 0;
+	}
+	#castle-hero .hero-links a {
+		font-size: 0.86rem;
+		font-weight: 500;
+		letter-spacing: 0.03em;
+		opacity: 0.78;
+		transition: opacity 0.2s ease;
+	}
+	#castle-hero .hero-links a:hover {
+		opacity: 1;
+	}
+	#castle-hero .hero-links .icon:before {
+		font-size: 1rem;
+	}
+	#castle-hero .hero-links .label {
+		display: none;
 	}
 
-	.door-right .knob {
-		left: 14px;
+	/* ---------- stage ---------- */
+	#castle-hero .hero-stage {
+		position: relative;
+		z-index: 3;
+		flex: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
+		max-width: 1480px;
+		margin: 0 auto;
+		padding: 0 5vw;
 	}
 
+	#castle-hero .hero-copy {
+		position: relative;
+		z-index: 4;
+		padding: 9vh 0 0;
+		will-change: transform, opacity;
+	}
+	#castle-hero .typing-container {
+		font-family: 'Cormorant Garamond', serif !important;
+		font-size: clamp(3rem, 6.4vw, 5.6rem) !important;
+		font-weight: 700 !important;
+		line-height: 1.02;
+		letter-spacing: -0.01em;
+		min-height: 1.05em;
+		border-right: 2px solid rgba(255, 255, 255, 0.9);
+		animation: caret-white 0.8s step-end infinite;
+	}
+	@keyframes caret-white {
+		50% { border-color: transparent; }
+	}
+	#castle-hero #metrics-text {
+		min-height: 1.6em;
+		margin: 14px 0 0;
+		font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+		font-weight: 300 !important;
+		letter-spacing: 0.04em;
+		color: #ecdcff !important;
+	}
+	#castle-hero .hero-role {
+		margin: 26px 0 0;
+		font-size: 0.92rem;
+		font-weight: 500;
+		opacity: 0.85;
+	}
+	#castle-hero .hero-role .dot {
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		margin-right: 10px;
+		border-radius: 50%;
+		background: #8dffc8;
+		box-shadow: 0 0 10px #8dffc8;
+		vertical-align: 1px;
+	}
+	#castle-hero .hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 30px;
+	}
+	#castle-hero .hero-btn {
+		display: inline-flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 26px;
+		border: 1.5px solid rgba(255, 255, 255, 0.85);
+		border-radius: 999px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		transition: transform 0.2s ease, background 0.2s ease;
+	}
+	#castle-hero .hero-btn:hover {
+		transform: translateY(-2px);
+		background: rgba(255, 255, 255, 0.12);
+	}
+	#castle-hero .hero-btn.solid {
+		background: #fff;
+		color: #34155a !important;
+	}
+	#castle-hero .hero-btn.solid:hover {
+		background: #fff;
+	}
+	#castle-hero .hero-btn:focus-visible,
+	#castle-hero .hero-links a:focus-visible,
+	#castle-hero .hero-name:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 4px;
+	}
+	#castle-hero .sky-tip {
+		margin: 22px 0 0;
+		font-size: 0.8rem;
+		letter-spacing: 0.02em;
+		opacity: 0.6;
+	}
 
-	/* =========================================================
-	   EDUCATION BUTTERFLIES
-	   ========================================================= */
-
-	.butterfly {
+	/* ---------- castle ---------- */
+	#castle-hero .kingdom {
+		position: relative;
+		z-index: 3;
+		align-self: end;
+		justify-self: center;
+		width: min(100%, 560px);
+		margin-top: 4vh;
+		margin-bottom: 1vh;
+		will-change: transform;
+	}
+	#castle-hero .halo {
 		position: absolute;
+		left: 4%;
+		right: 4%;
+		top: -6%;
+		height: 80%;
+		background: radial-gradient(closest-side at 50% 50%, rgba(255, 224, 244, 0.45) 0%, rgba(255, 190, 232, 0.14) 50%, transparent 100%);
+		pointer-events: none;
+	}
+	#castle-hero .castle-wrap {
+		position: relative;
+		container-type: inline-size;
+		aspect-ratio: 800 / 760;
+	}
+	#castle-hero .castle {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	#castle-hero svg text {
+		font-family: 'Inter', sans-serif !important;
+		font-weight: 600;
+	}
+	#castle-hero .win {
+		animation: win-glow 4.5s ease-in-out infinite;
+	}
+	@keyframes win-glow {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.7; }
+	}
+	#castle-hero .flag {
+		transform-box: fill-box;
+		transform-origin: left center;
+		animation: flag-wave 1.6s ease-in-out infinite alternate;
+	}
+	@keyframes flag-wave {
+		to { transform: skewY(8deg) scaleX(0.86); }
+	}
+	#castle-hero .finial-star {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: finial 3s ease-in-out infinite;
+	}
+	@keyframes finial {
+		50% { transform: scale(1.25) rotate(45deg); }
+	}
 
-		width: 16px;
-
-		height: 13px;
-
-		z-index: 10;
-
-		animation:
-			fly 9s ease-in-out infinite;
-
+	#castle-hero .glitter {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	#castle-hero .glint,
+	#castle-hero .spark {
+		position: absolute;
+		background: #fff;
+		clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+	}
+	#castle-hero .glint {
 		opacity: 0;
+		animation: glint 3.2s ease-in-out infinite;
+	}
+	@keyframes glint {
+		0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+		50% { opacity: 0.95; transform: scale(1) rotate(45deg); }
+	}
 
+	/* ---------- the Education doors ---------- */
+	#castle-hero .gate {
+		position: absolute;
+		left: 38%;
+		top: 54.47%;
+		z-index: 2;
+		width: 24%;
+		height: 31.71%;
+	}
+	#castle-hero .gate-glow {
+		position: absolute;
+		inset: 0;
+		border-radius: 50% 50% 0 0 / 39.8% 39.8% 0 0;
+		background: radial-gradient(ellipse at 50% 85%, #fffdf2 0%, #ffe6f4 40%, #ffb4dc 78%, #d27ab6 100%);
+		opacity: 0;
+		transition: opacity 0.6s ease, box-shadow 0.6s ease;
+	}
+	#castle-hero .gate:hover .gate-glow,
+	#castle-hero .gate:focus-within .gate-glow {
+		opacity: 0.75;
+	}
+	#castle-hero .gate.open .gate-glow {
+		opacity: 1;
+		box-shadow: 0 0 80px 28px rgba(255, 218, 242, 0.9);
+	}
+	#castle-hero .doors {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		overflow: hidden;
+		border-radius: 50% 50% 0 0 / 39.8% 39.8% 0 0;
+		perspective: 800px;
+	}
+	#castle-hero .door {
+		position: relative;
+		width: 50%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding-top: 34%;
+		background: linear-gradient(180deg, #f6abd0 0%, #e889bb 100%);
+		cursor: pointer;
+		outline: none;
+		transition: transform 1.1s cubic-bezier(0.6, -0.1, 0.3, 1), filter 0.3s ease;
+	}
+	#castle-hero .door::before {
+		content: '';
+		position: absolute;
+		inset: 14% 16% 7%;
+		border: 1.5px solid rgba(255, 255, 255, 0.5);
+		border-radius: 999px 999px 3px 3px;
+		pointer-events: none;
+	}
+	#castle-hero .door-left {
+		transform-origin: left center;
+		box-shadow: inset -1px 0 0 rgba(150, 40, 100, 0.35);
+	}
+	#castle-hero .door-right {
+		transform-origin: right center;
+	}
+	#castle-hero .gate:hover .door { filter: brightness(1.05); }
+	#castle-hero .gate:hover .door-left:not(.opened) { transform: rotateY(-22deg); }
+	#castle-hero .gate:hover .door-right:not(.opened) { transform: rotateY(22deg); }
+	#castle-hero .door-left.opened { transform: rotateY(-110deg); }
+	#castle-hero .door-right.opened { transform: rotateY(110deg); }
+	#castle-hero .door:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
+	#castle-hero .door-label {
+		position: relative;
+		z-index: 2;
+		font-family: 'Cormorant Garamond', serif !important;
+		font-weight: 700 !important;
+		font-size: 4.6cqi !important;
+		letter-spacing: 0.08em;
+		text-shadow: 0 1px 3px rgba(150, 40, 100, 0.35);
+	}
+	#castle-hero .knob {
+		position: absolute;
+		top: 52%;
+		width: 1.6cqi;
+		height: 1.6cqi;
+		border-radius: 50%;
+		background: #ffe9a8;
+		box-shadow: 0 0 8px #ffe9a8;
+	}
+	#castle-hero .door-left .knob { right: 9%; }
+	#castle-hero .door-right .knob { left: 9%; }
+
+	/* ---------- princess ---------- */
+	#castle-hero .princess {
+		position: absolute;
+		left: 16.5%;
+		bottom: 8.5%;
+		z-index: 5;
+		width: 10.5%;
+		cursor: pointer;
+		outline: none;
+	}
+	#castle-hero .princess-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		transform-origin: 50% 100%;
+		animation: bob 3.2s ease-in-out infinite;
+	}
+	#castle-hero .princess.twirl .princess-svg { animation: twirl 0.8s ease-in-out; }
+	#castle-hero .princess:focus-visible .princess-svg { filter: drop-shadow(0 0 6px #fff); }
+	@keyframes bob {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-3px); }
+	}
+	@keyframes twirl {
+		0%, 50%, 100% { transform: scaleX(1); }
+		25%, 75% { transform: scaleX(-1); }
+	}
+	#castle-hero .p-wave {
+		transform-box: view-box;
+		transform-origin: 70px 76px;
+		animation: p-wave 1.2s ease-in-out infinite alternate;
+	}
+	@keyframes p-wave {
+		from { transform: rotate(-6deg); }
+		to { transform: rotate(16deg); }
+	}
+	#castle-hero .p-eye {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: p-blink 4.5s infinite;
+	}
+	@keyframes p-blink {
+		0%, 94%, 100% { transform: scaleY(1); }
+		96% { transform: scaleY(0.1); }
+	}
+	#castle-hero .wand-star {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: wand 1.8s ease-in-out infinite;
+	}
+	@keyframes wand {
+		50% { transform: scale(1.3) rotate(25deg); }
+	}
+
+	/* ---------- clouds that melt into the page ---------- */
+	#castle-hero .clouds {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		z-index: 2;
+		width: 100%;
+		height: clamp(150px, 24vh, 260px);
+		overflow: visible;
 		pointer-events: none;
 	}
 
-	.butterfly .wing {
-		position: absolute;
-
-		top: 0;
-
-		width: 8px;
-
+	/* ---------- sparkles + wishes ---------- */
+	#castle-hero .spark {
+		z-index: 8;
+		width: 11px;
 		height: 11px;
-
-		border-radius:
-			60% 60% 60% 5%;
-
-		animation:
-			flap 0.35s
-			ease-in-out
-			infinite alternate;
+		margin: -5px 0 0 -5px;
+		background: var(--c, #fff);
+		pointer-events: none;
+		animation: spark-fly 0.9s ease-out forwards;
+	}
+	@keyframes spark-fly {
+		from { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+		to { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(180deg); opacity: 0; }
+	}
+	#castle-hero .wish-text {
+		position: absolute;
+		z-index: 8;
+		font-size: 0.8rem;
+		font-weight: 600;
+		white-space: nowrap;
+		pointer-events: none;
+		transform: translate(-50%, -50%);
+		animation: wish-rise 1.4s ease-out forwards;
+	}
+	@keyframes wish-rise {
+		from { opacity: 0; margin-top: 0; }
+		20% { opacity: 1; }
+		to { opacity: 0; margin-top: -40px; }
 	}
 
-	.butterfly .wing.left {
-		left: 0;
-
-		transform-origin:
-			right center;
-
-		background:
-			linear-gradient(
-				135deg,
-				#ffb6d9,
-				#d874ae
-			);
+	/* ---------- wide: words left, castle right ---------- */
+	@media screen and (min-width: 1000px) {
+		#castle-hero .hero-stage {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			align-items: end;
+		}
+		#castle-hero .hero-copy {
+			align-self: center;
+			padding: 0 0 14vh;
+		}
+		#castle-hero .kingdom {
+			justify-self: end;
+			width: min(100%, calc(76svh * 800 / 760), 820px);
+			margin-top: 0;
+		}
 	}
 
-	.butterfly .wing.right {
-		right: 0;
-
-		border-radius:
-			60% 60% 5% 60%;
-
-		transform-origin:
-			left center;
-
-		background:
-			linear-gradient(
-				225deg,
-				#f0a0d0,
-				#c862a0
-			);
+	/* ---------- menu-button sizes: keep the nav clear of it ---------- */
+	@media screen and (max-width: 1280px) {
+		#castle-hero .hero-nav {
+			justify-content: center;
+			padding-top: 30px;
+		}
+		#castle-hero .hero-links li:not(.social) {
+			display: none;
+		}
+		#castle-hero .hero-links {
+			position: absolute;
+			right: 5vw;
+			gap: 20px;
+		}
+	}
+	@media screen and (max-width: 736px) {
+		#castle-hero .hero-nav {
+			padding-top: 22px;
+		}
+		#castle-hero .hero-name {
+			font-size: 1.3rem;
+		}
+		#castle-hero .hero-copy {
+			padding-top: 7vh;
+		}
+		#castle-hero .moon {
+			top: 92px;
+			width: 38px;
+			height: 38px;
+			box-shadow: 9px 7px 0 0 #fff3cf;
+		}
+		#castle-hero .hero-btn {
+			height: 42px;
+			padding: 0 20px;
+			font-size: 0.82rem;
+		}
 	}
 
-	.butterfly.b2 .wing.left {
-		background:
-			linear-gradient(
-				135deg,
-				#e6b8ff,
-				#b878e0
-			);
-	}
-
-	.butterfly.b2 .wing.right {
-		background:
-			linear-gradient(
-				225deg,
-				#dca8f5,
-				#a866d4
-			);
-	}
-
-	.butterfly.b3 .wing.left {
-		background:
-			linear-gradient(
-				135deg,
-				#fff0b8,
-				#f5c96e
-			);
-	}
-
-	.butterfly.b3 .wing.right {
-		background:
-			linear-gradient(
-				225deg,
-				#ffe6a0,
-				#eeb85a
-			);
-	}
-
-	@keyframes flap {
-
-		from {
-			transform: scaleX(1);
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		#castle-hero *,
+		#castle-hero *::before,
+		#castle-hero *::after {
+			animation: none !important;
+			transition: none !important;
 		}
-
-		to {
-			transform: scaleX(0.35);
-		}
-
-	}
-
-	@keyframes fly {
-
-		0% {
-			opacity: 0;
-			transform:
-				translate(0, 0)
-				rotate(0deg);
-		}
-
-		10% {
-			opacity: 1;
-		}
-
-		30% {
-			transform:
-				translate(50px, -35px)
-				rotate(8deg);
-		}
-
-		50% {
-			transform:
-				translate(15px, -75px)
-				rotate(-6deg);
-		}
-
-		70% {
-			transform:
-				translate(-40px, -50px)
-				rotate(10deg);
-		}
-
-		90% {
-			opacity: 1;
-		}
-
-		100% {
-			opacity: 0;
-
-			transform:
-				translate(-15px, -110px)
-				rotate(-4deg);
-		}
-
-	}
-
-	.door-hint {
-		text-align: center;
-
-		margin-top: 20px;
-
-		font-size: 0.9em !important;
-
-		font-weight: 400 !important;
-
-		letter-spacing: 0.02em;
-
-		opacity: 0.75;
 	}
 
 
@@ -958,6 +1055,12 @@
 		opacity: 0.48;
 
 		border: none !important;
+	}
+
+
+	@keyframes flap {
+		from { transform: scaleX(1); }
+		to { transform: scaleX(0.35); }
 	}
 
 
@@ -1719,7 +1822,268 @@
 
 </head>
 
-<body class="is-preload">
+<body class="is-preload has-castle">
+
+<!-- =========================================================
+     CASTLE HERO — full-screen night sky above the page.
+     The castle doors are the Education doors.
+     ========================================================= -->
+
+<div id="castle-hero" role="banner">
+
+	<div class="sky" aria-hidden="true">
+		<canvas id="skyCanvas"></canvas>
+		<div class="moon" id="moon"></div>
+	</div>
+
+
+	<!-- Top navigation -->
+
+	<nav class="hero-nav" aria-label="Main">
+
+		<a href="index.html" class="hero-name">Anya Sinha</a>
+
+		<ul class="hero-links">
+			<li><a href="#experience">Experience</a></li>
+			<li><a href="projects.html">Projects</a></li>
+			<li><a href="certifications.html">Certifications</a></li>
+			<li><a href="resume.pdf" target="_blank">Resume</a></li>
+			<li class="social"><a href="https://www.linkedin.com/in/ananya-sinha-992536299/" target="_blank" class="icon brands fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+			<li class="social"><a href="https://github.com/anyasinha" target="_blank" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
+		</ul>
+
+	</nav>
+
+
+	<div class="hero-stage">
+
+		<!-- Name, tagline, role, buttons -->
+
+		<div class="hero-copy" id="heroCopy">
+
+			<div
+				class="typing-container"
+				id="typing-text"
+			></div>
+
+			<p id="metrics-text"></p>
+
+			<!-- ✏️ EDIT: current role -->
+			<p class="hero-role">
+				<span class="dot"></span>Currently a Data Analyst Intern @ Paperless Trail Inc.
+			</p>
+
+			<div class="hero-actions">
+				<a href="#experience" class="hero-btn solid">View work</a>
+				<a href="certifications.html" class="hero-btn">See certifications</a>
+			</div>
+
+			<p class="sky-tip">
+				Open the castle doors to see my education &nbsp;·&nbsp; Tap the sky to make a wish
+			</p>
+
+		</div>
+
+
+		<!-- Castle -->
+
+		<div class="kingdom" id="kingdom">
+
+			<div class="halo" aria-hidden="true"></div>
+
+			<div class="castle-wrap">
+
+				<svg class="castle" viewBox="0 -40 800 760" aria-hidden="true">
+					<defs>
+						<linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#fff8fc"/>
+							<stop offset="0.55" stop-color="#fde1ef"/>
+							<stop offset="1" stop-color="#eebbd7"/>
+						</linearGradient>
+						<linearGradient id="backGrad" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#fbe9f5"/>
+							<stop offset="0.55" stop-color="#f0cbe4"/>
+							<stop offset="1" stop-color="#dcadd0"/>
+						</linearGradient>
+						<linearGradient id="keepGrad" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#fff4fa"/>
+							<stop offset="1" stop-color="#f6d2e6"/>
+						</linearGradient>
+						<radialGradient id="winGlow">
+							<stop offset="0" stop-color="#fffbe6"/>
+							<stop offset="1" stop-color="#ffcf78"/>
+						</radialGradient>
+						<filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+							<feGaussianBlur stdDeviation="5" result="b"/>
+							<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+						</filter>
+						<path id="archText" d="M301 470 A99 99 0 0 1 499 470"/>
+					</defs>
+
+					<!-- back towers -->
+					<rect x="268" y="228" width="54" height="140" fill="url(#backGrad)"/>
+					<polygon points="254,232 295,70 295,232" fill="#f8a5cd"/>
+					<polygon points="295,70 336,232 295,232" fill="#da74ab"/>
+					<rect x="252" y="225" width="86" height="9" rx="4.5" fill="#fff6fb"/>
+					<line x1="295" y1="72" x2="295" y2="54" stroke="#ffd98a" stroke-width="2"/>
+					<circle cx="295" cy="51" r="4" fill="#ffd98a"/>
+					<path class="win" d="M286 300 v-26 a9 9 0 0 1 18 0 v26 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-1.2s"/>
+
+					<rect x="478" y="228" width="54" height="140" fill="url(#backGrad)"/>
+					<polygon points="464,232 505,70 505,232" fill="#f8a5cd"/>
+					<polygon points="505,70 546,232 505,232" fill="#da74ab"/>
+					<rect x="462" y="225" width="86" height="9" rx="4.5" fill="#fff6fb"/>
+					<line x1="505" y1="72" x2="505" y2="54" stroke="#ffd98a" stroke-width="2"/>
+					<circle cx="505" cy="51" r="4" fill="#ffd98a"/>
+					<path class="win" d="M496 300 v-26 a9 9 0 0 1 18 0 v26 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-2.6s"/>
+
+					<!-- central tower -->
+					<rect x="345" y="178" width="110" height="180" fill="url(#towerGrad)"/>
+					<polygon points="331,182 400,-2 400,182" fill="#f593c4"/>
+					<polygon points="400,-2 469,182 400,182" fill="#cf609d"/>
+					<rect x="329" y="175" width="142" height="10" rx="5" fill="#fff6fb"/>
+					<line x1="400" y1="0" x2="400" y2="-18" stroke="#ffd98a" stroke-width="2.2"/>
+					<path class="finial-star" d="M400 -40 Q402 -30 412 -28 Q402 -26 400 -16 Q398 -26 388 -28 Q398 -30 400 -40 Z" fill="#ffe08a"/>
+					<circle cx="400" cy="252" r="31" fill="#fff6fb"/>
+					<circle class="win" cx="400" cy="252" r="26" fill="url(#winGlow)" filter="url(#softGlow)"/>
+					<path d="M400 238 Q402 250 414 252 Q402 254 400 266 Q398 254 386 252 Q398 250 400 238 Z" fill="#fff" opacity="0.85"/>
+
+					<!-- main keep -->
+					<rect x="225" y="330" width="350" height="285" fill="url(#keepGrad)"/>
+					<g fill="url(#keepGrad)">
+						<rect x="229" y="312" width="26" height="24" rx="6"/>
+						<rect x="269" y="312" width="26" height="24" rx="6"/>
+						<rect x="309" y="312" width="26" height="24" rx="6"/>
+						<rect x="349" y="312" width="26" height="24" rx="6"/>
+						<rect x="389" y="312" width="26" height="24" rx="6"/>
+						<rect x="429" y="312" width="26" height="24" rx="6"/>
+						<rect x="469" y="312" width="26" height="24" rx="6"/>
+						<rect x="509" y="312" width="26" height="24" rx="6"/>
+						<rect x="549" y="312" width="26" height="24" rx="6"/>
+					</g>
+					<rect x="225" y="330" width="350" height="7" fill="#eec3dc" opacity="0.6"/>
+					<path class="win" d="M262 470 v-30 a8 8 0 0 1 16 0 v30 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-0.6s"/>
+					<path class="win" d="M522 470 v-30 a8 8 0 0 1 16 0 v30 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-3.1s"/>
+
+					<!-- front towers -->
+					<rect x="150" y="298" width="100" height="317" fill="url(#towerGrad)"/>
+					<polygon points="134,302 200,128 200,302" fill="#cfa8f3"/>
+					<polygon points="200,128 266,302 200,302" fill="#a177dc"/>
+					<rect x="132" y="295" width="136" height="11" rx="5.5" fill="#fff6fb"/>
+					<rect x="150" y="306" width="100" height="6" fill="#eab8d6" opacity="0.6"/>
+					<line x1="200" y1="130" x2="200" y2="98" stroke="#fff6fb" stroke-width="2.2"/>
+					<path class="flag" d="M200 99 q14 3 26 0 q-7 7 0 14 q-12 -3 -26 0z" fill="#ff8cc6"/>
+					<path class="win" d="M188 430 v-40 a12 12 0 0 1 24 0 v40 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-1.8s"/>
+					<circle class="win" cx="200" cy="490" r="9" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-0.9s"/>
+
+					<rect x="550" y="298" width="100" height="317" fill="url(#towerGrad)"/>
+					<polygon points="534,302 600,128 600,302" fill="#cfa8f3"/>
+					<polygon points="600,128 666,302 600,302" fill="#a177dc"/>
+					<rect x="532" y="295" width="136" height="11" rx="5.5" fill="#fff6fb"/>
+					<rect x="550" y="306" width="100" height="6" fill="#eab8d6" opacity="0.6"/>
+					<line x1="600" y1="130" x2="600" y2="98" stroke="#fff6fb" stroke-width="2.2"/>
+					<path class="flag" d="M600 99 q14 3 26 0 q-7 7 0 14 q-12 -3 -26 0z" fill="#ff8cc6" style="animation-delay:-0.8s"/>
+					<path class="win" d="M588 430 v-40 a12 12 0 0 1 24 0 v40 z" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-2.2s"/>
+					<circle class="win" cx="600" cy="490" r="9" fill="url(#winGlow)" filter="url(#softGlow)" style="animation-delay:-3.4s"/>
+
+					<!-- gate frame with "Education" along the arch -->
+					<path d="M290 615 V470 A110 110 0 0 1 510 470 V615 Z" fill="#fff6fb"/>
+					<text font-size="13" fill="#cf6aa3" letter-spacing="4">
+						<textPath href="#archText" startOffset="50%" text-anchor="middle">EDUCATION</textPath>
+					</text>
+					<path d="M304 615 V470 A96 96 0 0 1 496 470 V615 Z" fill="#4d1f63"/>
+
+					<!-- cloud the castle sits on -->
+					<g fill="#f6d2ea">
+						<circle cx="180" cy="628" r="40"/><circle cx="125" cy="638" r="34"/><circle cx="238" cy="634" r="30"/>
+						<circle cx="620" cy="628" r="40"/><circle cx="675" cy="638" r="34"/><circle cx="562" cy="634" r="30"/>
+					</g>
+					<ellipse cx="400" cy="656" rx="320" ry="26" fill="#f9ecf9"/>
+					<g fill="#f9ecf9">
+						<circle cx="150" cy="642" r="44"/><circle cx="208" cy="652" r="38"/><circle cx="96" cy="656" r="32"/>
+						<circle cx="650" cy="642" r="44"/><circle cx="592" cy="652" r="38"/><circle cx="704" cy="656" r="32"/>
+					</g>
+
+					<!-- steps -->
+					<rect x="300" y="612" width="200" height="9" rx="3" fill="#fde6f1"/>
+					<rect x="286" y="620" width="228" height="9" rx="3" fill="#f6d0e4"/>
+					<rect x="272" y="628" width="256" height="9" rx="3" fill="#efbfda"/>
+				</svg>
+
+				<div class="glitter" id="glitter" aria-hidden="true"></div>
+
+
+				<!-- EDUCATION DOORS (click to open → education.html) -->
+
+				<div class="gate" id="archway">
+
+					<div class="gate-glow glow"></div>
+
+					<div class="doors">
+
+						<div class="door door-left" id="doorLeft" role="button" tabindex="0" aria-label="Open my education page (AIM)">
+							<span class="knob"></span>
+							<span class="door-label">AIM</span>
+						</div>
+
+						<div class="door door-right" id="doorRight" role="button" tabindex="0" aria-label="Open my education page (UH)">
+							<span class="knob"></span>
+							<span class="door-label">UH</span>
+						</div>
+
+					</div>
+
+				</div>
+
+
+				<!-- Princess (click her to twirl) -->
+
+				<div class="princess" id="princess" role="button" tabindex="0" aria-label="Make the princess twirl">
+
+					<svg class="princess-svg" viewBox="0 0 120 196" aria-hidden="true">
+						<defs>
+							<linearGradient id="gownGrad" x1="0" y1="0" x2="0" y2="1">
+								<stop offset="0" stop-color="#ffc6e3"/>
+								<stop offset="1" stop-color="#ff86bf"/>
+							</linearGradient>
+						</defs>
+						<path d="M36 50 C34 28 46 22 60 22 C74 22 86 28 84 50 L88 94 Q60 102 32 94 Z" fill="#3b2340"/>
+						<path d="M60 80 C42 94 32 130 14 182 Q60 194 106 182 C88 130 78 94 60 80 Z" fill="url(#gownGrad)"/>
+						<path d="M50 72 H70 L74 90 H46 Z" fill="#ff8cc6"/>
+						<line x1="50" y1="76" x2="38" y2="104" stroke="#ffd8c4" stroke-width="7" stroke-linecap="round"/>
+						<line x1="37" y1="104" x2="25" y2="76" stroke="#f6c445" stroke-width="2.5" stroke-linecap="round"/>
+						<path class="wand-star" d="M25 64 L27.6 70.6 L34.6 71 L29.2 75.4 L31 82.2 L25 78.4 L19 82.2 L20.8 75.4 L15.4 71 L22.4 70.6 Z" fill="#ffe066"/>
+						<g class="p-wave">
+							<line x1="70" y1="76" x2="88" y2="54" stroke="#ffd8c4" stroke-width="7" stroke-linecap="round"/>
+							<circle cx="89" cy="51" r="4.2" fill="#ffd8c4"/>
+						</g>
+						<rect x="55" y="66" width="10" height="9" fill="#ffd8c4"/>
+						<circle cx="60" cy="50" r="22" fill="#ffd8c4"/>
+						<path d="M38 48 C39 30 52 25 60 29 C67 25 81 30 82 48 C74 38 66 36 60 41 C54 36 46 38 38 48 Z" fill="#3b2340"/>
+						<ellipse class="p-eye" cx="52" cy="54" rx="3" ry="4" fill="#2b1636"/>
+						<ellipse class="p-eye" cx="68" cy="54" rx="3" ry="4" fill="#2b1636"/>
+						<circle cx="53" cy="52.5" r="1" fill="#fff"/><circle cx="69" cy="52.5" r="1" fill="#fff"/>
+						<circle cx="46" cy="61" r="3.6" fill="#ff9ccc" opacity="0.7"/><circle cx="74" cy="61" r="3.6" fill="#ff9ccc" opacity="0.7"/>
+						<path d="M55 62 q5 5 10 0" stroke="#b04a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
+						<path d="M47 31 L50 20 L55 27 L60 16 L65 27 L70 20 L73 31 Z" fill="#ffd54f"/>
+						<circle cx="60" cy="24" r="2.6" fill="#ff5fa8"/>
+					</svg>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+
+	<!-- Clouds that melt into the page -->
+	<svg class="clouds" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="cloudFront" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="300"><stop offset="0" stop-color="#fdeef7"/><stop offset="0.55" stop-color="#f6eefd"/><stop offset="1" stop-color="#f3edff"/></linearGradient></defs><g fill="#e7a6d5" opacity="0.9"><circle cx="-60" cy="127" r="85"/><circle cx="61" cy="144" r="73"/><circle cx="169" cy="143" r="73"/><circle cx="261" cy="123" r="90"/><circle cx="355" cy="157" r="89"/><circle cx="451" cy="148" r="80"/><circle cx="586" cy="138" r="96"/><circle cx="723" cy="159" r="72"/><circle cx="827" cy="125" r="76"/><circle cx="932" cy="128" r="107"/><circle cx="1050" cy="137" r="99"/><circle cx="1166" cy="123" r="73"/><circle cx="1266" cy="139" r="101"/><circle cx="1371" cy="140" r="96"/><circle cx="1476" cy="151" r="106"/><circle cx="1577" cy="144" r="96"/><rect x="-100" y="160" width="1800" height="160"/></g><g fill="#f5c8e4"><circle cx="-60" cy="184" r="81"/><circle cx="60" cy="188" r="59"/><circle cx="170" cy="190" r="60"/><circle cx="251" cy="198" r="78"/><circle cx="354" cy="184" r="86"/><circle cx="462" cy="192" r="76"/><circle cx="560" cy="203" r="84"/><circle cx="658" cy="177" r="78"/><circle cx="766" cy="205" r="78"/><circle cx="880" cy="187" r="65"/><circle cx="987" cy="189" r="56"/><circle cx="1072" cy="177" r="59"/><circle cx="1183" cy="182" r="60"/><circle cx="1279" cy="177" r="85"/><circle cx="1376" cy="202" r="74"/><circle cx="1489" cy="183" r="85"/><circle cx="1585" cy="202" r="68"/><rect x="-100" y="200" width="1800" height="120"/></g><g fill="url(#cloudFront)"><circle cx="-60" cy="229" r="50"/><circle cx="20" cy="237" r="53"/><circle cx="114" cy="225" r="54"/><circle cx="201" cy="239" r="57"/><circle cx="308" cy="238" r="68"/><circle cx="403" cy="226" r="67"/><circle cx="508" cy="247" r="71"/><circle cx="610" cy="235" r="58"/><circle cx="685" cy="227" r="66"/><circle cx="759" cy="229" r="52"/><circle cx="843" cy="225" r="47"/><circle cx="920" cy="234" r="48"/><circle cx="992" cy="240" r="74"/><circle cx="1069" cy="234" r="53"/><circle cx="1154" cy="246" r="49"/><circle cx="1263" cy="237" r="60"/><circle cx="1338" cy="234" r="48"/><circle cx="1419" cy="229" r="72"/><circle cx="1491" cy="238" r="76"/><circle cx="1568" cy="226" r="63"/><circle cx="1660" cy="247" r="77"/><rect x="-100" y="245" width="1800" height="75"/></g></svg>
+
+</div>
+
+
 
 <div id="wrapper">
 
@@ -1771,213 +2135,6 @@
 				</ul>
 
 			</header>
-
-
-
-			<!-- =================================================
-			     HERO
-			     ================================================= -->
-
-			<section
-				id="banner"
-				class="visible"
-			>
-
-				<div
-					class="content"
-					style="width: 100%;"
-				>
-
-					<header>
-
-						<div class="hero-title-wrapper">
-
-							<div>
-
-								<div
-									class="typing-container"
-									id="typing-text"
-								></div>
-
-								<p id="metrics-text"></p>
-
-							</div>
-
-							<span class="status-badge">
-								Currently a Data Analyst Intern @ Paperless Trail Inc.
-							</span>
-
-						</div>
-
-					</header>
-
-
-					<ul
-						class="actions"
-						style="margin-top: 25px;"
-					>
-
-						<li>
-							<a
-								href="#experience"
-								class="button big primary"
-							>
-								View Work
-							</a>
-						</li>
-
-						<li>
-							<a
-								href="certifications.html"
-								class="button big"
-							>
-								See Certifications
-							</a>
-						</li>
-
-					</ul>
-
-				</div>
-
-			</section>
-
-
-
-			<!-- =================================================
-			     EDUCATION
-			     ================================================= -->
-
-			<section id="education">
-
-				<header class="major">
-
-					<h2>
-						Education
-					</h2>
-
-					<p class="education-note">
-						Pursuing a double degree
-					</p>
-
-				</header>
-
-
-
-				<div
-					class="archway"
-					id="archway"
-				>
-
-					<div class="doors">
-
-						<div
-							class="door door-left"
-							id="doorLeft"
-						>
-
-							<div class="knob"></div>
-
-							<span class="door-label">
-								AIM
-							</span>
-
-						</div>
-
-
-						<div
-							class="door door-right"
-							id="doorRight"
-						>
-
-							<div class="knob"></div>
-
-							<span class="door-label">
-								UH
-							</span>
-
-						</div>
-
-					</div>
-
-
-					<div class="glow"></div>
-
-
-
-					<!-- Butterflies -->
-
-					<div
-						class="butterfly"
-						style="
-							left: 15%;
-							top: 55%;
-							animation-delay: 0.5s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="butterfly b2"
-						style="
-							left: 75%;
-							top: 60%;
-							animation-delay: 3s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="butterfly b3"
-						style="
-							left: 45%;
-							top: 70%;
-							animation-delay: 5.5s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="butterfly b2"
-						style="
-							left: 8%;
-							top: 32%;
-							animation-delay: 7s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="butterfly b3"
-						style="
-							right: 8%;
-							top: 38%;
-							animation-delay: 2s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-				</div>
-
-
-				<p class="door-hint">
-					click a door to step into my education
-				</p>
-
-			</section>
 
 
 
@@ -3422,6 +3579,253 @@
 	);
 
 </script>
+
+<!-- =========================================================
+     CASTLE HERO — stars, wishes, parallax, sidebar fixes
+     ========================================================= -->
+
+<script>
+(function () {
+	var hero = document.getElementById('castle-hero');
+	if (!hero) return;
+
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var canvas = document.getElementById('skyCanvas');
+	var ctx = canvas.getContext('2d');
+	var moon = document.getElementById('moon');
+	var kingdom = document.getElementById('kingdom');
+	var heroCopy = document.getElementById('heroCopy');
+	var princess = document.getElementById('princess');
+	var glitter = document.getElementById('glitter');
+	var sidebarInner = document.querySelector('#sidebar > .inner');
+
+	/* ---------- night sky ---------- */
+	var W = 0, H = 0, stars = [], shooters = [], visible = true;
+	var starColors = ['#ffffff', '#ffe6f4', '#fff4c8'];
+
+	function resize() {
+		var dpr = Math.min(window.devicePixelRatio || 1, 2);
+		W = hero.clientWidth;
+		H = hero.clientHeight;
+		canvas.width = W * dpr;
+		canvas.height = H * dpr;
+		canvas.style.width = W + 'px';
+		canvas.style.height = H + 'px';
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		stars = [];
+		var n = Math.round(W * H / 2400);
+		for (var i = 0; i < n; i++) {
+			var y = Math.random() * H * 0.72;
+			stars.push({
+				x: Math.random() * W,
+				y: y,
+				fade: 1 - y / (H * 0.8),
+				r: Math.random() * 1.1 + 0.3,
+				p: Math.random() * 6.28,
+				s: 0.006 + Math.random() * 0.025,
+				big: Math.random() < 0.035,
+				c: starColors[Math.floor(Math.random() * starColors.length)]
+			});
+		}
+		if (reduceMotion) draw();
+		if (sidebarInner) {
+			var top = Math.min(0, window.innerHeight - sidebarInner.offsetHeight - 30);
+			document.body.style.setProperty('--sb-top', top + 'px');
+		}
+	}
+
+	function sparkleStar(x, y, r, alpha, color) {
+		ctx.save();
+		ctx.translate(x, y);
+		ctx.globalAlpha = alpha;
+		ctx.fillStyle = color;
+		ctx.beginPath();
+		ctx.moveTo(0, -r);
+		ctx.quadraticCurveTo(0, 0, r, 0);
+		ctx.quadraticCurveTo(0, 0, 0, r);
+		ctx.quadraticCurveTo(0, 0, -r, 0);
+		ctx.quadraticCurveTo(0, 0, 0, -r);
+		ctx.fill();
+		ctx.restore();
+	}
+
+	function addShooter(x, y, isWish) {
+		var dir = Math.random() < 0.5 ? -1 : 1;
+		shooters.push({
+			x: x, y: y,
+			vx: dir * (6 + Math.random() * 4),
+			vy: 2.5 + Math.random() * 2,
+			life: 0,
+			max: isWish ? 70 : 55,
+			len: isWish ? 160 : 110
+		});
+	}
+
+	function draw() {
+		ctx.clearRect(0, 0, W, H);
+		stars.forEach(function (s) {
+			s.p += s.s;
+			var a = (0.3 + 0.7 * Math.abs(Math.sin(s.p))) * Math.max(0.12, s.fade);
+			if (s.big) {
+				sparkleStar(s.x, s.y, s.r * 3.6, a, s.c);
+			} else {
+				ctx.globalAlpha = a;
+				ctx.fillStyle = s.c;
+				ctx.beginPath();
+				ctx.arc(s.x, s.y, s.r, 0, 6.283);
+				ctx.fill();
+			}
+		});
+		shooters.forEach(function (sh) {
+			sh.life++;
+			sh.x += sh.vx;
+			sh.y += sh.vy;
+			var t = sh.life / sh.max;
+			var alpha = t < 0.1 ? t * 10 : 1 - (t - 0.1) / 0.9;
+			var speed = Math.hypot(sh.vx, sh.vy);
+			var tx = sh.x - sh.vx / speed * sh.len;
+			var ty = sh.y - sh.vy / speed * sh.len;
+			var g = ctx.createLinearGradient(tx, ty, sh.x, sh.y);
+			g.addColorStop(0, 'rgba(255,190,230,0)');
+			g.addColorStop(1, 'rgba(255,255,255,' + alpha + ')');
+			ctx.globalAlpha = 1;
+			ctx.strokeStyle = g;
+			ctx.lineWidth = 2;
+			ctx.lineCap = 'round';
+			ctx.beginPath();
+			ctx.moveTo(tx, ty);
+			ctx.lineTo(sh.x, sh.y);
+			ctx.stroke();
+			sparkleStar(sh.x, sh.y, 5, alpha, '#ffffff');
+		});
+		shooters = shooters.filter(function (sh) { return sh.life < sh.max; });
+		ctx.globalAlpha = 1;
+	}
+
+	function loop() {
+		if (visible) {
+			if (Math.random() < 0.005) addShooter(Math.random() * W, Math.random() * H * 0.3, false);
+			draw();
+		}
+		requestAnimationFrame(loop);
+	}
+
+	resize();
+	if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+	window.addEventListener('resize', resize);
+
+	if (!reduceMotion) {
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				visible = entries[0].isIntersecting;
+			}).observe(hero);
+		}
+		loop();
+	}
+
+	/* ---------- a few glints on the castle ---------- */
+	for (var i = 0; i < 12; i++) {
+		var gl = document.createElement('span');
+		gl.className = 'glint';
+		var size = 7 + Math.random() * 7;
+		gl.style.width = size + 'px';
+		gl.style.height = size + 'px';
+		gl.style.left = (18 + Math.random() * 64) + '%';
+		gl.style.top = (6 + Math.random() * 62) + '%';
+		gl.style.animationDelay = (-Math.random() * 3) + 's';
+		gl.style.animationDuration = (2.6 + Math.random() * 2) + 's';
+		glitter.appendChild(gl);
+	}
+
+	/* ---------- sparkle bursts ---------- */
+	var burstColors = ['#ffffff', '#ffd1ec', '#ffe58a', '#d9b8ff'];
+	function burst(x, y, count) {
+		if (reduceMotion) return;
+		for (var i = 0; i < count; i++) {
+			var s = document.createElement('span');
+			s.className = 'spark';
+			var ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 55;
+			s.style.left = x + 'px';
+			s.style.top = y + 'px';
+			s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+			s.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+			s.style.setProperty('--c', burstColors[i % burstColors.length]);
+			hero.appendChild(s);
+			setTimeout(function (el) { el.remove(); }, 950, s);
+		}
+	}
+	function centerOf(el) {
+		var h = hero.getBoundingClientRect(), r = el.getBoundingClientRect();
+		return { x: r.left - h.left + r.width / 2, y: r.top - h.top + r.height / 2 };
+	}
+
+	/* ---------- princess twirls ---------- */
+	function twirl() {
+		princess.classList.remove('twirl');
+		void princess.offsetWidth;
+		princess.classList.add('twirl');
+		var c = centerOf(princess);
+		burst(c.x, c.y - 10, 14);
+	}
+	princess.addEventListener('click', function (e) { e.stopPropagation(); twirl(); });
+	princess.addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); twirl(); }
+	});
+
+	/* ---------- castle doors: sparkles + keyboard ---------- */
+	['doorLeft', 'doorRight'].forEach(function (id) {
+		var door = document.getElementById(id);
+		door.addEventListener('click', function (e) {
+			e.stopPropagation();
+			var c = centerOf(document.getElementById('archway'));
+			burst(c.x, c.y, 26);
+		});
+		door.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); door.click(); }
+		});
+	});
+
+	/* ---------- tap the sky to make a wish ---------- */
+	var wishes = 0;
+	hero.addEventListener('click', function (e) {
+		if (e.target.closest('a, .door, .princess, .hero-nav')) return;
+		var h = hero.getBoundingClientRect();
+		var x = e.clientX - h.left, y = e.clientY - h.top;
+		if (y > H * 0.78) return;
+		addShooter(x, y, true);
+		if (reduceMotion) draw();
+		burst(x, y, 10);
+		wishes++;
+		var t = document.createElement('span');
+		t.className = 'wish-text';
+		t.textContent = 'wish #' + wishes + ' ✦';
+		t.style.left = x + 'px';
+		t.style.top = y + 'px';
+		hero.appendChild(t);
+		setTimeout(function () { t.remove(); }, 1500);
+	});
+
+	/* ---------- scroll: layers drift, menu button adapts ---------- */
+	var ticking = false;
+	function onScroll() {
+		ticking = false;
+		var y = Math.max(0, window.scrollY || window.pageYOffset);
+		var h = hero.offsetHeight || 1;
+		document.body.classList.toggle('on-hero', y < h - 70);
+		if (reduceMotion || y > h * 1.1) return;
+		canvas.style.transform = 'translateY(' + (y * 0.45) + 'px)';
+		moon.style.transform = 'translateY(' + (y * 0.55) + 'px)';
+		kingdom.style.transform = 'translateY(' + Math.min(y * 0.1, 40) + 'px)';
+		heroCopy.style.transform = 'translateY(' + (y * 0.3) + 'px)';
+		heroCopy.style.opacity = Math.max(0, 1 - y / (h * 0.6));
+	}
+	window.addEventListener('scroll', function () {
+		if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+	}, { passive: true });
+	onScroll();
+})();
+</script>
+
 
 </body>
 </html>
