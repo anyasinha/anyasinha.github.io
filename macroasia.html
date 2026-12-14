@@ -1,367 +1,844 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
-	<title>MacroAsia Corporation | Anya Sinha</title>
+	<title>Data Cleaning Intern · MacroAsia | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 	<style>
-		*, body, p, li, a { font-family: 'Inter', sans-serif !important; color: #000 !important; }
-		h1, h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 700 !important; }
-		p, li { line-height: 1.8 !important; }
+		/* =========================================================
+		   MACROASIA — the page is a spreadsheet workbook.
+		   Sheets: Overview · Cleaning · Skills (tabs at the bottom).
+		   ========================================================= */
+
+		:root {
+			--green: #1f7a4d;
+			--green-dark: #165c3a;
+			--green-soft: #e4f3ea;
+			--grid: #e2e5e9;
+			--head: #f3f4f6;
+			--head-line: #d5d9de;
+			--ink: #1f2328;
+			--muted: #6b7280;
+			--flash: #fff1a8;
+			--err: #c2261d;
+			--err-soft: #fde4e2;
+			--titlebar: 40px;
+			--fbar: 40px;
+			--sheetbar: 34px;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
 		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
+			margin: 0;
+			padding-bottom: var(--sheetbar);
+			font-family: 'Inter', sans-serif;
+			color: var(--ink);
+			background: #eef0f2;
 		}
-		.page-wrap { max-width: 760px; margin: 0 auto; padding: 80px 30px 100px; }
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
-			margin-right: 24px;
-			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-		}
-		h1 { font-size: 2.6em; margin-bottom: 0.1em; }
-		.exp-date { display: block; font-weight: 700; margin-bottom: 1.5em; }
-		.page-intro { font-size: 1.15em; font-weight: 400 !important; margin-bottom: 2em; }
-		.coming-soon {
-			margin-top: 3em;
-			padding: 24px;
-			border: 1px dashed rgba(0,0,0,0.3);
-			border-radius: 8px;
-			text-align: center;
-			font-style: italic;
-		}
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		.mono { font-family: 'JetBrains Mono', monospace; }
+		:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
-		/* ===================== Dirty -> Clean spreadsheet visual ===================== */
-
-		.transform-section {
-			position: relative;
-			height: 240vh;
-			margin: 0.5em 0 3em;
-		}
-
-		.transform-eyebrow {
-			text-align: center;
-			font-family: 'Cormorant Garamond', serif !important;
-			font-style: italic;
-			font-size: 1.3em;
-			color: #4c1d6b !important;
-			margin: 0 0 18px;
-		}
-
-		.transform-sticky {
-			position: sticky;
-			top: 7vh;
-			height: 78vh;
-			min-height: 440px;
-			max-height: 600px;
-			border-radius: 20px;
-			overflow: hidden;
-			background: #fbfbfa;
-			box-shadow: 0 34px 70px -30px rgba(76, 29, 107, 0.4), 0 0 0 1px rgba(0,0,0,0.06);
-		}
-
-		.transform-noise {
-			position: absolute;
-			inset: 0;
-			background-image: repeating-linear-gradient(135deg, rgba(185, 28, 28, 0.05) 0px, rgba(185, 28, 28, 0.05) 2px, transparent 2px, transparent 16px);
-			opacity: var(--dirty-op, 1);
-			pointer-events: none;
-			transition: opacity 0.05s linear;
-		}
-
-		.transform-labels {
-			position: absolute;
-			top: 18px;
-			left: 22px;
-			right: 22px;
+		/* ---------- title bar ---------- */
+		.top { position: sticky; top: 0; z-index: 30; }
+		.titlebar {
 			display: flex;
-			justify-content: space-between;
-			z-index: 6;
-			pointer-events: none;
+			align-items: center;
+			gap: 14px;
+			height: var(--titlebar);
+			padding: 0 14px;
+			background: var(--green);
+			color: #fff;
+			font-size: 0.84rem;
 		}
-
-		.transform-labels span {
-			font-family: 'Cormorant Garamond', serif !important;
-			font-weight: 700 !important;
-			font-size: 1.05em;
-			letter-spacing: 0.01em;
-			padding: 3px 12px;
-			border-radius: 999px;
-		}
-
-		.transform-labels .label-messy {
-			background: rgba(254, 226, 226, 0.9);
-			color: #991b1b !important;
-			opacity: var(--messy-label-op, 1);
-			transition: opacity 0.3s ease;
-		}
-
-		.transform-labels .label-clean {
-			background: rgba(233, 213, 255, 0.85);
-			color: #6b21a8 !important;
-			opacity: var(--clean-label-op, 0);
-			transition: opacity 0.3s ease;
-		}
-
-		.transform-grid {
-			position: absolute;
-			inset: 58px 16px 16px;
-			display: grid;
-			grid-template-columns: repeat(6, 1fr);
-			grid-template-rows: repeat(6, 1fr);
+		.titlebar a {
+			display: inline-flex;
+			align-items: center;
 			gap: 6px;
-			z-index: 2;
+			padding: 5px 10px;
+			border-radius: 5px;
+			background: rgba(255, 255, 255, 0.12);
+			font-weight: 600;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		.titlebar a:hover { background: rgba(255, 255, 255, 0.22); }
+		.titlebar .fname { flex: 1; text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.titlebar .fname span { opacity: 0.75; font-weight: 400; }
+		.titlebar .saved { display: inline-flex; align-items: center; gap: 6px; opacity: 0.85; white-space: nowrap; }
+		.titlebar .me {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 26px;
+			height: 26px;
+			border-radius: 50%;
+			background: #fff;
+			color: var(--green);
+			font-size: 0.7rem;
+			font-weight: 800;
 		}
 
-		.cell {
-			position: relative;
+		/* ---------- formula bar ---------- */
+		.fbar {
+			display: flex;
+			align-items: center;
+			gap: 0;
+			height: var(--fbar);
+			padding: 0 10px;
+			background: #fff;
+			border-bottom: 1px solid var(--head-line);
+			box-shadow: 0 2px 6px -4px rgba(0, 0, 0, 0.25);
+		}
+		.namebox {
+			width: 92px;
+			flex-shrink: 0;
+			padding: 4px 8px;
+			border: 1px solid var(--head-line);
+			border-radius: 4px;
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 0.8rem;
+		}
+		.fx {
+			padding: 0 12px;
+			color: var(--muted);
+			font-style: italic;
+			font-weight: 600;
+			font-family: Georgia, serif;
+			border-right: 1px solid var(--grid);
+			margin-right: 12px;
+		}
+		.formula {
+			flex: 1;
+			min-width: 0;
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 0.84rem;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.formula .fn { color: #1d4ed8; font-weight: 500; }
+		.formula .str { color: #b45309; }
+		.formula .ref { color: var(--green); }
+
+		/* ---------- ribbon ---------- */
+		.ribbon { background: #fff; border-bottom: 1px solid var(--head-line); }
+		.ribbon-tabs { display: flex; gap: 2px; padding: 0 10px; font-size: 0.82rem; overflow-x: auto; }
+		.ribbon-tabs span { padding: 8px 12px; color: var(--muted); white-space: nowrap; }
+		.ribbon-tabs span.on { color: var(--green); font-weight: 600; box-shadow: inset 0 -3px 0 var(--green); }
+		.ribbon-tools {
+			display: flex;
+			gap: 4px;
+			padding: 8px 10px 10px;
+			overflow-x: auto;
+			border-top: 1px solid var(--grid);
+			background: #fafbfb;
+		}
+		.tool {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			min-width: 84px;
+			padding: 6px 8px;
+			border: 1px solid transparent;
 			border-radius: 6px;
+			background: none;
+			font-size: 0.72rem;
+			line-height: 1.2;
+			text-align: center;
+			cursor: pointer;
 		}
+		.tool:hover { background: var(--green-soft); border-color: #c4e3d1; }
+		.tool.on { background: var(--green-soft); border-color: var(--green); }
+		.tool svg { width: 26px; height: 26px; }
+		.tool-sep { width: 1px; margin: 4px 6px; background: var(--grid); flex-shrink: 0; }
+		.tool-group { align-self: flex-end; padding: 0 6px 2px; font-size: 0.66rem; color: var(--muted); white-space: nowrap; }
 
-		.cell .layer {
-			position: absolute;
-			inset: 0;
+		/* ---------- sheet shell ---------- */
+		.sheet { max-width: 1180px; margin: 0 auto; padding: 28px 20px; scroll-margin-top: calc(var(--titlebar) + var(--fbar)); }
+		.sheet-title { margin: 0 0 12px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+		.grid {
+			display: grid;
+			grid-template-columns: 40px minmax(110px, 1.3fr) repeat(7, minmax(0, 1fr));
+			background: #fff;
+			border: 1px solid var(--head-line);
+			border-radius: 6px;
+			overflow: hidden;
+			box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.35);
+		}
+		.grid > div {
+			min-height: 30px;
+			padding: 6px 10px;
+			border-right: 1px solid var(--grid);
+			border-bottom: 1px solid var(--grid);
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+		.grid .ch, .grid .rh, .grid .corner {
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			text-align: center;
-			border-radius: 6px;
-			font-size: 0.72em;
-			font-weight: 600 !important;
-			padding: 2px 4px;
-			line-height: 1.15 !important;
-			overflow: hidden;
-			will-change: transform, opacity;
+			padding: 4px;
+			background: var(--head);
+			border-color: var(--head-line);
+			color: var(--muted);
+			font-size: 0.74rem;
+			font-weight: 500;
+			user-select: none;
 		}
-
-		.cell .layer.dirty {
-			background: #fee2e2;
-			border: 1px solid #fca5a5;
-			color: #7f1d1d !important;
-			font-family: 'Inter', sans-serif !important;
-			opacity: var(--dirty-opacity, 1);
-			transform: var(--dirty-transform, none);
-		}
-
-		.cell .layer.clean {
-			background: linear-gradient(135deg, #f4e9ff, #e6f2ff);
-			border: 1px solid #ddd0f7;
-			color: #5b1f96 !important;
-			opacity: var(--clean-opacity, 0);
-			box-shadow: 0 0 0 rgba(245, 196, 81, 0);
-		}
-
-		.sparkle-layer {
+		.grid .rh { font-family: 'JetBrains Mono', monospace; }
+		.grid .ch.on, .grid .rh.on { background: #dcefe4; color: var(--green-dark); font-weight: 700; }
+		.c { position: relative; cursor: cell; outline: none; }
+		.c.sel { box-shadow: inset 0 0 0 2px var(--green); z-index: 1; }
+		.c.sel::after {
+			content: '';
 			position: absolute;
-			inset: 0;
-			z-index: 4;
-			pointer-events: none;
-			opacity: var(--glitter-opacity, 0);
-			transition: opacity 0.1s linear;
-		}
-
-		.sparkle {
-			position: absolute;
+			right: -4px;
+			bottom: -4px;
 			width: 7px;
 			height: 7px;
-			background: radial-gradient(circle, #fffaeb 0%, #f5c451 55%, transparent 100%);
-			clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+			background: var(--green);
+			border: 1px solid #fff;
 		}
+		.c.label { background: var(--green-soft); font-weight: 600; color: var(--green-dark); }
+		.c.title { display: flex; flex-direction: column; justify-content: center; padding: 22px 18px; }
+		.c.title h1 { margin: 0; font-size: clamp(2.2rem, 5.4vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+		.c.title p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+		.c.para { padding: 16px 18px; font-size: 1rem; line-height: 1.75; }
 
-		@media (prefers-reduced-motion: no-preference) {
-			.sparkle { animation: twinkle 2.6s ease-in-out infinite; }
+		/* ---------- cleaning section (scroll to clean) ---------- */
+		.clean-scroll { position: relative; scroll-margin-top: calc(var(--titlebar) + var(--fbar)); }
+		.stage {
+			position: sticky;
+			top: calc(var(--titlebar) + var(--fbar));
+			height: calc(100vh - var(--titlebar) - var(--fbar) - var(--sheetbar));
+			height: calc(100svh - var(--titlebar) - var(--fbar) - var(--sheetbar));
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 300px;
+			grid-template-rows: auto minmax(0, 1fr);
+			gap: 14px 20px;
+			max-width: 1180px;
+			margin: 0 auto;
+			padding: 18px 20px 16px;
 		}
-
-		@keyframes twinkle {
-			0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.35; }
-			50% { transform: scale(1.15) rotate(35deg); opacity: 1; }
+		.stage-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+		.stage-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+		.stage-head p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+		.book {
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+			background: #fff;
+			border: 1px solid var(--head-line);
+			border-radius: 6px;
+			overflow: hidden;
+			box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.35);
 		}
-
-		.transform-shine {
-			position: absolute;
-			inset: 0;
-			z-index: 3;
-			pointer-events: none;
-			opacity: var(--shine-opacity, 0);
-			background: linear-gradient(115deg, transparent 30%, rgba(255, 250, 224, 0.55) 48%, transparent 66%);
-			background-size: 220% 220%;
-			background-position: var(--shine-pos, 0% 0%);
+		.table-scroll { flex: 1; overflow: auto; }
+		table.ws { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+		table.ws th, table.ws td {
+			height: 34px;
+			padding: 4px 10px;
+			border-right: 1px solid var(--grid);
+			border-bottom: 1px solid var(--grid);
+			white-space: nowrap;
+			text-align: left;
 		}
+		table.ws thead th {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			background: var(--head);
+			border-color: var(--head-line);
+			color: var(--muted);
+			font-weight: 500;
+			font-size: 0.74rem;
+			text-align: center;
+		}
+		table.ws td.rh {
+			width: 40px;
+			background: var(--head);
+			border-color: var(--head-line);
+			color: var(--muted);
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 0.74rem;
+			text-align: center;
+		}
+		table.ws tr.fields td { font-weight: 700; background: #f7faf8; }
+		table.ws td.num { text-align: right; font-variant-numeric: tabular-nums; }
+		table.ws td.flash { animation: flash 1.1s ease; }
+		@keyframes flash { 0%, 40% { background: var(--flash); } 100% { background: transparent; } }
+		.ws .bad { color: var(--err); font-weight: 600; }
+		.ws .dot { color: #e0a400; font-weight: 700; }
+		table.ws tr.dup td:not(.rh) { background: var(--err-soft); color: #8f1d17; }
+		table.ws td.true { color: var(--err); font-weight: 700; }
+		table.ws td.false { color: var(--muted); }
+		table.ws td.ok { color: var(--green); font-weight: 700; }
+		table.ws th.newcol { background: #e8f3ec; color: var(--green-dark); }
 
-		.transform-badge {
-			position: absolute;
-			left: 50%;
-			bottom: 16px;
-			transform: translateX(-50%) translateY(var(--badge-y, 10px));
-			z-index: 6;
-			background: linear-gradient(135deg, #f5c451, #fbbf24);
-			color: #5b1f00 !important;
-			font-weight: 700 !important;
-			font-size: 0.85em;
-			padding: 6px 16px;
+		.book-foot {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 8px 12px;
+			border-top: 1px solid var(--head-line);
+			background: var(--head);
+			font-size: 0.78rem;
+			color: var(--muted);
+		}
+		.counts { display: flex; gap: 14px; flex-wrap: wrap; }
+		.counts b { color: var(--ink); }
+		.counts .zero b { color: var(--green); }
+		.counts .some b { color: var(--err); }
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 4px 12px;
 			border-radius: 999px;
-			opacity: var(--badge-op, 0);
-			box-shadow: 0 8px 18px -6px rgba(180, 130, 20, 0.6);
+			background: var(--green);
+			color: #fff;
+			font-weight: 700;
+			white-space: nowrap;
+			opacity: 0;
+			transform: translateY(4px);
+			transition: opacity 0.3s ease, transform 0.3s ease;
+		}
+		.badge.show { opacity: 1; transform: none; }
+
+		/* steps pane */
+		.pane {
+			min-height: 0;
+			overflow: auto;
+			background: #fff;
+			border: 1px solid var(--head-line);
+			border-radius: 6px;
+			padding: 14px;
+		}
+		.pane h3 { margin: 0 0 10px; font-size: 0.85rem; }
+		.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+		.steps button {
+			display: grid;
+			grid-template-columns: 22px 1fr;
+			gap: 10px;
+			width: 100%;
+			padding: 9px 8px;
+			border: 0;
+			border-radius: 6px;
+			background: none;
+			text-align: left;
+			cursor: pointer;
+		}
+		.steps button:hover { background: #f4f6f7; }
+		.steps .mark {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 22px;
+			height: 22px;
+			border-radius: 50%;
+			border: 1.5px solid var(--head-line);
+			font-size: 0.7rem;
+			font-weight: 700;
+			color: var(--muted);
+		}
+		.steps li.done .mark { background: var(--green); border-color: var(--green); color: #fff; }
+		.steps li.now button { background: var(--green-soft); }
+		.steps li.now .mark { border-color: var(--green); color: var(--green); }
+		.steps li.done.now .mark { color: #fff; }
+		.steps .t { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+		.steps .d { display: block; margin-top: 3px; font-size: 0.76rem; font-weight: 400; color: var(--muted); line-height: 1.45; }
+		.steps li:not(.now) .d { display: none; }
+		.steps code { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #1d4ed8; }
+		.sample-note { margin: 12px 0 0; padding: 10px; border-radius: 6px; background: #fff8e1; color: #7a5a00; font-size: 0.74rem; line-height: 1.5; }
+
+		.mobile-step { display: none; }
+
+		/* ---------- skills sheet ---------- */
+		.skills-grid {
+			display: grid;
+			grid-template-columns: 40px 44px minmax(160px, 1.1fr) 100px minmax(0, 2fr);
+			background: #fff;
+			border: 1px solid var(--head-line);
+			border-radius: 6px;
+			overflow: hidden;
+			box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.35);
+		}
+		.skills-grid > div {
+			display: flex;
+			align-items: center;
+			min-height: 40px;
+			padding: 8px 12px;
+			border-right: 1px solid var(--grid);
+			border-bottom: 1px solid var(--grid);
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+		.skills-grid .ch, .skills-grid .rh, .skills-grid .corner {
+			justify-content: center;
+			padding: 4px;
+			min-height: 28px;
+			background: var(--head);
+			border-color: var(--head-line);
+			color: var(--muted);
+			font-size: 0.74rem;
+		}
+		.skills-grid .rh { font-family: 'JetBrains Mono', monospace; }
+		.skills-grid .fieldname { font-weight: 700; background: #f7faf8; }
+		.skills-grid .check { justify-content: center; }
+		.box {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 18px;
+			height: 18px;
+			border-radius: 4px;
+			background: var(--green);
+			color: #fff;
+			font-size: 0.72rem;
+			font-weight: 800;
+		}
+		.pill { padding: 2px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); font-size: 0.78rem; font-weight: 600; }
+
+		/* ---------- sheet tabs ---------- */
+		.sheetbar {
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 30;
+			display: flex;
+			align-items: stretch;
+			height: var(--sheetbar);
+			background: var(--head);
+			border-top: 1px solid var(--head-line);
+			font-size: 0.8rem;
+		}
+		.sheet-tabs { display: flex; align-items: stretch; overflow-x: auto; }
+		.sheet-tabs a {
+			display: flex;
+			align-items: center;
+			padding: 0 16px;
+			border-right: 1px solid var(--head-line);
+			color: var(--muted);
+			text-decoration: none;
 			white-space: nowrap;
 		}
+		.sheet-tabs a:hover { background: #e9ecef; }
+		.sheet-tabs a.on { background: #fff; color: var(--green); font-weight: 700; box-shadow: inset 0 -3px 0 var(--green); }
+		.sheet-tabs .plus { display: flex; align-items: center; padding: 0 12px; color: var(--muted); }
+		.status { margin-left: auto; display: flex; align-items: center; gap: 14px; padding: 0 14px; color: var(--muted); white-space: nowrap; }
+		.status .zoom { display: inline-flex; align-items: center; gap: 6px; }
+		.status .zoom i { display: inline-block; width: 70px; height: 3px; border-radius: 2px; background: var(--head-line); position: relative; }
+		.status .zoom i::after { content: ''; position: absolute; left: 50%; top: -4px; width: 3px; height: 11px; background: var(--muted); }
 
-		.transform-caption {
-			text-align: center;
-			font-size: 0.95em;
-			font-style: italic;
-			color: #55506b !important;
-			margin-top: 16px;
+		/* ---------- responsive ---------- */
+		@media (max-width: 900px) {
+			.ribbon-tools { display: none; }
+			.stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); padding: 12px 12px 10px; gap: 10px; }
+			.pane { display: none; }
+			.mobile-step {
+				display: block;
+				padding: 10px 12px;
+				border-radius: 6px;
+				background: #fff;
+				border: 1px solid var(--head-line);
+				font-size: 0.84rem;
+				line-height: 1.45;
+			}
+			.mobile-step b { color: var(--green-dark); }
+			.mobile-step code { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #1d4ed8; }
+			.stage-head h2 { font-size: 1.2rem; }
+			.titlebar .saved span, .titlebar .me { display: none; }
+			.status .zoom { display: none; }
 		}
-
-		@media (max-width: 700px) {
-			.transform-section { height: 210vh; }
-			.transform-sticky { top: 5vh; height: 66vh; min-height: 400px; }
-			.transform-grid { inset: 52px 10px 12px; gap: 4px; }
-			.cell .layer { font-size: 0.6em; }
+		@media (max-width: 640px) {
+			.sheet { padding: 18px 10px; }
+			.grid { grid-template-columns: 30px minmax(84px, 1.2fr) repeat(3, minmax(0, 1fr)); }
+			.grid .hide-sm { display: none; }
+			.c.title { padding: 18px 12px; }
+			.c.para { padding: 12px; font-size: 0.95rem; }
+			.skills-grid { grid-template-columns: 30px 36px minmax(0, 1fr); }
+			.skills-grid .hide-sm { display: none; }
+			.skills-grid .why { grid-column: 3 / 4; }
+			.namebox { width: 64px; }
+			.titlebar .fname span { display: none; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
-		<a href="index.html" class="back-link">&larr; Back to Home</a>
-		<a href="index.html#experience" class="back-link">&larr; Back to Experience</a>
-		<h1>Data Cleaning Intern | MacroAsia Corporation</h1>
-		<span class="exp-date">Aug 2026 - Present</span>
-		<p class="page-intro">Diving headfirst into dynamic supply chain operations! I love scrubbing vendor and material records to prep everything seamlessly for SAP migration. Tracking down duplicates and standardizing datasets with advanced Excel brings me so much joy because clean data truly powers brilliant business decisions.</p>
 
-		<p class="transform-eyebrow">Scroll to watch a vendor sheet go from chaos to SAP-ready</p>
-		<section class="transform-section" id="transformSection">
-			<div class="transform-sticky">
-				<div class="transform-noise"></div>
-				<div class="transform-labels">
-					<span class="label-messy">messy input</span>
-					<span class="label-clean">clean output</span>
+	<!-- icon library -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<defs>
+			<symbol id="t-trim" viewBox="0 0 26 26"><rect x="3" y="7" width="20" height="12" rx="2" fill="#fff" stroke="#1f7a4d" stroke-width="1.8"/><path d="M7 13h12" stroke="#1f2328" stroke-width="1.8"/><path d="M4 4l3 3M22 4l-3 3" stroke="#c2261d" stroke-width="1.6" stroke-linecap="round"/></symbol>
+			<symbol id="t-case" viewBox="0 0 26 26"><text x="3" y="18" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#1f7a4d">Aa</text><path d="M3 21h20" stroke="#1f2328" stroke-width="1.5"/></symbol>
+			<symbol id="t-err" viewBox="0 0 26 26"><path d="M13 3l10 18H3z" fill="#fde4e2" stroke="#c2261d" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 9v6M13 18v.5" stroke="#c2261d" stroke-width="2" stroke-linecap="round"/></symbol>
+			<symbol id="t-num" viewBox="0 0 26 26"><rect x="3" y="5" width="20" height="16" rx="2" fill="#fff" stroke="#1f7a4d" stroke-width="1.8"/><text x="6" y="17" font-family="JetBrains Mono, monospace" font-size="8" fill="#1f2328">0.00</text></symbol>
+			<symbol id="t-dup" viewBox="0 0 26 26"><rect x="3" y="4" width="14" height="14" rx="2" fill="#fde4e2" stroke="#c2261d" stroke-width="1.6"/><rect x="9" y="9" width="14" height="14" rx="2" fill="#fff" stroke="#1f7a4d" stroke-width="1.6"/></symbol>
+			<symbol id="t-remove" viewBox="0 0 26 26"><rect x="4" y="5" width="18" height="17" rx="2" fill="#fff" stroke="#1f7a4d" stroke-width="1.8"/><path d="M4 10h18M10 10v12" stroke="#1f7a4d" stroke-width="1.4"/><path d="M15 2l8 8M23 2l-8 8" stroke="#c2261d" stroke-width="1.8" stroke-linecap="round"/></symbol>
+		</defs>
+	</svg>
+
+	<!-- ================= TITLE BAR + FORMULA BAR ================= -->
+	<div class="top">
+		<header class="titlebar">
+			<a href="index.html#experience">&larr; Experience</a>
+			<!-- ✏️ EDIT: file name shown in the title bar -->
+			<div class="fname">macroasia_internship.xlsx <span>· Anya Sinha</span></div>
+			<div class="saved">✓ <span>Saved</span></div>
+			<div class="me" aria-hidden="true">AS</div>
+		</header>
+		<div class="fbar" role="status" aria-live="polite">
+			<div class="namebox" id="nameBox">A1</div>
+			<div class="fx">fx</div>
+			<div class="formula" id="formula">Data Cleaning Intern</div>
+		</div>
+	</div>
+
+	<!-- ================= RIBBON ================= -->
+	<nav class="ribbon" aria-label="Cleaning tools">
+		<div class="ribbon-tabs" aria-hidden="true">
+			<span>File</span><span>Home</span><span>Insert</span><span>Formulas</span><span class="on">Data</span><span>Review</span>
+		</div>
+		<div class="ribbon-tools">
+			<button class="tool" type="button" data-goto="1"><svg><use href="#t-trim"/></svg>Trim spaces</button>
+			<button class="tool" type="button" data-goto="2"><svg><use href="#t-case"/></svg>Fix case</button>
+			<button class="tool" type="button" data-goto="3"><svg><use href="#t-err"/></svg>Clear errors</button>
+			<button class="tool" type="button" data-goto="4"><svg><use href="#t-num"/></svg>Numbers &amp; dates</button>
+			<div class="tool-sep"></div>
+			<button class="tool" type="button" data-goto="5"><svg><use href="#t-dup"/></svg>Find duplicates</button>
+			<button class="tool" type="button" data-goto="6"><svg><use href="#t-remove"/></svg>Remove duplicates</button>
+			<span class="tool-group">Data tools</span>
+		</div>
+	</nav>
+
+
+	<main>
+
+		<!-- ================= SHEET 1: OVERVIEW ================= -->
+		<section class="sheet" id="sheet-overview" data-sheet>
+			<p class="sheet-title">Sheet 1 · Overview <span style="font-weight:400">(click any cell)</span></p>
+
+			<div class="grid" id="overviewGrid">
+				<div class="corner"></div>
+				<div class="ch" data-col="A">A</div><div class="ch" data-col="B">B</div><div class="ch" data-col="C">C</div><div class="ch" data-col="D">D</div>
+				<div class="ch hide-sm" data-col="E">E</div><div class="ch hide-sm" data-col="F">F</div><div class="ch hide-sm" data-col="G">G</div><div class="ch hide-sm" data-col="H">H</div>
+
+				<div class="rh" data-row="1" style="grid-row: span 2">1</div>
+				<div class="c title" data-ref="A1" tabindex="0" style="grid-column: 2 / -1; grid-row: span 2">
+					<!-- ✏️ EDIT: title -->
+					<h1>Data Cleaning Intern</h1>
+					<p>Experience · supply chain data</p>
 				</div>
-				<div class="transform-grid" id="transformGrid"></div>
-				<div class="transform-shine"></div>
-				<div class="sparkle-layer" id="sparkleLayer"></div>
-				<div class="transform-badge">&#10003; SAP-ready</div>
+				<div class="rh" data-row="2" style="display:none"></div>
+
+				<div class="rh" data-row="3">3</div>
+				<div class="c label" data-ref="A3" tabindex="0">Company</div>
+				<div class="c" data-ref="B3" tabindex="0" style="grid-column: 3 / -1">MacroAsia Corporation</div>
+
+				<div class="rh" data-row="4">4</div>
+				<div class="c label" data-ref="A4" tabindex="0">Dates</div>
+				<div class="c" data-ref="B4" tabindex="0" style="grid-column: 3 / -1">Aug 2026 – Present</div>
+
+				<div class="rh" data-row="5">5</div>
+				<div class="c label" data-ref="A5" tabindex="0">Main tool</div>
+				<div class="c" data-ref="B5" tabindex="0" style="grid-column: 3 / -1">Excel</div>
+
+				<div class="rh" data-row="6">6</div>
+				<div class="c label" data-ref="A6" tabindex="0">Goal</div>
+				<div class="c" data-ref="B6" tabindex="0" style="grid-column: 3 / -1">Vendor and material records ready for SAP migration</div>
+
+				<div class="rh" data-row="7" style="grid-row: span 3">7</div>
+				<!-- ✏️ EDIT: intro paragraph -->
+				<div class="c para" data-ref="A7" tabindex="0" style="grid-column: 2 / -1; grid-row: span 3">Diving headfirst into dynamic supply chain operations! I love scrubbing vendor and material records to prep everything seamlessly for SAP migration. Tracking down duplicates and standardizing datasets with advanced Excel brings me so much joy because clean data truly powers brilliant business decisions.</div>
 			</div>
 		</section>
-		<p class="transform-caption">Same records, zero duplicates, one format.</p>
 
-		<div class="coming-soon">More details on this role coming soon.</div>
-	</div>
+
+		<!-- ================= SHEET 2: CLEANING (scroll to clean) ================= -->
+		<section class="clean-scroll" id="sheet-cleaning" data-sheet aria-label="Cleaning demo">
+			<div class="stage">
+				<div class="stage-head">
+					<h2>Scroll to clean a vendor sheet</h2>
+					<p>Step <b id="stepNum">0</b> of 6</p>
+				</div>
+
+				<div class="mobile-step" id="mobileStep"></div>
+
+				<div class="book">
+					<div class="table-scroll">
+						<table class="ws" id="ws" aria-live="polite"></table>
+					</div>
+					<div class="book-foot">
+						<div class="counts" id="counts"></div>
+						<span class="badge" id="badge">✓ SAP-ready</span>
+					</div>
+				</div>
+
+				<aside class="pane">
+					<h3>Cleaning steps</h3>
+					<ol class="steps" id="steps"></ol>
+					<p class="sample-note">Sample data I made up to show the process. It is not MacroAsia data.</p>
+				</aside>
+			</div>
+		</section>
+
+
+		<!-- ================= SHEET 3: SKILLS ================= -->
+		<section class="sheet" id="sheet-skills" data-sheet>
+			<p class="sheet-title">Sheet 3 · What I did</p>
+
+			<!-- ✏️ EDIT: one row per task (keep 5 cells per row) -->
+			<div class="skills-grid">
+				<div class="corner"></div><div class="ch">A</div><div class="ch">B</div><div class="ch hide-sm">C</div><div class="ch hide-sm">D</div>
+
+				<div class="rh">1</div><div class="fieldname check">✓</div><div class="fieldname">Task</div><div class="fieldname hide-sm">Tool</div><div class="fieldname hide-sm">Why it matters</div>
+
+				<div class="rh">2</div><div class="check"><span class="box">✓</span></div><div>Clean vendor records</div><div class="hide-sm"><span class="pill">Excel</span></div><div class="hide-sm why">Supplier details need to be accurate before they move into SAP.</div>
+
+				<div class="rh">3</div><div class="check"><span class="box">✓</span></div><div>Clean material records</div><div class="hide-sm"><span class="pill">Excel</span></div><div class="hide-sm why">Each material should be described the same way everywhere.</div>
+
+				<div class="rh">4</div><div class="check"><span class="box">✓</span></div><div>Track down duplicates</div><div class="hide-sm"><span class="pill">Excel</span></div><div class="hide-sm why">One record per vendor or material, so nothing is counted twice.</div>
+
+				<div class="rh">5</div><div class="check"><span class="box">✓</span></div><div>Standardize datasets</div><div class="hide-sm"><span class="pill">Excel</span></div><div class="hide-sm why">Consistent formats load cleanly into the new system.</div>
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- ================= SHEET TABS + STATUS BAR ================= -->
+	<footer class="sheetbar">
+		<nav class="sheet-tabs" aria-label="Sheets">
+			<a href="#sheet-overview" class="on">Overview</a>
+			<a href="#sheet-cleaning">Cleaning</a>
+			<a href="#sheet-skills">Skills</a>
+			<span class="plus" aria-hidden="true">+</span>
+		</nav>
+		<div class="status"><span id="statusText">Ready</span><span class="zoom" aria-hidden="true">− <i></i> + 100%</span></div>
+	</footer>
+
 
 	<script>
 	(function () {
-		var pairs = [
-			{ dirty: "vndr_09", clean: "Vendor 009" },
-			{ dirty: "ACME CO", clean: "Acme Co." },
-			{ dirty: "acme co ", clean: "Acme Co." },
-			{ dirty: "#REF!", clean: "\u2014" },
-			{ dirty: "09/31/2026", clean: "10/01/2026" },
-			{ dirty: "$1,20O.5", clean: "$1,200.50" },
-			{ dirty: "12000", clean: "$12,000.00" },
-			{ dirty: "N/A", clean: "\u2014" },
-			{ dirty: "DUPLICATE", clean: "Merged" },
-			{ dirty: "won-134", clean: "WON-134" },
-			{ dirty: "null", clean: "\u2014" },
-			{ dirty: "Qty: 5,00", clean: "Qty: 500" }
-		];
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var nameBox = document.getElementById('nameBox');
+		var formula = document.getElementById('formula');
 
-		var COLS = 6, ROWS = 6, TOTAL = COLS * ROWS;
-		var grid = document.getElementById("transformGrid");
-		var sparkleLayer = document.getElementById("sparkleLayer");
-		var section = document.getElementById("transformSection");
-		var sticky = document.querySelector(".transform-sticky");
-		var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+		function prettyFormula(f) {
+			if (f.charAt(0) !== '=') return esc(f);
+			return esc(f)
+				.replace(/(&quot;|")([^"]*)("|&quot;)/g, '<span class="str">"$2"</span>')
+				.replace(/\b([A-Z]{2,})(?=\()/g, '<span class="fn">$1</span>')
+				.replace(/\b([A-H]:[A-H]|[A-H]\d+)\b/g, '<span class="ref">$1</span>');
+		}
+		function setBar(ref, text) { nameBox.textContent = ref; formula.innerHTML = prettyFormula(text); }
 
-		var cells = [];
-		for (var i = 0; i < TOTAL; i++) {
-			var pair = pairs[i % pairs.length];
-			var cell = document.createElement("div");
-			cell.className = "cell";
-
-			var dirtyLayer = document.createElement("div");
-			dirtyLayer.className = "layer dirty";
-			dirtyLayer.textContent = pair.dirty;
-
-			var cleanLayer = document.createElement("div");
-			cleanLayer.className = "layer clean";
-			cleanLayer.textContent = pair.clean;
-
-			cell.appendChild(dirtyLayer);
-			cell.appendChild(cleanLayer);
-			grid.appendChild(cell);
-
-			var row = Math.floor(i / COLS);
-			cells.push({
-				dirtyEl: dirtyLayer,
-				cleanEl: cleanLayer,
-				seedRot: (Math.random() - 0.5) * 22,
-				seedX: (Math.random() - 0.5) * 14,
-				seedY: (Math.random() - 0.5) * 10,
-				delay: (row / (ROWS - 1)) * 0.35 + (Math.random() * 0.06)
+		/* ---------- click-a-cell (Overview + Skills) ---------- */
+		var cells = document.querySelectorAll('.grid .c');
+		function selectCell(c) {
+			cells.forEach(function (o) { o.classList.toggle('sel', o === c); });
+			var ref = c.getAttribute('data-ref');
+			var text = c.querySelector('h1') ? c.querySelector('h1').textContent : c.textContent.trim().replace(/\s+/g, ' ');
+			setBar(ref, text);
+			document.querySelectorAll('#overviewGrid .ch, #overviewGrid .rh').forEach(function (h) {
+				h.classList.toggle('on', h.getAttribute('data-col') === ref.charAt(0) || h.getAttribute('data-row') === ref.slice(1));
 			});
 		}
+		cells.forEach(function (c) {
+			c.addEventListener('click', function () { selectCell(c); });
+			c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCell(c); } });
+		});
+		selectCell(document.querySelector('[data-ref="A1"]'));
 
-		var sparkleCount = 22;
-		for (var s = 0; s < sparkleCount; s++) {
-			var sp = document.createElement("div");
-			sp.className = "sparkle";
-			sp.style.left = (Math.random() * 96 + 2) + "%";
-			sp.style.top = (Math.random() * 92 + 4) + "%";
-			sp.style.animationDelay = (Math.random() * 2.4) + "s";
-			sparkleLayer.appendChild(sp);
+		/* =========================================================
+		   CLEANING DEMO
+		   ✏️ EDIT (optional): the made-up messy rows and the steps.
+		   ========================================================= */
+		var FIELDS = ['Vendor ID', 'Vendor name', 'Material', 'Date added', 'Unit price', 'Qty'];
+		var RAW = [
+			[' vndr_001', 'bluebird trading co ', 'JET FUEL FILTER', '2026-08-03', '$1,20O.5', '5,00'],
+			['VNDR_002', 'skyline catering  inc', 'meal trays', 'Aug 4 2026', '980', ' 120'],
+			['vndr_003', '#REF!', 'cargo straps', '08/05/2026', 'N/A', '40'],
+			['VNDR_001 ', 'BLUEBIRD TRADING CO', 'jet fuel filter', '03.08.2026', '1200.5', '500'],
+			['vndr_004', 'harborlight  ground svcs', 'TOW BAR PIN', '2026/08/07', '$45', 'null'],
+			['VNDR_005', 'aerolite parts', 'brake pad set', '8-8-2026', '12000', '12'],
+			['vndr_002', 'Skyline Catering Inc', 'Meal Trays', 'Aug 4, 2026', '$980.00', '120'],
+			['VNDR_006', '  island pallet co', 'pallet wrap', '#N/A', '15.75', '300']
+		];
+		var DATES = {
+			'2026-08-03': '08/03/2026', 'Aug 4 2026': '08/04/2026', '08/05/2026': '08/05/2026',
+			'03.08.2026': '08/03/2026', '2026/08/07': '08/07/2026', '8-8-2026': '08/08/2026', 'Aug 4, 2026': '08/04/2026'
+		};
+		var STEPS = [
+			{ t: 'Raw export', d: 'Vendor records as they came in: stray spaces, mixed capitals, error codes, different date formats and hidden duplicates.', ref: 'A1:F9', f: 'Raw export · 8 rows', tool: 0 },
+			{ t: 'Trim extra spaces', d: '<code>=TRIM()</code> removes spaces at the start, at the end and doubled in the middle.', ref: 'A2:F9', f: '=TRIM(B2)', tool: 1 },
+			{ t: 'Fix capitalization', d: '<code>=PROPER()</code> for names and materials, <code>=UPPER()</code> for vendor IDs.', ref: 'B2:C9', f: '=PROPER(TRIM(B2))', tool: 2 },
+			{ t: 'Clear errors', d: '<code>=IFERROR()</code> blanks out #REF!, #N/A and placeholder text like "null".', ref: 'B4', f: '=IFERROR(B4, "")', tool: 3 },
+			{ t: 'Standardize numbers and dates', d: 'One date format, and prices and quantities stored as real numbers.', ref: 'E2:E9', f: '=VALUE(SUBSTITUTE(E2, "O", "0"))', tool: 4 },
+			{ t: 'Find duplicates', d: '<code>=COUNTIFS()</code> flags records that appear more than once.', ref: 'G2:G9', f: '=COUNTIFS(A:A, A2, B:B, B2) > 1', tool: 5 },
+			{ t: 'Remove duplicates', d: 'Data › Remove Duplicates. 8 rows in, 6 clean rows out, ready for SAP.', ref: 'A1:G7', f: 'Remove Duplicates: 2 duplicate rows removed, 6 unique rows remain.', tool: 6 }
+		];
+
+		var ERR = ['#REF!', '#N/A', 'N/A', 'null'];
+		function proper(s) { return s.toLowerCase().replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); }); }
+		function money(s) {
+			var n = parseFloat(String(s).replace(/[$,]/g, '').replace(/O/g, '0'));
+			return isNaN(n) ? s : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+		}
+		function stateAt(step) {
+			var rows = RAW.map(function (r) { return { v: r.slice(), dup: false }; });
+			if (step >= 1) rows.forEach(function (r) { r.v = r.v.map(function (x) { return x.replace(/\s+/g, ' ').trim(); }); });
+			if (step >= 2) rows.forEach(function (r) {
+				r.v[0] = r.v[0].toUpperCase();
+				[1, 2].forEach(function (i) { if (r.v[i].charAt(0) !== '#') r.v[i] = proper(r.v[i]); });
+			});
+			if (step >= 3) rows.forEach(function (r) { r.v = r.v.map(function (x) { return ERR.indexOf(x) > -1 ? '' : x; }); });
+			if (step >= 4) rows.forEach(function (r) {
+				if (r.v[3]) r.v[3] = DATES[r.v[3]] || r.v[3];
+				if (r.v[4]) r.v[4] = money(r.v[4]);
+				if (r.v[5]) r.v[5] = String(parseInt(r.v[5].replace(/,/g, ''), 10));
+			});
+			if (step >= 5) {
+				var seen = {};
+				rows.forEach(function (r) {
+					var key = r.v[0] + '|' + r.v[1];
+					r.dup = !!seen[key];
+					seen[key] = true;
+				});
+			}
+			if (step >= 6) rows = rows.filter(function (r) { return !r.dup; });
+			return rows;
 		}
 
-		function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-		function smoothstep(edge0, edge1, x) {
-			var t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-			return t * t * (3 - 2 * t);
+		function showValue(x, col) {
+			if (x === '') return '';
+			if (ERR.indexOf(x) > -1) return '<span class="bad">' + esc(x) + '</span>';
+			var lead = x.match(/^ +/), trail = x.match(/ +$/);
+			var mid = x.replace(/^ +| +$/g, '');
+			var body = esc(mid).replace(/ {2,}/g, function (m) { return '<span class="dot">' + Array(m.length + 1).join('·') + '</span>'; });
+			return (lead ? '<span class="dot">' + Array(lead[0].length + 1).join('·') + '</span>' : '') + body + (trail ? '<span class="dot">' + Array(trail[0].length + 1).join('·') + '</span>' : '');
 		}
 
-		var ticking = false;
-
-		function update() {
-			ticking = false;
-			var rect = section.getBoundingClientRect();
-			var maxScroll = rect.height - window.innerHeight;
-			var p = maxScroll > 0 ? clamp(-rect.top / maxScroll, 0, 1) : 0;
-
-			sticky.style.setProperty("--dirty-op", 1 - smoothstep(0.15, 0.75, p));
-			sticky.style.setProperty("--messy-label-op", 1 - smoothstep(0.55, 0.85, p));
-			sticky.style.setProperty("--clean-label-op", smoothstep(0.15, 0.5, p));
-			sticky.style.setProperty("--glitter-opacity", smoothstep(0.72, 1, p));
-			sticky.style.setProperty("--shine-opacity", smoothstep(0.8, 0.95, p) * (1 - smoothstep(0.97, 1, p)));
-			sticky.style.setProperty("--shine-pos", (30 - p * 60) + "% " + (30 - p * 60) + "%");
-			sticky.style.setProperty("--badge-op", smoothstep(0.85, 1, p));
-			sticky.style.setProperty("--badge-y", (10 - smoothstep(0.85, 1, p) * 10) + "px");
-
-			for (var i = 0; i < cells.length; i++) {
-				var c = cells[i];
-				var cp = clamp((p - c.delay) / (1 - c.delay), 0, 1);
-				c.dirtyEl.style.opacity = 1 - cp;
-				c.cleanEl.style.opacity = cp;
-				if (!reduceMotion) {
-					var settle = 1 - cp;
-					c.dirtyEl.style.transform =
-						"rotate(" + (c.seedRot * settle) + "deg) translate(" +
-						(c.seedX * settle) + "px, " + (c.seedY * settle) + "px)";
+		var ws = document.getElementById('ws');
+		var prev = null;
+		function render(step) {
+			var rows = stateAt(step);
+			var extra = step >= 5;
+			var letters = ['A', 'B', 'C', 'D', 'E', 'F'].concat(extra ? ['G'] : []);
+			var html = '<thead><tr><th></th>' + letters.map(function (l, i) { return '<th' + (i === 6 ? ' class="newcol"' : '') + '>' + l + '</th>'; }).join('') + '</tr></thead><tbody>';
+			html += '<tr class="fields"><td class="rh">1</td>' + FIELDS.map(function (f) { return '<td>' + f + '</td>'; }).join('') + (extra ? '<td>' + (step >= 6 ? 'Status' : 'Duplicate?') + '</td>' : '') + '</tr>';
+			rows.forEach(function (r, i) {
+				html += '<tr' + (r.dup && step === 5 ? ' class="dup"' : '') + '><td class="rh">' + (i + 2) + '</td>';
+				r.v.forEach(function (x, c) {
+					var changed = prev && prev[i] && prev[i].v[c] !== x && prev.length === rows.length;
+					html += '<td class="' + (c >= 4 ? 'num' : '') + (changed && !reduceMotion ? ' flash' : '') + '">' + showValue(x, c) + '</td>';
+				});
+				if (extra) {
+					if (step >= 6) html += '<td class="ok">✓ Ready</td>';
+					else html += '<td class="' + (r.dup ? 'true' : 'false') + (prev && !prev.extra && !reduceMotion ? ' flash' : '') + '">' + (r.dup ? 'TRUE' : 'FALSE') + '</td>';
 				}
+				html += '</tr>';
+			});
+			// blank spreadsheet rows underneath, like a real sheet
+			for (var e = rows.length + 2; e < 26; e++) {
+				html += '<tr class="blank"><td class="rh">' + e + '</td>' + letters.map(function () { return '<td></td>'; }).join('') + '</tr>';
 			}
+			ws.innerHTML = html + '</tbody>';
+			prev = rows; prev.extra = extra;
+
+			// counts
+			var errors = 0, spaces = 0;
+			rows.forEach(function (r) { r.v.forEach(function (x) { if (ERR.indexOf(x) > -1) errors++; if (/^ | $|  /.test(x)) spaces++; }); });
+			var dups = step >= 5 ? rows.filter(function (r) { return r.dup; }).length : null;
+			var c = function (label, n) { return '<span class="' + (n === 0 ? 'zero' : n ? 'some' : '') + '">' + label + ': <b>' + (n === null ? '?' : n) + '</b></span>'; };
+			document.getElementById('counts').innerHTML = '<span>Rows: <b>' + rows.length + '</b></span>' + c('Extra spaces', spaces) + c('Errors', errors) + c('Duplicates', step >= 6 ? 0 : dups);
+			document.getElementById('badge').classList.toggle('show', step >= 6);
 		}
 
+		/* steps pane + ribbon */
+		var stepsEl = document.getElementById('steps');
+		stepsEl.innerHTML = STEPS.map(function (s, i) {
+			return '<li><button type="button" data-goto="' + i + '"><span class="mark">' + (i === 0 ? '0' : i) + '</span><span><span class="t">' + s.t + '</span><span class="d">' + s.d + '</span></span></button></li>';
+		}).join('');
+		var stepItems = Array.prototype.slice.call(stepsEl.children);
+		var tools = Array.prototype.slice.call(document.querySelectorAll('.tool'));
+
+		var current = -1, inCleaning = false;
+		function setStep(step) {
+			if (step === current) return;
+			current = step;
+			render(step);
+			stepItems.forEach(function (li, i) {
+				var done = i < step || (step === 6 && i === 6);
+				li.classList.toggle('done', done);
+				li.classList.toggle('now', i === step);
+				li.querySelector('.mark').textContent = done ? '✓' : i;
+			});
+			tools.forEach(function (t) { t.classList.toggle('on', parseInt(t.getAttribute('data-goto'), 10) === step); });
+			document.getElementById('stepNum').textContent = step;
+			document.getElementById('mobileStep').innerHTML = '<b>' + (step === 0 ? 'Start' : 'Step ' + step) + ': ' + STEPS[step].t + '.</b> ' + STEPS[step].d;
+			if (inCleaning) setBar(STEPS[step].ref, STEPS[step].f);
+		}
+
+		var section = document.getElementById('sheet-cleaning');
+		var PER = 0.55; // screen heights of scrolling per step
+		function layout() { section.style.height = ((STEPS.length - 1) * PER * window.innerHeight + window.innerHeight) + 'px'; }
+		function sectionTop() { return section.getBoundingClientRect().top + window.pageYOffset; }
+		function progressStep() {
+			var span = section.offsetHeight - window.innerHeight;
+			var p = (window.pageYOffset - sectionTop() + 1) / Math.max(1, span);
+			return Math.max(0, Math.min(STEPS.length - 1, Math.floor(p * (STEPS.length - 1) + 0.35)));
+		}
+		function goTo(step) {
+			var span = section.offsetHeight - window.innerHeight;
+			window.scrollTo({ top: sectionTop() + (step / (STEPS.length - 1)) * span + 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+		}
+		document.querySelectorAll('[data-goto]').forEach(function (b) {
+			b.addEventListener('click', function () { goTo(parseInt(b.getAttribute('data-goto'), 10)); });
+		});
+
+		/* ---------- sheet tabs + formula bar follow the scroll ---------- */
+		var tabs = Array.prototype.slice.call(document.querySelectorAll('.sheet-tabs a'));
+		var sheets = Array.prototype.slice.call(document.querySelectorAll('[data-sheet]'));
+		var statusText = document.getElementById('statusText');
 		function onScroll() {
-			if (!ticking) {
-				window.requestAnimationFrame(update);
-				ticking = true;
+			var mid = window.innerHeight * 0.45;
+			var active = sheets[0];
+			sheets.forEach(function (s) { if (s.getBoundingClientRect().top <= mid) active = s; });
+			if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) active = sheets[sheets.length - 1];
+			tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('href') === '#' + active.id); });
+			var wasIn = inCleaning;
+			inCleaning = active.id === 'sheet-cleaning';
+			setStep(progressStep());
+			if (inCleaning) { setBar(STEPS[current].ref, STEPS[current].f); statusText.textContent = current === 6 ? 'Ready · 6 clean rows' : 'Cleaning…'; }
+			else {
+				statusText.textContent = 'Ready';
+				if (wasIn) { var sel = document.querySelector('.c.sel'); if (sel) selectCell(sel); }
 			}
 		}
+		var ticking = false;
+		window.addEventListener('scroll', function () {
+			if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); }
+		}, { passive: true });
+		window.addEventListener('resize', function () { layout(); onScroll(); });
 
-		window.addEventListener("scroll", onScroll, { passive: true });
-		window.addEventListener("resize", onScroll);
-		update();
+		layout();
+		onScroll();
 	})();
 	</script>
+
 </body>
 </html>
