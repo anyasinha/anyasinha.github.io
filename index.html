@@ -424,7 +424,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px;
-		margin-top: 36px;
+		margin-top: 14px;
+	}
+	#castle-hero .hero-actions-label {
+		margin: 36px 0 0;
+		font-size: 0.9rem;
+		font-weight: 500;
+		letter-spacing: 0.02em;
+		opacity: 0.8;
 	}
 	#castle-hero .hero-btn {
 		display: inline-flex;
@@ -457,6 +464,15 @@
 	}
 	#castle-hero .hero-btn.soft:hover {
 		background: #ffd6ec;
+	}
+	#castle-hero .hero-btn.lilac {
+		background: #dcc8ff;
+		border-color: #dcc8ff;
+		color: #34155a !important;
+		box-shadow: 0 10px 24px -12px rgba(200, 170, 255, 0.9);
+	}
+	#castle-hero .hero-btn.lilac:hover {
+		background: #e8dbff;
 	}
 	#castle-hero .hero-btn:focus-visible,
 	#castle-hero .hero-links a:focus-visible,
@@ -1899,9 +1915,12 @@
 
 			<p id="metrics-text"></p>
 
+			<p class="hero-actions-label">Click to view:</p>
+
 			<div class="hero-actions">
-				<a href="#experience" class="hero-btn solid">View work</a>
-				<a href="certifications.html" class="hero-btn soft">See certifications</a>
+				<a href="#experience" class="hero-btn solid">Work</a>
+				<a href="certifications.html" class="hero-btn soft">Certifications</a>
+				<a href="projects.html" class="hero-btn lilac">Projects</a>
 			</div>
 
 		</div>
@@ -3140,6 +3159,12 @@
 					<li>
 						<a href="education.html">
 							Education
+						</a>
+					</li>
+
+					<li>
+						<a href="projects.html">
+							Projects
 						</a>
 					</li>
 
