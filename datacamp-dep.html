@@ -1,152 +1,827 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
 	<title>DataCamp x Data Engineering Pilipinas | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 	<style>
-		*, body, p, li, a { font-family: 'Inter', sans-serif !important; color: #000 !important; }
-		h1, h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 700 !important; }
-		p, li { line-height: 1.8 !important; }
-		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
-		}
-		.page-wrap { max-width: 760px; margin: 0 auto; padding: 80px 30px 100px; }
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
-			margin-right: 24px;
-			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-		}
-		h1 { font-size: 2.6em; margin-bottom: 0.1em; }
-		.exp-date { display: block; font-weight: 700; margin-bottom: 1.5em; }
-		.page-intro { font-size: 1.15em; font-weight: 400 !important; margin-bottom: 1.4em; }
-		.coming-soon {
-			margin-top: 3em;
-			padding: 24px;
-			border: 1px dashed rgba(0,0,0,0.3);
-			border-radius: 8px;
-			text-align: center;
-			font-style: italic;
+		/* =========================================================
+		   DATACAMP x DATA ENGINEERING PILIPINAS
+		   hero → coding exercise → pipeline run → acceptance letter
+		   ========================================================= */
+
+		:root {
+			--navy: #05192d;
+			--navy-2: #13293d;
+			--navy-3: #213147;
+			--green: #03ef62;
+			--green-d: #00c74e;
+			--mint: #e5fbee;
+			--bg: #f7f7fc;
+			--blue: #06bdfc;
+			--purple: #7933ff;
+			--yellow: #fcce0d;
+			--orange: #ff931e;
+			--red: #ff5400;
+			--pink: #ff6ea9;
+			--ink: #05192d;
+			--muted: #5d6a77;
+			--line: #e1e4ea;
+			--sans: 'Inter', system-ui, sans-serif;
+			--head: 'Space Grotesk', 'Inter', sans-serif;
+			--mono: 'JetBrains Mono', ui-monospace, monospace;
 		}
 
-		/* --- logo strip --- */
-		.logo-strip {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 18px;
-			margin-bottom: 1.6em;
-		}
-		.logo-chip {
-			display: flex;
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); overflow-x: hidden; }
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+		.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+		h2 { margin: 0; font-family: var(--head); font-weight: 700; font-size: clamp(2rem, 3.8vw, 2.8rem); line-height: 1.08; letter-spacing: -0.02em; }
+		.sub { margin: 12px 0 0; max-width: 620px; color: var(--muted); font-size: 1.08rem; line-height: 1.6; }
+		code, .mono { font-family: var(--mono); }
+
+		.btn {
+			display: inline-flex;
 			align-items: center;
-			gap: 12px;
-			background: rgba(255,255,255,0.65);
-			border: 1px solid rgba(0,0,0,0.12);
+			gap: 10px;
+			padding: 13px 22px;
+			border: 2px solid transparent;
+			border-radius: 6px;
+			background: var(--green);
+			color: var(--navy);
+			font-weight: 700;
+			font-size: 0.98rem;
+			text-decoration: none;
+			cursor: pointer;
+			transition: background 0.15s ease, transform 0.15s ease;
+		}
+		.btn:hover { background: var(--green-d); transform: translateY(-1px); }
+		.btn.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+		.btn.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+		.btn.outline { background: #fff; border-color: var(--line); color: var(--ink); }
+		.btn.outline:hover { background: var(--bg); }
+		.btn svg { width: 18px; height: 18px; }
+
+		/* ---------- hero ---------- */
+		.hero {
+			position: relative;
+			overflow: hidden;
+			padding: 34px 0 110px;
+			background-color: var(--navy);
+			background-image:
+				linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+			background-size: 48px 48px;
+			color: #fff;
+		}
+		.hero::after {
+			content: '';
+			position: absolute;
+			right: -10%;
+			top: -20%;
+			width: 60%;
+			height: 120%;
+			background: radial-gradient(closest-side, rgba(3, 239, 98, 0.16), transparent);
+			pointer-events: none;
+		}
+		.spark { position: absolute; left: 0; right: 0; bottom: 40px; width: 100%; height: 220px; pointer-events: none; }
+		.spark path { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.35; stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 3.2s ease-out 0.3s forwards; }
+		.spark circle { fill: var(--green); opacity: 0; animation: dot 0.4s ease forwards; }
+		@keyframes draw { to { stroke-dashoffset: 0; } }
+		@keyframes dot { to { opacity: 0.7; } }
+		.back { display: flex; flex-wrap: wrap; gap: 24px; position: relative; z-index: 2; }
+		.back a { font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+		.back a:hover { border-bottom-style: dashed; }
+		.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; align-items: center; margin-top: 56px; }
+		.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+		.chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 7px 16px 7px 8px;
+			border: 1px solid rgba(255, 255, 255, 0.16);
 			border-radius: 999px;
-			padding: 10px 20px 10px 14px;
+			background: rgba(255, 255, 255, 0.06);
+			font-size: 0.86rem;
+			line-height: 1.25;
 		}
-		.logo-chip svg { flex-shrink: 0; display: block; }
-		.logo-chip .chip-text { line-height: 1.25; }
-		.logo-chip .chip-title {
-			display: block;
-			font-weight: 700 !important;
-			font-size: 0.95em;
-			letter-spacing: 0.01em;
-		}
-		.logo-chip .chip-sub {
-			display: block;
-			font-size: 0.75em !important;
-			opacity: 0.65;
-		}
+		.chip svg { flex-shrink: 0; width: 30px; height: 30px; }
+		.chip b { display: block; font-weight: 700; }
+		.chip span span { display: block; opacity: 0.65; font-size: 0.78rem; }
+		.hero h1 { margin: 26px 0 0; font-family: var(--head); font-weight: 700; font-size: clamp(2.8rem, 5.8vw, 4.6rem); line-height: 0.98; letter-spacing: -0.03em; }
+		.org { margin: 14px 0 0; color: var(--green); font-family: var(--head); font-weight: 600; font-size: clamp(1.15rem, 2vw, 1.45rem); }
+		.date { display: inline-block; margin-top: 16px; font-weight: 700; }
+		.intro { margin: 24px 0 0; max-width: 560px; color: rgba(255, 255, 255, 0.82); font-size: 1.1rem; line-height: 1.7; }
+		.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-		/* --- certifications link --- */
-		.cert-link {
+		.cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; padding-bottom: 44px; }
+		.ccard:nth-child(even) { margin-top: 44px; margin-bottom: -44px; }
+		.ccard {
+			position: relative;
+			padding: 18px 18px 16px;
+			border-radius: 10px;
+			background: #fff;
+			color: var(--ink);
+			box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+			transform: rotate(var(--r));
+			animation: floaty 6s ease-in-out infinite;
+			animation-delay: var(--fd);
+			transition: box-shadow 0.2s ease;
+		}
+		.ccard:hover { box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.75), 0 0 0 2px var(--c); z-index: 5; }
+		@keyframes floaty { 50% { transform: rotate(var(--r)) translateY(-8px); } }
+		.ccard .ico { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; background: var(--c); }
+		.ccard .ico svg { width: 26px; height: 26px; }
+		.ccard small { display: block; margin-top: 14px; color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+		.ccard h3 { margin: 3px 0 0; font-family: var(--head); font-size: 1.3rem; line-height: 1.15; }
+		.ccard p { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+		.ccard .tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 3px 10px; border-radius: 4px; background: var(--bg); font-size: 0.78rem; font-weight: 600; }
+		.ccard .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+
+		/* ---------- exercise ---------- */
+		.exercise { padding: 90px 0; }
+		.ws {
+			display: grid;
+			grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+			margin-top: 40px;
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: #fff;
+			box-shadow: 0 30px 60px -40px rgba(5, 25, 45, 0.5);
+		}
+		.ws-left { display: flex; flex-direction: column; padding: 26px 26px 22px; border-right: 1px solid var(--line); }
+		.ex-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+		.ex-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; color: var(--muted); }
+		.ex-label i { display: inline-block; width: 22px; height: 22px; border-radius: 5px; background: var(--navy); }
+		.xp { padding: 4px 10px; border-radius: 99px; background: var(--mint); color: #007a33; font-weight: 800; font-size: 0.85rem; font-family: var(--mono); }
+		.xp s { opacity: 0.5; margin-right: 6px; }
+		.ws-left h3 { margin: 16px 0 10px; font-family: var(--head); font-size: 1.55rem; }
+		.ws-left p { margin: 0 0 12px; color: #2f3b47; line-height: 1.65; }
+		.instr { margin-top: 8px; padding: 16px 18px; border-radius: 8px; background: var(--bg); }
+		.instr b { display: block; margin-bottom: 6px; font-size: 0.92rem; }
+		.instr ul { margin: 0; padding-left: 20px; line-height: 1.7; color: #2f3b47; }
+		.instr code { padding: 1px 6px; border-radius: 4px; background: #fff; border: 1px solid var(--line); font-size: 0.86em; }
+		.hint-btn { align-self: flex-start; margin-top: 16px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+		.hint-btn:hover { background: var(--bg); }
+		.hint { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #fff8dc; color: #6b5200; font-size: 0.94rem; line-height: 1.55; }
+		.hint.show { display: block; animation: fadeUp 0.3s ease; }
+		.feedback { display: none; margin-top: auto; padding: 16px 18px; border-radius: 8px; font-size: 0.96rem; line-height: 1.55; }
+		.feedback.show { display: block; animation: fadeUp 0.3s ease; }
+		.feedback.ok { background: var(--mint); color: #00592a; }
+		.feedback.bad { background: #ffece4; color: #8a2e00; }
+		.feedback b { display: block; font-family: var(--head); font-size: 1.15rem; margin-bottom: 2px; }
+		.feedback .btn { margin-top: 12px; padding: 9px 16px; font-size: 0.9rem; }
+		.spacer { flex: 1; min-height: 18px; }
+		@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
+
+		.ws-right { display: flex; flex-direction: column; background: var(--navy); color: #e8eef5; min-width: 0; }
+		.tabbar { display: flex; align-items: center; gap: 2px; padding: 0 10px; background: var(--navy-2); font-family: var(--mono); font-size: 0.82rem; }
+		.tabbar span { padding: 11px 14px; color: #8fa3b8; }
+		.tabbar span.on { color: #fff; background: var(--navy); border-top: 2px solid var(--green); }
+		.editor { display: grid; grid-template-columns: 38px 1fr; padding: 16px 14px 18px 0; overflow-x: auto; font-family: var(--mono); font-size: 0.92rem; line-height: 1.75; }
+		.gutter { color: #4f6378; text-align: right; padding-right: 14px; user-select: none; }
+		.code { white-space: pre; }
+		.kw { color: var(--pink); }
+		.bi { color: var(--blue); }
+		.st { color: var(--green); }
+		.cm { color: #7d8fa3; font-style: italic; }
+		.blank {
 			display: inline-block;
-			margin-bottom: 2.4em;
-			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-		}
-
-		/* --- acceptance letter --- */
-		.acceptance-feature {
-			margin: 2.6em 0 2.8em;
-			padding: 24px;
-			background: rgba(255,255,255,0.55);
-			border-radius: 16px;
-			border: 1px solid rgba(0,0,0,0.08);
+			min-width: 92px;
+			padding: 0 8px;
+			border: 1.5px dashed #6c849b;
+			border-radius: 4px;
+			background: rgba(255, 255, 255, 0.04);
+			color: #8fa3b8;
+			font-family: var(--mono);
+			line-height: 1.45;
 			text-align: center;
+			vertical-align: baseline;
 		}
-		.acceptance-feature img {
-			max-width: 100%;
-			height: auto;
-			border-radius: 8px;
-			border: 1px solid rgba(0,0,0,0.1);
+		.blank.filled { border-style: solid; border-color: var(--yellow); color: var(--yellow); }
+		.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--navy-3); font-size: 0.86rem; color: #8fa3b8; }
+		.choice {
+			padding: 6px 12px;
+			border: 1px solid var(--navy-3);
+			border-radius: 5px;
+			background: var(--navy-2);
+			color: #fff;
+			font-family: var(--mono);
+			font-size: 0.86rem;
+			cursor: pointer;
+		}
+		.choice:hover { border-color: #6c849b; }
+		.choice[aria-pressed="true"] { border-color: var(--yellow); color: var(--yellow); }
+		.console-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: var(--navy-2); font-family: var(--mono); font-size: 0.82rem; }
+		.console-bar span { padding: 10px 14px; color: #fff; border-top: 2px solid var(--blue); background: var(--navy); }
+		.console {
+			height: 190px;
+			margin: 0;
+			padding: 14px 18px;
+			overflow-y: auto;
+			font-family: var(--mono);
+			font-size: 0.86rem;
+			line-height: 1.6;
+			white-space: pre-wrap;
+			color: #dfe7ef;
+		}
+		.console .dim { color: #6c849b; }
+		.console .err { color: #ff8a65; }
+		.console .caret { display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--green); animation: blink 1s steps(1) infinite; }
+		@keyframes blink { 50% { opacity: 0; } }
+		.run-row { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--navy-3); }
+		.run-row .btn.ghost { padding: 10px 18px; font-size: 0.92rem; }
+		.run-row .btn { padding: 10px 18px; font-size: 0.92rem; }
+
+		/* ---------- pipeline ---------- */
+		.pipe-sec { padding: 20px 0 90px; }
+		.dag {
+			margin-top: 40px;
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: #fff;
+			box-shadow: 0 30px 60px -40px rgba(5, 25, 45, 0.5);
+		}
+		.dag-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+		.dag-id { font-family: var(--mono); font-weight: 700; font-size: 1rem; }
+		.pill { padding: 4px 10px; border-radius: 99px; background: var(--bg); color: var(--muted); font-family: var(--mono); font-size: 0.78rem; }
+		.dag-top .grow { flex: 1; }
+		.legend { display: flex; gap: 12px; color: var(--muted); font-size: 0.8rem; }
+		.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
+		.dag-top .btn { padding: 9px 16px; font-size: 0.9rem; }
+		.graph { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 56px; align-items: center; padding: 50px 40px; background-image: radial-gradient(#dfe3ea 1px, transparent 1.2px); background-size: 18px 18px; }
+		.col { display: flex; flex-direction: column; gap: 34px; }
+		.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+		.edges path { fill: none; stroke: #b7c0cc; stroke-width: 2; transition: stroke 0.3s ease; }
+		.edges path.live { stroke: var(--green-d); stroke-dasharray: 6 6; animation: flow 0.6s linear infinite; }
+		.edges path.done { stroke: var(--green-d); }
+		@keyframes flow { to { stroke-dashoffset: -12; } }
+		.task {
+			position: relative;
+			z-index: 1;
 			display: block;
-			margin: 0 auto;
+			width: 100%;
+			padding: 12px 14px;
+			border: 2px solid #c9d0d9;
+			border-radius: 8px;
+			background: #fff;
+			text-align: left;
+			cursor: pointer;
+			transition: border-color 0.3s ease, background 0.3s ease, transform 0.15s ease;
 		}
-		.acceptance-feature .caption {
-			margin: 14px 0 0;
-			font-size: 0.9em !important;
-			font-style: italic;
-			opacity: 0.65;
+		.task:hover { transform: translateY(-2px); }
+		.task b { display: block; font-family: var(--mono); font-size: 0.86rem; font-weight: 700; }
+		.task small { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 0.74rem; }
+		.task small i { width: 8px; height: 8px; border-radius: 50%; background: #c9d0d9; }
+		.task.running { border-color: var(--blue); background: #ebf9ff; }
+		.task.running small i { background: var(--blue); animation: blink 0.6s steps(1) infinite; }
+		.task.success { border-color: var(--green-d); background: var(--mint); }
+		.task.success small i { background: var(--green-d); }
+		.task.sel { box-shadow: 0 0 0 3px rgba(6, 189, 252, 0.35); }
+		.dag-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+		.details { padding: 20px 22px; }
+		.details small { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+		.details h3 { margin: 4px 0 8px; font-family: var(--mono); font-size: 1.05rem; overflow-wrap: anywhere; }
+		.details p { margin: 0; line-height: 1.65; color: #2f3b47; }
+		.logs { height: 210px; margin: 0; padding: 16px 18px; overflow-y: auto; background: var(--navy); color: #cfe0ef; font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; white-space: pre-wrap; }
+		.logs .ok { color: var(--green); }
+		.logs .run { color: var(--blue); }
+		.logs .dim { color: #6c849b; }
+
+		/* ---------- letter ---------- */
+		.letter-sec { padding: 10px 0 100px; }
+		.letter-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 50px; align-items: center; margin-top: 10px; }
+		.mail {
+			position: relative;
+			margin: 0;
+			overflow: visible;
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			background: #fff;
+			box-shadow: 0 30px 60px -36px rgba(5, 25, 45, 0.55);
+			transform: rotate(1deg);
+		}
+		.mail-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: var(--bg); }
+		.mail-bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4d9e0; }
+		.mail-bar span { margin-left: 10px; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+		.mail button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+		.mail img { display: block; width: 100%; height: auto; border-radius: 0 0 12px 12px; }
+		.mail figcaption { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; font-style: italic; }
+		.stamp {
+			position: absolute;
+			right: -18px;
+			top: -26px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 10px 18px;
+			border: 3px solid var(--green-d);
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.92);
+			color: #00a443;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			transform: rotate(8deg);
+			box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.3);
+		}
+		.stamp b { font-size: 1.2rem; }
+		.stamp span { font-size: 0.72rem; }
+		.lightbox { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 30px; background: rgba(5, 25, 45, 0.88); cursor: zoom-out; }
+		.lightbox.open { display: flex; }
+		.lightbox img { max-width: min(1400px, 100%); max-height: 100%; border-radius: 8px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+
+		/* ---------- footer ---------- */
+		.foot { padding: 80px 0 90px; background: var(--navy); color: #fff; text-align: center; }
+		.foot h2 { color: #fff; }
+		.foot p { margin: 12px auto 0; max-width: 520px; color: rgba(255, 255, 255, 0.72); line-height: 1.6; }
+		.foot .btn { margin-top: 26px; }
+		.foot .back { justify-content: center; margin-top: 40px; }
+
+		/* ---------- responsive ---------- */
+		@media (max-width: 980px) {
+			.hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+			.cards { max-width: 560px; }
+			.ws { grid-template-columns: minmax(0, 1fr); }
+			.ws-left { border-right: 0; border-bottom: 1px solid var(--line); }
+			.graph { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 34px 20px; }
+			.col { flex-direction: row; gap: 14px; }
+			.col .task { flex: 1; }
+			.dag-bottom { grid-template-columns: minmax(0, 1fr); }
+			.letter-grid { grid-template-columns: minmax(0, 1fr); gap: 46px; }
+		}
+		@media (max-width: 600px) {
+			.wrap { padding: 0 18px; }
+			.hero { padding-bottom: 80px; }
+			.cards { gap: 12px; }
+			.ccard { padding: 14px; }
+			.ccard h3 { font-size: 1.12rem; }
+			.ccard p { display: none; }
+			.legend { display: none; }
+			.col { gap: 10px; }
+			.task { padding: 10px; }
+			.task b { font-size: 0.78rem; }
+			.editor { font-size: 0.74rem; }
+			.stamp { right: -6px; top: -30px; padding: 8px 12px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+			.spark path { stroke-dashoffset: 0; }
+			.spark circle { opacity: 0.7; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
-		<a href="index.html" class="back-link">&larr; Back to Home</a>
-		<a href="index.html#experience" class="back-link">&larr; Back to Experience</a>
-		<h1>Scholar &amp; Community Leader | DataCamp x Data Engineering Pilipinas</h1>
-		<span class="exp-date">Jun 2025 - Present</span>
 
-		<!-- Logo strip: hand-drawn marks for DataCamp and Data Engineering Pilipinas -->
-		<div class="logo-strip">
-			<div class="logo-chip">
-				<svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
-					<circle cx="17" cy="17" r="17" fill="#03352B"/>
-					<polyline points="7,22 13,14 18,18 27,8" fill="none" stroke="#05E28B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-					<circle cx="27" cy="8" r="2.4" fill="#05E28B"/>
-				</svg>
-				<span class="chip-text">
-					<span class="chip-title">DataCamp</span>
-					<span class="chip-sub">Merit scholarship</span>
-				</span>
-			</div>
-			<div class="logo-chip">
-				<svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
-					<circle cx="17" cy="17" r="17" fill="#0038A8"/>
-					<path d="M17 6 L19 12 L17 10 L15 12 Z" fill="#FCD116"/>
-					<rect x="10" y="15" width="4" height="10" rx="1" fill="#fff"/>
-					<rect x="15" y="12" width="4" height="13" rx="1" fill="#fff"/>
-					<rect x="20" y="17" width="4" height="8" rx="1" fill="#fff"/>
-					<circle cx="12" cy="13" r="1.4" fill="#CE1126"/>
-					<circle cx="17" cy="10" r="1.4" fill="#CE1126"/>
-					<circle cx="22" cy="15" r="1.4" fill="#CE1126"/>
-				</svg>
-				<span class="chip-text">
-					<span class="chip-title">Data Engineering Pilipinas</span>
-					<span class="chip-sub">Community leadership</span>
-				</span>
+	<!-- ================= HERO ================= -->
+	<header class="hero">
+		<svg class="spark" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+			<path d="M0 190 L90 176 L180 182 L270 150 L360 160 L450 128 L540 136 L630 104 L720 116 L810 86 L900 94 L990 64 L1080 74 L1170 46 L1260 54 L1350 28 L1440 18"/>
+			<circle cx="450" cy="128" r="4" style="animation-delay:1.2s"/><circle cx="810" cy="86" r="4" style="animation-delay:2s"/><circle cx="1170" cy="46" r="4" style="animation-delay:2.8s"/>
+		</svg>
+
+		<div class="wrap">
+			<nav class="back" aria-label="Back">
+				<a href="index.html">&larr; Back to Home</a>
+				<a href="index.html#experience">&larr; Back to Experience</a>
+			</nav>
+
+			<div class="hero-grid">
+				<div>
+					<div class="chips">
+						<span class="chip">
+							<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#03352B"/><polyline points="7,22 13,14 18,18 27,8" fill="none" stroke="#05E28B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="8" r="2.4" fill="#05E28B"/></svg>
+							<span><b>DataCamp</b><span>Merit scholarship</span></span>
+						</span>
+						<span class="chip">
+							<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0038A8"/><path d="M17 6 L19 12 L17 10 L15 12 Z" fill="#FCD116"/><rect x="10" y="15" width="4" height="10" rx="1" fill="#fff"/><rect x="15" y="12" width="4" height="13" rx="1" fill="#fff"/><rect x="20" y="17" width="4" height="8" rx="1" fill="#fff"/><circle cx="12" cy="13" r="1.4" fill="#CE1126"/><circle cx="17" cy="10" r="1.4" fill="#CE1126"/><circle cx="22" cy="15" r="1.4" fill="#CE1126"/></svg>
+							<span><b>Data Engineering Pilipinas</b><span>Community leadership</span></span>
+						</span>
+					</div>
+					<!-- ✏️ EDIT: title, organisations, dates -->
+					<h1>Scholar &amp; Community Leader</h1>
+					<p class="org">DataCamp x Data Engineering Pilipinas</p>
+					<span class="date">Jun 2025 – Present</span>
+					<!-- ✏️ EDIT: intro -->
+					<p class="intro">Supercharging my data engineering and data governance toolkit with pure excitement! Beyond winning a merit-based scholarship, I loved leading community initiatives that made data literacy fun and accessible for aspiring tech learners everywhere.</p>
+					<div class="hero-btns">
+						<!-- ✏️ EDIT: change to datacamp-certifications.html once that page exists -->
+						<a class="btn" href="certifications.html">View my certifications
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						</a>
+						<a class="btn ghost" href="#letter">See the acceptance email</a>
+					</div>
+				</div>
+
+				<div class="cards" aria-label="What this role covers">
+					<div class="ccard" style="--c:var(--yellow); --r:-5deg; --fd:0s;">
+						<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#05192d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 L7 22 L12 19.5 L17 22 L15.5 14"/></svg></span>
+						<small>Scholarship</small>
+						<h3>Merit-based scholarship</h3>
+						<p>Accepted into the Data Engineering Pilipinas 2025 group.</p>
+						<span class="tag"><i></i>Jun 24, 2025</span>
+					</div>
+					<div class="ccard" style="--c:var(--green); --r:4deg; --fd:-1.5s;">
+						<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#05192d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="6" height="5" rx="1"/><rect x="16" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M8 6.5 H16 M5 9 V12 H12 V15 M19 9 V12 H12"/></svg></span>
+						<small>Skill</small>
+						<h3>Data Engineering</h3>
+						<p>Pipelines that move and shape data.</p>
+						<span class="tag"><i></i>In my toolkit</span>
+					</div>
+					<div class="ccard" style="--c:var(--blue); --r:-2deg; --fd:-3s;">
+						<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#05192d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 5 V11 C20 16 16.5 19.5 12 21 C7.5 19.5 4 16 4 11 V5 Z"/><path d="M8.5 11.5 L11 14 L15.5 9.5"/></svg></span>
+						<small>Skill</small>
+						<h3>Data Governance</h3>
+						<p>Keeping data trustworthy and well managed.</p>
+						<span class="tag"><i></i>In my toolkit</span>
+					</div>
+					<div class="ccard" style="--c:var(--pink); --r:5deg; --fd:-4.5s;">
+						<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#05192d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20 C3 15.5 6 13.5 9 13.5 C12 13.5 15 15.5 15.5 20 M15.5 14 C18.5 13.8 21 15.5 21.5 19"/></svg></span>
+						<small>Community</small>
+						<h3>Community initiatives</h3>
+						<p>Making data literacy fun and accessible.</p>
+						<span class="tag"><i></i>Leading</span>
+					</div>
+				</div>
 			</div>
 		</div>
+	</header>
 
-		<a href="datacamp-certifications.html" class="cert-link">View my DataCamp certifications</a>
 
-		<p class="page-intro">Supercharging my data engineering and data governance toolkit with pure excitement! Beyond winning a merit-based scholarship, I loved leading community initiatives that made data literacy fun and accessible for aspiring tech learners everywhere.</p>
+	<main>
 
-		<!-- Scholarship acceptance letter -->
-		<div class="acceptance-feature">
-			<img src="assets/images/Screenshot 2026-09-06 103550.png" alt="DataCamp scholarship acceptance letter">
-			<p class="caption">My DataCamp scholarship acceptance letter</p>
+		<!-- ================= EXERCISE ================= -->
+		<section class="exercise" id="exercise">
+			<div class="wrap">
+				<h2>Try an exercise</h2>
+				<p class="sub">DataCamp teaches by doing, so here is a tiny exercise about me. Fill in the blank, run the code, then submit.</p>
+
+				<div class="ws">
+					<div class="ws-left">
+						<div class="ex-top">
+							<span class="ex-label"><i></i>Exercise</span>
+							<span class="xp" id="xpBadge">100 XP</span>
+						</div>
+						<h3>Meet the scholar</h3>
+						<p>The scholarship came with two big skill areas. They are saved in a list, ready to loop over.</p>
+						<div class="instr">
+							<b>Instructions</b>
+							<ul>
+								<li>Fill in the blank so the <code>for</code> loop goes through Anya's skills.</li>
+								<li>Press <b style="display:inline">Run Code</b> to test it, then <b style="display:inline">Submit Answer</b>.</li>
+							</ul>
+						</div>
+						<button class="hint-btn" id="hintBtn" type="button">Take Hint (-30 XP)</button>
+						<p class="hint" id="hint">The list of skills is stored in a variable called <code>toolkit</code>.</p>
+						<div class="spacer"></div>
+						<div class="feedback" id="feedback" aria-live="polite"></div>
+					</div>
+
+					<div class="ws-right">
+						<div class="tabbar"><span class="on">script.py</span><span>slides</span></div>
+						<!-- ✏️ EDIT (optional): the code is written out line by line here -->
+						<div class="editor" aria-label="Code editor">
+							<div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8</div>
+<div class="code"><span class="cm"># Anya's DataCamp x DEP toolkit</span>
+toolkit = [<span class="st">"data engineering"</span>, <span class="st">"data governance"</span>]
+community = <span class="st">"making data literacy fun and accessible"</span>
+
+<span class="kw">for</span> skill <span class="kw">in</span> <button class="blank" id="blank" type="button" aria-label="Blank: pick an option below">____</button>:
+    <span class="bi">print</span>(<span class="st">"Leveling up:"</span>, skill)
+
+<span class="bi">print</span>(<span class="st">"Also leading community initiatives,"</span>, community)</div>
+						</div>
+						<div class="choices" role="group" aria-label="Fill the blank with">
+							<span>Fill the blank with:</span>
+							<button class="choice" type="button" data-v="toolkit" aria-pressed="false">toolkit</button>
+							<button class="choice" type="button" data-v="community" aria-pressed="false">community</button>
+							<button class="choice" type="button" data-v="range(2)" aria-pressed="false">range(2)</button>
+						</div>
+						<div class="console-bar"><span>IPython Shell</span></div>
+						<pre class="console" id="console" aria-live="polite"><span class="dim">In [1]: </span><span class="caret"></span></pre>
+						<div class="run-row">
+							<button class="btn ghost" id="runBtn" type="button">Run Code</button>
+							<button class="btn" id="submitBtn" type="button">Submit Answer</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= PIPELINE ================= -->
+		<section class="pipe-sec" id="pipeline">
+			<div class="wrap">
+				<h2>My scholarship, as a data pipeline</h2>
+				<p class="sub">Data engineers think in pipelines, so here is this role as one. Press Trigger to run it, and click any task to read what it does.</p>
+
+				<div class="dag">
+					<div class="dag-top">
+						<span class="dag-id">anya_dep_journey</span>
+						<span class="pill">start_date: 2025-06-24</span>
+						<span class="pill">schedule: @daily</span>
+						<span class="grow"></span>
+						<span class="legend"><span><i style="background:#c9d0d9"></i>queued</span><span><i style="background:var(--blue)"></i>running</span><span><i style="background:var(--green-d)"></i>success</span></span>
+						<button class="btn" id="triggerBtn" type="button">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+							Trigger
+						</button>
+					</div>
+
+					<!-- ✏️ EDIT: tasks. data-up lists the task(s) that must finish first -->
+					<div class="graph" id="graph">
+						<svg class="edges" id="edges" aria-hidden="true"></svg>
+						<div class="col">
+							<button class="task" type="button" id="t1" data-up="" data-desc="Won a merit-based scholarship from DataCamp x Data Engineering Pilipinas and joined the DEP 2025 group. The acceptance email arrived on Jun 24, 2025."><b>accept_<wbr>scholarship</b><small><i></i><span>queued</span></small></button>
+						</div>
+						<div class="col">
+							<button class="task" type="button" id="t2" data-up="t1" data-desc="Supercharging my data engineering toolkit through DataCamp."><b>learn_<wbr>data_<wbr>engineering</b><small><i></i><span>queued</span></small></button>
+							<button class="task" type="button" id="t3" data-up="t1" data-desc="Adding data governance to the toolkit, so the data stays trustworthy."><b>learn_<wbr>data_<wbr>governance</b><small><i></i><span>queued</span></small></button>
+						</div>
+						<div class="col">
+							<button class="task" type="button" id="t4" data-up="t2,t3" data-desc="Leading community initiatives with Data Engineering Pilipinas."><b>lead_<wbr>community_<wbr>initiatives</b><small><i></i><span>queued</span></small></button>
+						</div>
+						<div class="col">
+							<button class="task" type="button" id="t5" data-up="t4" data-desc="Making data literacy fun and accessible for aspiring tech learners everywhere."><b>make_<wbr>data_<wbr>literacy_<wbr>fun</b><small><i></i><span>queued</span></small></button>
+						</div>
+					</div>
+
+					<div class="dag-bottom">
+						<div class="details" aria-live="polite">
+							<small>Task details</small>
+							<h3 id="dName">accept_scholarship</h3>
+							<p id="dDesc">Won a merit-based scholarship from DataCamp x Data Engineering Pilipinas and joined the DEP 2025 group. The acceptance email arrived on Jun 24, 2025.</p>
+						</div>
+						<pre class="logs" id="logs"><span class="dim">Waiting for a run. Press Trigger.</span></pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= ACCEPTANCE LETTER ================= -->
+		<section class="letter-sec" id="letter">
+			<div class="wrap letter-grid">
+				<div>
+					<h2>The email that started it</h2>
+					<p class="sub">The welcome email from Data Engineering Pilipinas, accepting me into the DataCamp scholarship. Click it to see it full size.</p>
+				</div>
+				<figure class="mail">
+					<div class="mail-bar"><i></i><i></i><i></i><span>Inbox</span></div>
+					<button type="button" id="openLetter" aria-label="Open the acceptance email full size">
+						<!-- ✏️ EDIT: image path (it lives in your images folder) -->
+						<img src="images/Screenshot%202026-09-06%20103550.png" alt="Welcome email from Data Engineering Pilipinas accepting Anya into the DataCamp scholarship, dated Jun 24, 2025">
+					</button>
+					<figcaption>My DataCamp scholarship acceptance letter</figcaption>
+					<span class="stamp" aria-hidden="true"><b>Accepted</b><span>Jun 24, 2025</span></span>
+				</figure>
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="foot">
+		<div class="wrap">
+			<h2>Course complete. Next up?</h2>
+			<p>See the certifications I have earned along the way.</p>
+			<!-- ✏️ EDIT: change to datacamp-certifications.html once that page exists -->
+			<a class="btn" href="certifications.html">View my certifications
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</a>
+			<nav class="back" aria-label="Back">
+				<a href="index.html#experience">&larr; Back to Experience</a>
+				<a href="index.html">&larr; Back to Home</a>
+			</nav>
 		</div>
+	</footer>
 
-		<div class="coming-soon">More details on this role coming soon.</div>
+	<div class="lightbox" id="lightbox" role="dialog" aria-label="Acceptance email, full size">
+		<img src="images/Screenshot%202026-09-06%20103550.png" alt="Welcome email from Data Engineering Pilipinas accepting Anya into the DataCamp scholarship">
 	</div>
+
+
+	<script>
+	(function () {
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		/* =========================================================
+		   EXERCISE
+		   ========================================================= */
+		var COMMUNITY = 'making data literacy fun and accessible';
+		var choice = null, hinted = false, solved = false, typing = null;
+		var blank = document.getElementById('blank'), cons = document.getElementById('console');
+		var feedback = document.getElementById('feedback'), xpBadge = document.getElementById('xpBadge');
+		var choices = document.querySelectorAll('.choice');
+
+		choices.forEach(function (c) {
+			c.addEventListener('click', function () {
+				if (solved) return;
+				choice = c.dataset.v;
+				choices.forEach(function (o) { o.setAttribute('aria-pressed', o === c); });
+				blank.textContent = choice;
+				blank.classList.add('filled');
+				feedback.className = 'feedback';
+			});
+		});
+		blank.addEventListener('click', function () { if (!solved) choices[0].focus(); });
+
+		function output() {
+			var lines = [];
+			if (!choice) {
+				return { err: true, lines: [
+					'Traceback (most recent call last):',
+					'  File "<stdin>", line 5, in <module>',
+					'    for skill in ____:',
+					"NameError: name '____' is not defined"
+				] };
+			}
+			var items = choice === 'toolkit' ? ['data engineering', 'data governance']
+				: choice === 'range(2)' ? ['0', '1'] : COMMUNITY.split('');
+			items.forEach(function (s) { lines.push('Leveling up: ' + s); });
+			lines.push('Also leading community initiatives, ' + COMMUNITY);
+			return { err: false, lines: lines };
+		}
+		function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+		function run(then) {
+			clearInterval(typing);
+			var out = output();
+			var html = '<span class="dim">In [1]: run script.py\n&lt;script.py&gt; output:</span>\n';
+			cons.innerHTML = html;
+			var i = 0;
+			function finish() {
+				cons.innerHTML = html + '<span class="dim">In [2]: </span><span class="caret"></span>';
+				cons.scrollTop = cons.scrollHeight;
+				if (then) then();
+			}
+			if (reduce) {
+				html += out.lines.map(function (l) { return out.err ? '<span class="err">' + esc(l) + '</span>' : esc(l); }).join('\n') + '\n';
+				finish();
+				return;
+			}
+			typing = setInterval(function () {
+				if (i >= out.lines.length) { clearInterval(typing); finish(); return; }
+				var l = esc(out.lines[i++]);
+				html += (out.err ? '<span class="err">' + l + '</span>' : l) + '\n';
+				cons.innerHTML = html + '<span class="caret"></span>';
+				cons.scrollTop = cons.scrollHeight;
+			}, out.lines.length > 10 ? 35 : 120);
+		}
+		document.getElementById('runBtn').addEventListener('click', function () { run(); });
+
+		function say(ok, title, text, cont) {
+			feedback.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+			feedback.innerHTML = '<b>' + title + '</b>' + text + (cont ? '<br><a class="btn" href="#pipeline">Continue</a>' : '');
+		}
+		document.getElementById('submitBtn').addEventListener('click', function () {
+			if (solved) return;
+			run(function () {
+				if (choice === 'toolkit') {
+					solved = true;
+					var xp = hinted ? 70 : 100;
+					say(true, 'Great work!', 'You looped over the list and printed both skills. You earned ' + xp + ' XP.', true);
+					document.querySelectorAll('.choice, #hintBtn').forEach(function (b) { b.disabled = true; });
+				} else if (choice === 'community') {
+					say(false, 'Not quite.', 'That looped over every letter of the community sentence. Which variable holds the list of skills?');
+				} else if (choice === 'range(2)') {
+					say(false, 'Close!', 'That printed 0 and 1. Loop over the list of skills itself instead.');
+				} else {
+					say(false, 'Fill in the blank first.', 'Pick one of the options under the code, then submit again.');
+				}
+			});
+		});
+		document.getElementById('hintBtn').addEventListener('click', function () {
+			if (hinted) return;
+			hinted = true;
+			document.getElementById('hint').classList.add('show');
+			xpBadge.innerHTML = '<s>100</s>70 XP';
+			this.disabled = true;
+		});
+
+		/* =========================================================
+		   PIPELINE
+		   ========================================================= */
+		var graph = document.getElementById('graph'), edgesSvg = document.getElementById('edges');
+		var tasks = Array.prototype.slice.call(graph.querySelectorAll('.task'));
+		var logs = document.getElementById('logs');
+		var dName = document.getElementById('dName'), dDesc = document.getElementById('dDesc');
+		var edges = [];
+
+		function vertical() { return window.matchMedia('(max-width: 980px)').matches; }
+		function drawEdges() {
+			edgesSvg.innerHTML = '';
+			edges = [];
+			var g = graph.getBoundingClientRect();
+			tasks.forEach(function (t) {
+				if (!t.dataset.up) return;
+				t.dataset.up.split(',').forEach(function (upId) {
+					var u = document.getElementById(upId).getBoundingClientRect(), d = t.getBoundingClientRect();
+					var p;
+					if (vertical()) {
+						var x1 = u.left + u.width / 2 - g.left, y1 = u.bottom - g.top, x2 = d.left + d.width / 2 - g.left, y2 = d.top - g.top, my = (y1 + y2) / 2;
+						p = 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2;
+					} else {
+						var a1 = u.right - g.left, b1 = u.top + u.height / 2 - g.top, a2 = d.left - g.left, b2 = d.top + d.height / 2 - g.top, mx = (a1 + a2) / 2;
+						p = 'M' + a1 + ' ' + b1 + ' C' + mx + ' ' + b1 + ' ' + mx + ' ' + b2 + ' ' + a2 + ' ' + b2;
+					}
+					var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+					path.setAttribute('d', p);
+					path.dataset.from = upId;
+					path.dataset.to = t.id;
+					edgesSvg.appendChild(path);
+					edges.push(path);
+				});
+			});
+			paintEdges();
+		}
+		function stateOf(id) { var t = document.getElementById(id); return t.classList.contains('success') ? 'success' : t.classList.contains('running') ? 'running' : 'queued'; }
+		function paintEdges() {
+			edges.forEach(function (e) {
+				var from = stateOf(e.dataset.from), to = stateOf(e.dataset.to);
+				e.classList.toggle('done', from === 'success' && to === 'success');
+				e.classList.toggle('live', from === 'success' && to === 'running');
+			});
+		}
+		function setState(t, s) {
+			t.classList.remove('running', 'success');
+			if (s !== 'queued') t.classList.add(s);
+			t.querySelector('small span').textContent = s;
+			paintEdges();
+		}
+		function select(t) {
+			tasks.forEach(function (o) { o.classList.toggle('sel', o === t); });
+			dName.textContent = t.querySelector('b').textContent;
+			dDesc.textContent = t.dataset.desc;
+		}
+		tasks.forEach(function (t) { t.addEventListener('click', function () { select(t); }); });
+		select(tasks[0]);
+
+		function log(cls, text) {
+			logs.innerHTML += '\n<span class="' + cls + '">' + text + '</span>';
+			logs.scrollTop = logs.scrollHeight;
+		}
+		var runId = 0;
+		function trigger() {
+			var my = ++runId;
+			tasks.forEach(function (t) { setState(t, 'queued'); });
+			logs.innerHTML = '<span class="dim">▶ DAG run triggered: anya_dep_journey</span>';
+			var STEP = reduce ? 0 : 1100;
+			var done = {};
+			function ready(t) { return !t.dataset.up || t.dataset.up.split(',').every(function (u) { return done[u]; }); }
+			function tick() {
+				if (my !== runId) return;
+				var wave = tasks.filter(function (t) { return !done[t.id] && !t.classList.contains('running') && ready(t); });
+				if (!wave.length) {
+					log('ok', 'DAG run finished: ' + tasks.length + '/' + tasks.length + ' tasks succeeded ✓');
+					return;
+				}
+				wave.forEach(function (t) {
+					setState(t, 'running');
+					log('run', 'INFO  ' + t.querySelector('b').textContent + ' → running');
+				});
+				select(wave[0]);
+				setTimeout(function () {
+					if (my !== runId) return;
+					wave.forEach(function (t) {
+						setState(t, 'success');
+						done[t.id] = true;
+						log('ok', 'INFO  ' + t.querySelector('b').textContent + ' → success');
+					});
+					setTimeout(tick, reduce ? 0 : 350);
+				}, STEP);
+			}
+			setTimeout(tick, reduce ? 0 : 400);
+		}
+		document.getElementById('triggerBtn').addEventListener('click', trigger);
+
+		drawEdges();
+		var rt;
+		window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawEdges, 120); });
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawEdges);
+
+		// run it once on its own the first time it scrolls into view
+		if ('IntersectionObserver' in window) {
+			var io = new IntersectionObserver(function (entries) {
+				if (entries[0].isIntersecting) { io.disconnect(); trigger(); }
+			}, { threshold: 0.45 });
+			io.observe(graph);
+		}
+
+		/* ---------- letter lightbox ---------- */
+		var lb = document.getElementById('lightbox');
+		document.getElementById('openLetter').addEventListener('click', function () { lb.classList.add('open'); });
+		lb.addEventListener('click', function () { lb.classList.remove('open'); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+	})();
+	</script>
+
 </body>
 </html>
