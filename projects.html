@@ -1,0 +1,436 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<title>Projects | Anya Sinha</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+	<style>
+		/* =========================================================
+		   PROJECTS LANDING — two worlds side by side
+		   Left  = Marketing & Business (matches the main portfolio)
+		   Right = Data Science (space lab)
+		   ========================================================= */
+		:root {
+			--ink: #1d1626;
+			--plum: #6b4a7a;
+			--space: #0a0f2c;
+			--space-2: #170c36;
+			--cyan: #6ff3ff;
+			--violet: #a78bfa;
+			--pink: #ff9ad5;
+			--starlight: #e8ecff;
+			--haze: #9aa3d6;
+		}
+		* { box-sizing: border-box; }
+		html, body { margin: 0; height: 100%; }
+		body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--space); }
+		a { color: inherit; text-decoration: none; }
+
+		.worlds { display: flex; min-height: 100vh; }
+
+		.world {
+			position: relative;
+			flex: 1 1 0;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding: 120px 6vw 9vh;
+			transition: flex-grow 0.7s cubic-bezier(.2, .8, .2, 1);
+			outline: none;
+		}
+		@media (hover: hover) and (min-width: 900px) {
+			.worlds:hover .world { flex-grow: 0.8; }
+			.worlds .world:hover, .worlds .world:focus-visible { flex-grow: 1.25; }
+		}
+
+		/* ---------- top bar ---------- */
+		.topbar {
+			position: absolute;
+			top: 0; left: 0; right: 0;
+			z-index: 20;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 26px 4vw;
+			pointer-events: none;
+		}
+		.topbar a, .topbar span { pointer-events: auto; }
+		.home-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 9px 16px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.7);
+			border: 1px solid rgba(29, 22, 38, 0.1);
+			font-weight: 600;
+			font-size: 0.88rem;
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			transition: background 0.2s ease;
+		}
+		.home-link:hover { background: #fff; }
+		.home-link:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+		.site-tag {
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 0.8rem;
+			color: var(--haze);
+		}
+
+		/* =========================================================
+		   LEFT — MARKETING & BUSINESS
+		   ========================================================= */
+		.world-mkt {
+			background: linear-gradient(160deg, #f6e7ff 0%, #eaf5ff 45%, #fff7e7 100%);
+		}
+		.mkt-collage {
+			position: absolute;
+			top: 14vh;
+			right: 6vw;
+			width: min(340px, 52%);
+			height: 46vh;
+			pointer-events: none;
+		}
+		.print {
+			position: absolute;
+			width: 62%;
+			aspect-ratio: 4 / 5;
+			padding: 8px 8px 30px;
+			background: #fff;
+			border-radius: 4px;
+			box-shadow: 0 22px 40px -18px rgba(107, 74, 122, 0.45);
+			transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+		}
+		.print img { width: 100%; height: 100%; object-fit: cover; display: block; background: #f3e8f7; }
+		.print.p1 { left: 0; top: 8%; transform: rotate(-8deg); }
+		.print.p2 { right: 0; top: 0; transform: rotate(6deg); }
+		.world-mkt:hover .print.p1 { transform: rotate(-12deg) translate(-12px, 6px); }
+		.world-mkt:hover .print.p2 { transform: rotate(9deg) translate(12px, -6px); }
+
+		.mkt-title {
+			font-family: 'Cormorant Garamond', serif;
+			font-weight: 700;
+			font-size: clamp(3rem, 6.4vw, 6rem);
+			line-height: 0.92;
+			letter-spacing: -0.02em;
+			margin: 0 0 22px;
+			color: var(--ink);
+		}
+		.mkt-title em { font-weight: 400; display: block; }
+		.world-mkt p {
+			max-width: 30ch;
+			font-size: 1.05rem;
+			line-height: 1.7;
+			color: #4b3f57;
+			margin: 0 0 30px;
+		}
+		.mkt-cta {
+			align-self: flex-start;
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 15px 26px;
+			border-radius: 999px;
+			background: var(--ink);
+			color: #fff;
+			font-weight: 600;
+			transition: gap 0.3s ease, background 0.3s ease;
+		}
+		.world-mkt:hover .mkt-cta { gap: 18px; background: var(--plum); }
+		.mkt-cta svg { width: 18px; height: 18px; }
+		.world-mkt:focus-visible .mkt-cta { outline: 2px solid var(--plum); outline-offset: 4px; }
+
+		/* butterflies */
+		.butterfly { position: absolute; width: 18px; height: 14px; animation: drift 9s ease-in-out infinite; pointer-events: none; }
+		.butterfly .wing { position: absolute; top: 0; width: 9px; height: 13px; animation: flap 0.4s ease-in-out infinite alternate; }
+		.butterfly .wing.l { left: 0; transform-origin: right center; border-radius: 65% 65% 65% 8%; background: linear-gradient(135deg, #f8b4d8, #d47caf); }
+		.butterfly .wing.r { right: 0; transform-origin: left center; border-radius: 65% 65% 8% 65%; background: linear-gradient(225deg, #e8c4ff, #b985df); }
+		.butterfly.gold .wing.l { background: linear-gradient(135deg, #ffeab0, #efc060); }
+		.butterfly.gold .wing.r { background: linear-gradient(225deg, #fff0c3, #e8b553); }
+		@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+		@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(14px, -20px) rotate(6deg); } }
+
+		/* =========================================================
+		   RIGHT — DATA SCIENCE
+		   ========================================================= */
+		.world-ds {
+			background:
+				radial-gradient(ellipse at 80% 10%, rgba(167, 139, 250, 0.28), transparent 55%),
+				radial-gradient(ellipse at 10% 90%, rgba(111, 243, 255, 0.14), transparent 50%),
+				linear-gradient(180deg, var(--space) 0%, var(--space-2) 100%);
+			color: var(--starlight);
+		}
+		.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+		.grid-floor {
+			position: absolute;
+			left: -50%; right: -50%;
+			bottom: -2px;
+			height: 38vh;
+			background-image:
+				linear-gradient(rgba(111, 243, 255, 0.35) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(111, 243, 255, 0.35) 1px, transparent 1px);
+			background-size: 56px 56px;
+			transform: perspective(380px) rotateX(62deg);
+			transform-origin: bottom;
+			-webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+			mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+			animation: grid-run 3s linear infinite;
+		}
+		@keyframes grid-run { to { background-position: 0 56px, 0 0; } }
+
+		.planet {
+			position: absolute;
+			top: 13vh; right: 8%;
+			width: 96px; height: 96px;
+			border-radius: 50%;
+			background: radial-gradient(circle at 32% 30%, #ffd6f0, #c58cff 45%, #5b3fb8 100%);
+			box-shadow: 0 0 60px rgba(197, 140, 255, 0.45);
+		}
+		.planet::after {
+			content: '';
+			position: absolute;
+			left: -34px; right: -34px;
+			top: 38px; height: 22px;
+			border-radius: 50%;
+			border: 3px solid rgba(255, 214, 240, 0.7);
+			border-top-color: transparent;
+			transform: rotate(-16deg);
+		}
+
+		.ds-bot {
+			position: absolute;
+			top: 9vh;
+			left: 50%;
+			width: 150px;
+			margin-left: -75px;
+			animation: hover-float 5s ease-in-out infinite;
+			z-index: 2;
+		}
+		@keyframes hover-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+
+		.ds-content { position: relative; z-index: 3; }
+		.prompt {
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 0.86rem;
+			color: var(--cyan);
+			margin: 0 0 16px;
+			white-space: nowrap;
+		}
+		.prompt .caret { display: inline-block; width: 8px; height: 1em; background: var(--cyan); vertical-align: -2px; animation: caret 1s step-end infinite; }
+		@keyframes caret { 50% { opacity: 0; } }
+
+		.ds-title {
+			font-family: 'Space Grotesk', sans-serif;
+			font-weight: 700;
+			font-size: clamp(3rem, 6.4vw, 6rem);
+			line-height: 0.92;
+			letter-spacing: -0.03em;
+			margin: 0 0 22px;
+			color: var(--starlight);
+			text-shadow: 0 0 28px rgba(111, 243, 255, 0.35);
+		}
+		.world-ds p {
+			max-width: 32ch;
+			font-size: 1.05rem;
+			line-height: 1.7;
+			color: var(--haze);
+			margin: 0 0 30px;
+		}
+		.ds-cta {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 14px 24px;
+			border-radius: 12px;
+			border: 1.5px solid var(--cyan);
+			color: var(--cyan);
+			font-family: 'JetBrains Mono', monospace;
+			font-weight: 600;
+			font-size: 0.95rem;
+			background: rgba(111, 243, 255, 0.06);
+			box-shadow: 0 0 0 rgba(111, 243, 255, 0);
+			transition: box-shadow 0.3s ease, background 0.3s ease, gap 0.3s ease;
+		}
+		.world-ds:hover .ds-cta { background: rgba(111, 243, 255, 0.14); box-shadow: 0 0 26px rgba(111, 243, 255, 0.45); gap: 18px; }
+		.ds-cta svg { width: 18px; height: 18px; }
+		.world-ds:focus-visible .ds-cta { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+		/* ---------- robot parts (shared) ---------- */
+		.bot-svg { width: 100%; height: auto; display: block; overflow: visible; }
+		.bot-eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+		@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+		.bot-eyes { transition: transform 0.15s ease-out; }
+		.bot-tip { animation: tip 1.6s ease-in-out infinite; }
+		@keyframes tip { 50% { opacity: 0.35; } }
+		.bot-core { animation: tip 2.4s ease-in-out infinite; }
+		.bot-wave { transform-box: view-box; transform-origin: 109px 100px; animation: wave 1.2s ease-in-out infinite alternate; }
+		@keyframes wave { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+		.bot-flame { transform-box: fill-box; transform-origin: top center; animation: flame 0.18s ease-in-out infinite alternate; }
+		@keyframes flame { to { transform: scaleY(0.7); } }
+
+		/* =========================================================
+		   RESPONSIVE + MOTION
+		   ========================================================= */
+		@media (max-width: 899px) {
+			.worlds { flex-direction: column; }
+			.world { min-height: 82vh; padding: 110px 26px 56px; }
+			.world-ds { min-height: 78vh; padding-top: 60px; }
+			.mkt-collage { top: 90px; right: 20px; width: 56%; height: 36vh; }
+			.ds-bot { top: 70px; width: 140px; margin-left: -70px; }
+			.planet { top: 60px; width: 70px; height: 70px; }
+			.planet::after { top: 26px; height: 18px; left: -26px; right: -26px; }
+			.topbar { padding: 20px 20px; }
+			.site-tag { display: none; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+		}
+	</style>
+</head>
+<body>
+
+	<div class="topbar">
+		<a href="index.html" class="home-link">&larr; Back to home</a>
+		<span class="site-tag">anya sinha / projects</span>
+	</div>
+
+	<main class="worlds">
+
+		<!-- ============ LEFT: MARKETING & BUSINESS ============ -->
+		<a class="world world-mkt" href="marketingprojects.html" aria-label="Open marketing and business projects">
+			<!-- ✏️ EDIT: the two photos in the collage. Use any image name from your images folder (no extension needed). -->
+			<div class="mkt-collage" aria-hidden="true">
+				<div class="print p1"><img data-image-base="h2go-1" alt=""></div>
+				<div class="print p2"><img data-image-base="Copy of FHMoms Pubmats" alt=""></div>
+			</div>
+
+			<div class="butterfly" style="left: 12%; top: 22%;" aria-hidden="true"><div class="wing l"></div><div class="wing r"></div></div>
+			<div class="butterfly gold" style="left: 40%; top: 14%; animation-delay: 2s;" aria-hidden="true"><div class="wing l"></div><div class="wing r"></div></div>
+			<div class="butterfly" style="left: 30%; top: 44%; animation-delay: 4s;" aria-hidden="true"><div class="wing l"></div><div class="wing r"></div></div>
+
+			<h2 class="mkt-title">Marketing <em>&amp; Business</em></h2>
+			<p>Campaigns, product pitches and the strategy behind them.</p>
+			<span class="mkt-cta">
+				Open marketing projects
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+			</span>
+		</a>
+
+		<!-- ============ RIGHT: DATA SCIENCE ============ -->
+		<a class="world world-ds" href="datascienceprojects.html" aria-label="Open data science projects">
+			<canvas class="stars" aria-hidden="true"></canvas>
+			<div class="planet" aria-hidden="true"></div>
+			<div class="grid-floor" aria-hidden="true"></div>
+			<div class="ds-bot" data-bot="helmet wave" aria-hidden="true"></div>
+
+			<div class="ds-content">
+				<p class="prompt">anya@lab:~$ ls data-science/ <span class="caret"></span></p>
+				<h2 class="ds-title">Data Science</h2>
+				<p>Machine learning, forecasting and dashboards built from real datasets.</p>
+				<span class="ds-cta">
+					Launch data projects
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+				</span>
+			</div>
+		</a>
+
+	</main>
+
+	<script>
+	(function () {
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		/* ---------- load images: tries .png, .jpg, .jpeg, .webp ---------- */
+		var exts = ['.png', '.jpg', '.jpeg', '.webp'];
+		document.querySelectorAll('img[data-image-base]').forEach(function (img) {
+			var i = 0, base = img.getAttribute('data-image-base');
+			function next() {
+				if (i >= exts.length) { (img.closest('.print') || img).style.display = 'none'; return; }
+				img.src = 'images/' + encodeURIComponent(base) + exts[i++];
+			}
+			img.addEventListener('error', next);
+			next();
+		});
+
+		/* ---------- cute robot builder ---------- */
+		function robot(opts) {
+			var body = '#e4ecff', shade = '#b8c6f6', glow = '#6ff3ff';
+			var wave = opts.indexOf('wave') > -1, jet = opts.indexOf('jet') > -1, helmet = opts.indexOf('helmet') > -1;
+			return '<svg class="bot-svg" viewBox="0 0 140 170">' +
+				(jet ? '<g class="bot-flame"><path d="M54 138q7 26 14 0z" fill="#ffb86b"/><path d="M72 138q7 26 14 0z" fill="#ffb86b"/><path d="M58 138q3 13 6 0z" fill="#fff3c4"/><path d="M76 138q3 13 6 0z" fill="#fff3c4"/></g>' : '') +
+				'<line x1="70" y1="30" x2="70" y2="15" stroke="' + shade + '" stroke-width="4" stroke-linecap="round"/>' +
+				'<circle class="bot-tip" cx="70" cy="12" r="6" fill="#ff9ad5"/>' +
+				'<rect x="21" y="45" width="11" height="22" rx="5" fill="' + shade + '"/>' +
+				'<rect x="108" y="45" width="11" height="22" rx="5" fill="' + shade + '"/>' +
+				'<rect x="28" y="28" width="84" height="62" rx="26" fill="' + body + '"/>' +
+				'<rect x="38" y="38" width="64" height="42" rx="18" fill="#0d1440"/>' +
+				'<g class="bot-eyes"><ellipse class="bot-eye" cx="57" cy="57" rx="7" ry="8" fill="' + glow + '"/><ellipse class="bot-eye" cx="83" cy="57" rx="7" ry="8" fill="' + glow + '"/></g>' +
+				'<circle cx="46" cy="71" r="4" fill="#ff9ad5" opacity=".75"/><circle cx="94" cy="71" r="4" fill="#ff9ad5" opacity=".75"/>' +
+				'<path d="M63 70q7 6 14 0" stroke="' + glow + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+				'<rect x="62" y="89" width="16" height="9" fill="' + shade + '"/>' +
+				'<rect x="24" y="100" width="13" height="32" rx="6.5" fill="' + shade + '"/>' +
+				'<g class="' + (wave ? 'bot-wave' : '') + '"><rect x="103" y="' + (wave ? 70 : 100) + '" width="13" height="32" rx="6.5" fill="' + shade + '"/></g>' +
+				'<rect x="40" y="96" width="60" height="44" rx="18" fill="' + body + '"/>' +
+				'<circle class="bot-core" cx="70" cy="117" r="8" fill="' + glow + '"/>' +
+				(jet ? '' : '<rect x="51" y="138" width="13" height="15" rx="6" fill="' + shade + '"/><rect x="76" y="138" width="13" height="15" rx="6" fill="' + shade + '"/>') +
+				(helmet ? '<circle cx="70" cy="58" r="52" fill="rgba(180,220,255,.07)" stroke="rgba(210,238,255,.6)" stroke-width="2.5"/><path d="M38 32q12-14 30-16" stroke="rgba(255,255,255,.7)" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') +
+				'</svg>';
+		}
+		var bots = document.querySelectorAll('[data-bot]');
+		bots.forEach(function (el) { el.innerHTML = robot(el.getAttribute('data-bot')); });
+
+		/* eyes follow the cursor */
+		if (!reduceMotion) {
+			window.addEventListener('pointermove', function (e) {
+				bots.forEach(function (el) {
+					var r = el.getBoundingClientRect();
+					var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.35);
+					var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(5, d / 40);
+					el.querySelector('.bot-eyes').style.transform = 'translate(' + (dx / d * k).toFixed(2) + 'px,' + (dy / d * k * 0.7).toFixed(2) + 'px)';
+				});
+			});
+		}
+
+		/* ---------- starfield ---------- */
+		document.querySelectorAll('canvas.stars').forEach(function (cv) {
+			var ctx = cv.getContext('2d'), stars = [], shoot = null, w, h, dpr;
+			function size() {
+				dpr = Math.min(window.devicePixelRatio || 1, 2);
+				w = cv.clientWidth; h = cv.clientHeight;
+				cv.width = w * dpr; cv.height = h * dpr;
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				stars = [];
+				var n = Math.round(w * h / 2600);
+				for (var i = 0; i < n; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + 0.2, p: Math.random() * 6.28, s: Math.random() * 0.02 + 0.005, c: Math.random() < 0.15 ? '#ffd6f0' : (Math.random() < 0.2 ? '#bff9ff' : '#ffffff') });
+			}
+			function frame() {
+				ctx.clearRect(0, 0, w, h);
+				stars.forEach(function (s) {
+					s.p += s.s;
+					ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.p));
+					ctx.fillStyle = s.c;
+					ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+				});
+				if (!shoot && Math.random() < 0.004) shoot = { x: Math.random() * w * 0.6, y: Math.random() * h * 0.4, life: 0 };
+				if (shoot) {
+					shoot.life += 1;
+					var len = 90, x = shoot.x + shoot.life * 7, y = shoot.y + shoot.life * 3;
+					var g = ctx.createLinearGradient(x - len, y - len * 0.43, x, y);
+					g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0.9)');
+					ctx.globalAlpha = 1 - shoot.life / 45; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+					ctx.beginPath(); ctx.moveTo(x - len, y - len * 0.43); ctx.lineTo(x, y); ctx.stroke();
+					if (shoot.life > 45) shoot = null;
+				}
+				ctx.globalAlpha = 1;
+				if (!reduceMotion) requestAnimationFrame(frame);
+			}
+			size(); frame();
+			window.addEventListener('resize', function () { size(); if (reduceMotion) frame(); });
+		});
+	})();
+	</script>
+</body>
+</html>
