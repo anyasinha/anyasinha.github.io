@@ -1,852 +1,1109 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
-
 	<title>Education | Anya Sinha</title>
-
 	<meta charset="utf-8">
-
-	<meta
-		name="viewport"
-		content="width=device-width, initial-scale=1, user-scalable=no"
-	>
-
-	<link
-		href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-		rel="stylesheet"
-	>
-
-	<link
-		rel="stylesheet"
-		href="assets/css/main.css"
-	>
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 	<style>
+		/* =========================================================
+		   EDUCATION — inside the castle tower.
+		   A spiral staircase: one step per term, climbed by scrolling.
+		   All course data lives in the list at the bottom of the page
+		   (inside <div id="courseData">); the staircase is built from it.
+		   ========================================================= */
 
-		*,
-		body,
-		p,
-		li,
-		a,
-		span,
-		summary,
-		td,
-		th {
-			font-family: 'Inter', sans-serif !important;
-			color: #000 !important;
+		:root {
+			--ink: #2b1838;
+			--muted: #6d5378;
+			--pink: #ff8cc6;
+			--pink-deep: #e0599f;
+			--pink-soft: #ffe3f1;
+			--lilac: #a77fe0;
+			--lilac-deep: #7f55c4;
+			--lilac-soft: #efe6ff;
+			--gold: #ffcf5c;
+			--card: rgba(255, 255, 255, 0.78);
+			--line: rgba(70, 30, 90, 0.1);
 		}
 
-		h1,
-		h2,
-		h3,
-		h4 {
-			font-family: 'Cormorant Garamond', serif !important;
-			font-weight: 700 !important;
-			color: #000 !important;
-		}
-
-		p,
-		li {
-			line-height: 1.8 !important;
-		}
-
-		html {
-			scroll-behavior: smooth;
-		}
-
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
 		body {
 			margin: 0;
 			min-height: 100vh;
-
-			background: linear-gradient(
-				160deg,
-				#ffd9ec 0%,
-				#ffc2dd 22%,
-				#f3b6e8 45%,
-				#d9b8f0 68%,
-				#eaf5ff 88%,
-				#fff 100%
-			);
-
+			font-family: 'Inter', sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(ellipse at 50% 0%, #fff7fb 0%, rgba(255, 247, 251, 0) 60%),
+				linear-gradient(180deg, #fbe9f4 0%, #f3e2f7 45%, #e9ddf6 100%);
 			background-attachment: fixed;
 		}
+		a { color: inherit; text-decoration: none; }
+		h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 700; margin: 0; }
 
-		.page-wrap {
-			width: 100%;
-			max-width: 1100px;
+		/* ---------- tower windows (inside the climb) ---------- */
+		.window {
+			position: absolute;
+			top: 18%;
+			z-index: 0;
+			width: 110px;
+			height: 52%;
+			border-radius: 55px 55px 8px 8px;
+			border: 9px solid #4a2a66;
+			box-shadow: 0 0 60px rgba(160, 120, 255, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.08);
+			background:
+				radial-gradient(1.5px 1.5px at 22% 18%, #fff, transparent),
+				radial-gradient(1px 1px at 68% 12%, #fff, transparent),
+				radial-gradient(1.5px 1.5px at 40% 34%, #fff, transparent),
+				radial-gradient(1px 1px at 78% 42%, #fff, transparent),
+				radial-gradient(1.5px 1.5px at 18% 56%, #fff, transparent),
+				radial-gradient(1px 1px at 60% 66%, #fff, transparent),
+				radial-gradient(1px 1px at 34% 80%, #fff, transparent),
+				radial-gradient(1.5px 1.5px at 82% 86%, #fff, transparent),
+				radial-gradient(circle at 68% 20%, #fff3cf 0 8px, rgba(255, 243, 207, 0.25) 9px, transparent 22px),
+				linear-gradient(180deg, #2c1b66 0%, #5b3496 60%, #b065a8 100%);
+			pointer-events: none;
+		}
+		.window::after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 0;
+			bottom: 0;
+			width: 5px;
+			margin-left: -2.5px;
+			background: #4a2a66;
+		}
+		.window.w-left { left: 1%; }
+		.window.w-right { right: 1%; }
+
+		/* floating dust in the tower */
+		.mote {
+			position: absolute;
+			z-index: 0;
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: #ffe9b0;
+			box-shadow: 0 0 8px 2px rgba(255, 220, 140, 0.6);
+			opacity: 0.6;
+			animation: mote 9s ease-in-out infinite;
+			pointer-events: none;
+		}
+		@keyframes mote {
+			0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+			50% { transform: translate(var(--mx), var(--my)); opacity: 0.8; }
+		}
+
+		/* ---------- page shell ---------- */
+		.page {
+			position: relative;
+			z-index: 1;
+		}
+		.top {
+			max-width: 1180px;
 			margin: 0 auto;
-			padding: 80px 30px 100px;
-			box-sizing: border-box;
+			padding: 28px 28px 0;
 		}
-
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
+		.pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 10px 18px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.7);
+			border: 1px solid var(--line);
 			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000 !important;
+			font-size: 0.88rem;
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			transition: background 0.2s ease, transform 0.2s ease;
+		}
+		.pill:hover { background: #fff; transform: translateY(-1px); }
+		a:focus-visible, button:focus-visible, summary:focus-visible, .tread:focus-visible {
+			outline: 2px solid var(--pink-deep);
+			outline-offset: 3px;
 		}
 
-		h1 {
-			font-size: 3em;
-			margin-bottom: 0.1em;
+		/* ---------- intro ---------- */
+		.intro {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 70px 28px 40px;
 			text-align: center;
 		}
-
-		.page-intro {
-			max-width: 750px;
-			margin: 0 auto 3em;
-			font-size: 1.15em;
-			font-weight: 400 !important;
-			text-align: center;
-			color: #6b3a5e !important;
+		.intro h1 {
+			font-size: clamp(3.4rem, 9vw, 6.2rem);
+			line-height: 0.95;
+			letter-spacing: -0.02em;
 		}
-
+		.lede {
+			max-width: 560px;
+			margin: 20px auto 0;
+			font-size: 1.12rem;
+			line-height: 1.75;
+			color: var(--muted);
+		}
 		.schools {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
-			gap: 40px;
+			gap: 26px;
+			margin-top: 54px;
+			text-align: left;
 		}
-
-		.school-card {
-			background: rgba(255, 255, 255, 0.72);
-			border-radius: 14px;
-			padding: 34px 28px;
-			text-align: center;
-			box-shadow: 0 18px 40px rgba(105, 52, 105, 0.08);
+		.school {
+			position: relative;
 			display: flex;
 			flex-direction: column;
+			padding: 30px 30px 26px;
+			border-radius: 26px;
+			background: var(--card);
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			box-shadow: 0 24px 50px -30px rgba(90, 40, 110, 0.45);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
 		}
-
-		.school-logo-box {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			height: 100px;
-			margin-bottom: 22px;
+		.school-logo {
+			height: 64px;
+			margin-bottom: 20px;
 		}
-
-		.school-logo-box img {
-			max-width: 100%;
-			max-height: 100%;
+		.school-logo img {
+			height: 100%;
+			max-width: 220px;
 			object-fit: contain;
 		}
-
-		#uh-logo {
-			mix-blend-mode: multiply;
-		}
-
-		.school-card h2 {
-			font-size: 1.7em;
-			margin-bottom: 6px;
-		}
-
-		.school-card .degree {
+		.school.uh .school-logo img { mix-blend-mode: multiply; }
+		.school-tag {
+			position: absolute;
+			top: 26px;
+			right: 26px;
+			padding: 5px 12px;
+			border-radius: 999px;
+			font-size: 0.75rem;
 			font-weight: 700;
-			font-size: 1.05em;
-			margin-bottom: 14px;
+			letter-spacing: 0.06em;
+		}
+		.school.aim .school-tag { background: var(--pink-soft); color: var(--pink-deep); }
+		.school.uh .school-tag { background: var(--lilac-soft); color: var(--lilac-deep); }
+		.school h2 { font-size: 1.75rem; line-height: 1.1; }
+		.school .degree { margin: 8px 0 12px; font-weight: 600; font-size: 0.98rem; }
+		.school .blurb { margin: 0; line-height: 1.7; color: var(--muted); font-size: 0.95rem; }
+		.school .total {
+			margin-top: 18px;
+			padding-top: 14px;
+			border-top: 1px solid var(--line);
+			font-size: 0.88rem;
+			color: var(--muted);
+		}
+		.school .total b { color: var(--ink); font-size: 1.05rem; }
+
+		.climb-cta {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			margin-top: 56px;
+			font-weight: 600;
+			font-size: 0.95rem;
+			color: var(--muted);
+		}
+		.climb-cta span {
+			display: block;
+			font-size: 1.3rem;
+			animation: nudge 1.8s ease-in-out infinite;
+		}
+		@keyframes nudge { 50% { transform: translateY(6px); } }
+
+		/* ---------- the climb (sticky stage) ---------- */
+		.climb {
+			position: relative;
+			display: none;
+			background: #23123a;
+		}
+		.js .climb { display: block; }
+		.fade {
+			display: none;
+			height: 34vh;
+			pointer-events: none;
+		}
+		.js .fade { display: block; }
+		.fade.in { background: linear-gradient(180deg, rgba(35, 18, 58, 0) 0%, rgba(176, 96, 176, 0.35) 40%, rgba(72, 34, 104, 0.88) 78%, #23123a 100%); }
+		.fade.out { background: linear-gradient(180deg, #23123a 0%, rgba(72, 34, 104, 0.88) 22%, rgba(176, 96, 176, 0.35) 60%, rgba(35, 18, 58, 0) 100%); }
+		.stage {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			height: 100svh;
+			display: flex;
+			align-items: center;
+			margin: 0 auto;
+			padding: 0 max(28px, calc((100vw - 1240px) / 2));
+			gap: 24px;
+			overflow: hidden;
+			background:
+				radial-gradient(ellipse 34% 40% at 33% 52%, rgba(255, 170, 220, 0.2) 0%, rgba(255, 170, 220, 0) 100%),
+				radial-gradient(ellipse 70% 50% at 40% 50%, #4a2668 0%, #34194f 55%, #23123a 100%);
+		}
+		.stair-area {
+			position: relative;
+			z-index: 1;
+			flex: 1.15;
+			height: 100%;
+			perspective: 1500px;
+			perspective-origin: 50% 40%;
+			overflow: hidden;
+			-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+			mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+		}
+		.scene {
+			position: absolute;
+			left: 50%;
+			top: 52%;
+			width: 0;
+			height: 0;
+			transform-style: preserve-3d;
+			transform: scale(var(--s, 1)) rotateX(-17deg);
+		}
+		.stair, .step, .node {
+			position: absolute;
+			left: 0;
+			top: 0;
+			transform-style: preserve-3d;
+		}
+		.face {
+			position: absolute;
+			left: 0;
+			top: 0;
+			backface-visibility: hidden;
+			-webkit-backface-visibility: hidden;
+			opacity: var(--o, 1);
 		}
 
-		.school-card p.blurb {
-			font-weight: 400 !important;
-			margin-bottom: 0;
+		/* treads (wedge-shaped) */
+		.tread {
+			width: 250px;
+			height: 140px;
+			clip-path: polygon(0 36%, 100% 0, 100% 100%, 0 64%);
+			background: linear-gradient(90deg, #f0b9d8 0%, #ffe9f4 40%, #fff8fc 70%, #ffd9ec 100%);
+			cursor: pointer;
+			outline: none;
+		}
+		.under {
+			width: 250px;
+			height: 140px;
+			clip-path: polygon(0 36%, 100% 0, 100% 100%, 0 64%);
+			background: linear-gradient(90deg, #7d4e8f 0%, #b682b6 100%);
+		}
+		.endface {
+			width: 140px;
+			height: 22px;
+			border-radius: 2px;
+			background: var(--end, #f3c9e0);
+		}
+		.step.both .endface { --end: linear-gradient(90deg, var(--pink) 0 50%, var(--lilac) 50% 100%); }
+		.step.aim .endface { --end: var(--pink); }
+		.step.uh .endface { --end: var(--lilac); }
+		.step.upcoming .tread { background: linear-gradient(90deg, rgba(200, 175, 240, 0.55) 0%, rgba(235, 222, 255, 0.6) 60%, rgba(214, 196, 250, 0.55) 100%); }
+		.step.upcoming .under { background: rgba(120, 90, 170, 0.45); }
+		.step.upcoming .endface { opacity: calc(var(--o, 1) * 0.55); }
+		.step.active .tread { background: linear-gradient(90deg, #f7c4e0 0%, #fff4fa 40%, #ffffff 70%, #ffe3f1 100%); }
+
+		/* railing posts + fairy lights */
+		.post {
+			width: 3px;
+			height: 74px;
+			background: linear-gradient(180deg, #ffe7a6, #d9a6cc);
+			border-radius: 2px;
+		}
+		.light {
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			background: radial-gradient(circle, #fffdf0 0%, #ffe07a 35%, rgba(255, 207, 92, 0.35) 55%, rgba(255, 207, 92, 0) 72%);
+			animation: twinkle 2.6s ease-in-out infinite;
+		}
+		.light.small { width: 12px; height: 12px; }
+		@keyframes twinkle { 50% { opacity: calc(var(--o, 1) * 0.55); } }
+
+		/* central column */
+		.column {
+			position: absolute;
+			left: -40px;
+			width: 80px;
+			border-radius: 40px;
+			background: linear-gradient(90deg, #7a5599 0%, #cfb0e0 26%, #f1e0f4 45%, #d2b2de 70%, #6e4b92 100%);
+		}
+		.column-star {
+			position: absolute;
+			left: -26px;
+			width: 52px;
+			height: 52px;
+			background: #ffd96b;
+			clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+			filter: drop-shadow(0 0 12px rgba(255, 210, 90, 0.9));
 		}
 
-		.school-jump {
+		/* floor + top landing */
+		.disc {
+			border-radius: 50%;
+		}
+		.floor {
+			background: radial-gradient(circle, rgba(255, 190, 230, 0.45) 0%, rgba(200, 140, 220, 0.2) 45%, rgba(200, 140, 220, 0) 70%);
+		}
+		.landing {
+			background: radial-gradient(circle, #fffaf0 0%, #ffeef7 40%, #f6d5e9 72%, #e8bedb 100%);
+			box-shadow: inset 0 0 0 3px #fff6fb;
+		}
+
+		/* floating step labels (always face you) */
+		.tag3d {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1px;
+			padding: 7px 12px 8px;
+			border-radius: 12px;
+			background: rgba(255, 255, 255, 0.9);
+			box-shadow: 0 8px 20px -10px rgba(90, 40, 110, 0.5);
+			white-space: nowrap;
+			cursor: pointer;
+			backface-visibility: visible;
+		}
+		.tag3d .l-year { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+		.tag3d .l-term { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; line-height: 1; }
+		.tag3d .l-now {
+			margin-top: 4px;
+			padding: 2px 7px;
+			border-radius: 999px;
+			background: var(--gold);
+			font-size: 9.5px;
+			font-weight: 700;
+		}
+		.step.active .tag3d { background: #fff; box-shadow: 0 0 0 2px var(--pink), 0 10px 24px -10px rgba(224, 89, 159, 0.7); }
+		.step.upcoming .tag3d { background: rgba(255, 255, 255, 0.7); }
+		.tag3d.grad .l-term { font-size: 22px; }
+
+		/* ---------- course card ---------- */
+		.card {
+			position: relative;
+			flex: 0.85;
+			max-width: 470px;
+			max-height: 86vh;
+			overflow: auto;
+			padding: 28px 28px 22px;
+			border-radius: 28px;
+			z-index: 2;
+			background: rgba(255, 255, 255, 0.94);
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			box-shadow: 0 30px 70px -30px rgba(10, 0, 25, 0.7);
+			scrollbar-width: thin;
+		}
+		.card-inner { transition: opacity 0.25s ease, transform 0.25s ease; }
+		.card.swap .card-inner { opacity: 0; transform: translateY(8px); }
+		.card-top {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			font-size: 0.8rem;
+			color: var(--muted);
+			font-weight: 600;
+		}
+		.badge {
+			padding: 4px 11px;
+			border-radius: 999px;
+			font-size: 0.75rem;
+			font-weight: 700;
+		}
+		.badge.done { background: #e3f7ee; color: #2f7d5b; }
+		.badge.now { background: #fff1c9; color: #8a5a00; }
+		.badge.next { background: var(--lilac-soft); color: var(--lilac-deep); }
+		.badge.grad { background: var(--pink-soft); color: var(--pink-deep); }
+		.card h2 {
+			margin-top: 14px;
+			font-size: clamp(2rem, 3.4vw, 2.6rem);
+			line-height: 1;
+		}
+		.card .ay { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+		.sb { margin-top: 22px; }
+		.sb-head {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 8px;
+			font-size: 0.84rem;
+			font-weight: 600;
+		}
+		.sb-head .tag {
+			padding: 3px 9px;
+			border-radius: 999px;
+			font-size: 0.7rem;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+		}
+		.sb.aim .tag { background: var(--pink-soft); color: var(--pink-deep); }
+		.sb.uh .tag { background: var(--lilac-soft); color: var(--lilac-deep); }
+		.sb-head .sb-units { margin-left: auto; color: var(--muted); font-weight: 500; }
+		.sb ul { list-style: none; margin: 0; padding: 0; }
+		.sb li {
+			display: grid;
+			grid-template-columns: 96px 1fr auto;
+			gap: 12px;
+			align-items: baseline;
+			padding: 9px 0;
+			border-top: 1px solid var(--line);
+			font-size: 0.9rem;
+			line-height: 1.4;
+		}
+		.sb li .code { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap; }
+		.sb li .units { font-weight: 700; color: var(--muted); font-size: 0.8rem; }
+		.grad-note { margin: 18px 0 0; line-height: 1.7; color: var(--muted); }
+
+		.meters { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+		.meter { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; font-size: 0.78rem; font-weight: 700; }
+		.meter .bar { height: 8px; border-radius: 999px; background: rgba(70, 30, 90, 0.08); overflow: hidden; }
+		.meter .bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+		.meter.aim .bar i { background: linear-gradient(90deg, #ffb3d9, var(--pink)); }
+		.meter.uh .bar i { background: linear-gradient(90deg, #cdb5f5, var(--lilac)); }
+		.meter .num { color: var(--muted); font-weight: 600; white-space: nowrap; }
+		.meter-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+		.card-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+		.card-nav button {
 			display: inline-flex;
 			align-items: center;
-			justify-content: center;
-			margin-top: auto;
-			align-self: center;
-			padding: 9px 18px;
-			border: 2px solid #000 !important;
-			border-radius: 30px;
-			background: transparent;
-			font-size: 0.9em;
-			font-weight: 700;
-			text-decoration: none !important;
-			transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-		}
-
-		.school-jump:hover {
-			background: #000;
-			color: #fff !important;
-			transform: translateY(-2px);
-		}
-
-		.coursework {
-			margin-top: 85px;
-		}
-
-		.coursework-main-title {
-			font-size: 2.7em;
-			text-align: center;
-			margin-bottom: 0.2em;
-		}
-
-		.coursework-intro {
-			text-align: center;
-			max-width: 650px;
-			margin: 0 auto 50px;
-			color: #6b3a5e !important;
-		}
-
-		.school-course-section {
-			margin-bottom: 70px;
-			scroll-margin-top: 25px;
-		}
-
-		.school-course-heading {
-			display: flex;
-			align-items: center;
-			gap: 18px;
-			margin-bottom: 28px;
-			padding-bottom: 16px;
-			border-bottom: 2px solid rgba(0, 0, 0, 0.16);
-		}
-
-		.school-course-heading img {
-			width: 68px;
-			height: 68px;
-			object-fit: contain;
-		}
-
-		.school-course-heading-text h2 {
-			font-size: 2.2em;
-			margin: 0;
-		}
-
-		.school-course-heading-text p {
-			margin: 3px 0 0;
+			gap: 6px;
+			padding: 9px 16px;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			background: #fff;
+			font: inherit;
+			font-size: 0.82rem;
 			font-weight: 600;
-			color: #6b3a5e !important;
-		}
-
-		details.academic-year {
-			margin-bottom: 18px;
-			background: rgba(255, 255, 255, 0.72);
-			border-radius: 14px;
-			overflow: hidden;
-			box-shadow: 0 10px 30px rgba(105, 52, 105, 0.07);
-		}
-
-		details.academic-year summary {
-			position: relative;
-			padding: 22px 55px 22px 25px;
+			color: var(--ink);
 			cursor: pointer;
-			font-family: 'Cormorant Garamond', serif !important;
-			font-size: 1.5em;
-			font-weight: 700;
+			transition: transform 0.2s ease, opacity 0.2s ease;
+		}
+		.card-nav button:hover { transform: translateY(-1px); }
+		.card-nav button:disabled { opacity: 0.35; cursor: default; transform: none; }
+		.legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+		.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+		/* ---------- full list ---------- */
+		.list-section {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 80px 28px 40px;
+		}
+		.all-courses {
+			border-radius: 24px;
+			background: var(--card);
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			box-shadow: 0 24px 50px -34px rgba(90, 40, 110, 0.45);
+		}
+		.all-courses > summary {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 22px 28px;
 			list-style: none;
-			user-select: none;
+			cursor: pointer;
+			font-family: 'Cormorant Garamond', serif;
+			font-size: 1.6rem;
+			font-weight: 700;
 		}
-
-		details.academic-year summary::-webkit-details-marker {
-			display: none;
+		.all-courses > summary::-webkit-details-marker { display: none; }
+		.all-courses > summary::after { content: '+'; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 1.4rem; color: var(--muted); }
+		.all-courses[open] > summary::after { content: '−'; }
+		.course-data {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 18px;
+			padding: 0 28px 28px;
 		}
-
-		details.academic-year summary::after {
-			content: "+";
-			position: absolute;
-			right: 24px;
-			top: 50%;
-			transform: translateY(-50%);
-			font-family: 'Inter', sans-serif !important;
-			font-size: 1.25em;
-			font-weight: 400;
+		.course-data .term {
+			padding: 18px 20px;
+			border-radius: 18px;
+			background: rgba(255, 255, 255, 0.7);
+			border: 1px solid var(--line);
 		}
-
-		details.academic-year[open] summary::after {
-			content: "−";
-		}
-
-		.year-content {
-			padding: 0 25px 28px;
-		}
-
-		.term {
-			margin-top: 28px;
-		}
-
-		.term:first-child {
-			margin-top: 8px;
-		}
-
-		.term-title {
+		.course-data h4 { font-size: 1.3rem; margin-bottom: 8px; }
+		.course-data h4 span { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-left: 6px; }
+		.course-data ul { list-style: none; margin: 10px 0 0; padding: 0; }
+		.course-data ul::before {
 			display: inline-block;
-			margin-bottom: 12px;
-			font-family: 'Inter', sans-serif !important;
-			font-size: 0.82em;
-			font-weight: 800;
-			letter-spacing: 0.1em;
-			text-transform: uppercase;
-		}
-
-		.course-table-wrap {
-			width: 100%;
-			overflow-x: auto;
-		}
-
-		.course-table {
-			width: 100%;
-			border-collapse: collapse;
-			background: rgba(255, 255, 255, 0.3);
-		}
-
-		.course-table th,
-		.course-table td {
-			padding: 12px 14px;
-			text-align: left;
-			vertical-align: top;
-			border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-		}
-
-		.course-table th {
-			font-size: 0.78em;
-			font-weight: 800;
-			letter-spacing: 0.07em;
-			text-transform: uppercase;
-		}
-
-		.course-table td {
-			font-size: 0.92em;
-		}
-
-		.course-code {
-			width: 130px;
+			margin-bottom: 4px;
+			padding: 2px 8px;
+			border-radius: 999px;
+			font-size: 0.68rem;
 			font-weight: 700;
-			white-space: nowrap;
+			letter-spacing: 0.05em;
+		}
+		.course-data ul[data-school="AIM"]::before { content: 'AIM'; background: var(--pink-soft); color: var(--pink-deep); }
+		.course-data ul[data-school="UH"]::before { content: 'UH'; background: var(--lilac-soft); color: var(--lilac-deep); }
+		.course-data li {
+			display: grid;
+			grid-template-columns: 92px 1fr auto;
+			gap: 10px;
+			padding: 6px 0;
+			border-top: 1px solid var(--line);
+			font-size: 0.86rem;
+			line-height: 1.4;
+		}
+		.course-data li .code { font-weight: 700; font-size: 0.76rem; color: var(--muted); }
+		.course-data li .units { font-weight: 700; font-size: 0.78rem; color: var(--muted); }
+
+		.foot {
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 30px 28px 90px;
+			text-align: center;
 		}
 
-		.course-units {
-			width: 70px;
-			text-align: center !important;
-			font-weight: 700;
+		/* ---------- responsive ---------- */
+		@media (max-width: 1100px) {
+			.window { display: none; }
 		}
-
-		@media screen and (max-width: 768px) {
-
-			.page-wrap {
-				padding: 55px 18px 80px;
+		@media (max-width: 860px) {
+			.schools { grid-template-columns: 1fr; }
+			.stage {
+				flex-direction: column;
+				padding: 0 16px;
+				gap: 0;
 			}
-
-			h1 {
-				font-size: 2.5em;
+			.stair-area {
+				flex: none;
+				width: 100%;
+				height: 46%;
+				perspective-origin: 50% 45%;
 			}
-
-			.schools {
-				grid-template-columns: 1fr;
-				gap: 24px;
+			.card {
+				flex: none;
+				width: 100%;
+				max-width: none;
+				max-height: 52%;
+				padding: 20px 20px 16px;
+				border-radius: 22px;
 			}
-
-			.coursework {
-				margin-top: 60px;
-			}
-
-			.coursework-main-title {
-				font-size: 2.3em;
-			}
-
-			.school-course-heading {
-				align-items: flex-start;
-			}
-
-			.school-course-heading img {
-				width: 55px;
-				height: 55px;
-			}
-
-			.school-course-heading-text h2 {
-				font-size: 1.75em;
-			}
-
-			details.academic-year summary {
-				font-size: 1.3em;
-				padding: 20px 48px 20px 20px;
-			}
-
-			.year-content {
-				padding: 0 16px 24px;
-			}
-
-			.course-table th,
-			.course-table td {
-				padding: 10px;
-			}
-
-			.course-table {
-				min-width: 520px;
-			}
+			.card h2 { margin-top: 8px; }
+			.sb { margin-top: 14px; }
+			.sb li { grid-template-columns: 84px 1fr auto; padding: 7px 0; font-size: 0.85rem; }
+			.course-data { grid-template-columns: 1fr; padding: 0 16px 20px; }
+			.course-data li { grid-template-columns: 84px 1fr auto; }
 		}
-
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+		}
 	</style>
-
 </head>
-
 <body>
 
-	<div class="page-wrap">
+	<div class="page">
 
-		<a href="index.html" class="back-link">
-			&larr; Back to Home
-		</a>
+		<header class="top">
+			<a href="index.html" class="pill">&larr; Back to the castle</a>
+		</header>
 
-		<h1>Education</h1>
 
-		<p class="page-intro">
-			Pursuing a double degree across two schools, two continents,
-			and two very different ways of thinking.
-		</p>
+		<!-- ================= INTRO ================= -->
 
-		<div class="schools">
+		<section class="intro">
 
-			<div class="school-card" id="aim-card">
+			<h1>Education</h1>
 
-				<div class="school-logo-box">
-					<img
-						src="images/AIM-LOGO-New-min.png"
-						alt="Asian Institute of Management logo"
-						id="aim-logo"
-					>
-				</div>
-
-				<h2>Asian Institute of Management</h2>
-
-				<p class="degree">
-					Bachelor of Science in Data Science
-				</p>
-
-				<p class="blurb">
-					Immersing myself in quantitative frameworks,
-					statistical modeling, and data analytics
-					to decode complex market trends.
-				</p>
-
-				<a href="#aim-courses" class="school-jump">
-					View AIM Courses
-				</a>
-
-			</div>
-
-			<div class="school-card" id="uh-card">
-
-				<div class="school-logo-box">
-					<img
-						src="images/uh'.png"
-						alt="University of Houston logo"
-						id="uh-logo"
-					>
-				</div>
-
-				<h2>University of Houston</h2>
-
-				<p class="degree">
-					BBA in Management Information Systems (MIS)
-				</p>
-
-				<p class="blurb">
-					Building the critical bridge between technical database
-					architectures and enterprise systems to optimize modern
-					business strategies.
-				</p>
-
-				<a href="#uh-courses" class="school-jump">
-					View UH Courses
-				</a>
-
-			</div>
-
-		</div>
-
-		<div class="coursework">
-
-			<h2 class="coursework-main-title">
-				My Coursework
-			</h2>
-
-			<p class="coursework-intro">
-				Courses across Data Science, Business, Computing,
-				Analytics, and Management Information Systems.
+			<p class="lede">
+				Pursuing a double degree across two schools, two continents,
+				and two very different ways of thinking.
 			</p>
 
-			<section class="school-course-section" id="aim-courses">
+			<div class="schools">
 
-				<div class="school-course-heading">
-
-					<img
-						src="images/AIM-LOGO-New-min.png"
-						alt="Asian Institute of Management logo"
-					>
-
-					<div class="school-course-heading-text">
-						<h2>Asian Institute of Management</h2>
-						<p>98 units</p>
+				<article class="school aim">
+					<span class="school-tag">AIM</span>
+					<div class="school-logo">
+						<img src="images/AIM-LOGO-New-min.png" alt="Asian Institute of Management logo">
 					</div>
+					<h2>Asian Institute of Management</h2>
+					<p class="degree">Bachelor of Science in Data Science</p>
+					<p class="blurb">
+						Immersing myself in quantitative frameworks, statistical modeling,
+						and data analytics to decode complex market trends.
+					</p>
+					<p class="total"><b data-total="AIM">98</b> units of coursework</p>
+				</article>
 
+				<article class="school uh">
+					<span class="school-tag">UH</span>
+					<div class="school-logo">
+						<img src="images/uh'.png" alt="University of Houston logo">
+					</div>
+					<h2>University of Houston</h2>
+					<p class="degree">BBA in Management Information Systems (MIS)</p>
+					<p class="blurb">
+						Building the critical bridge between technical database architectures
+						and enterprise systems to optimize modern business strategies.
+					</p>
+					<p class="total"><b data-total="UH">51</b> units of coursework</p>
+				</article>
+
+			</div>
+
+			<a href="#climb" class="climb-cta">Climb the staircase, one step per term <span>&darr;</span></a>
+
+		</section>
+
+
+		<!-- ================= SPIRAL STAIRCASE (built automatically from the list below) ================= -->
+
+		<div class="fade in" aria-hidden="true"></div>
+
+		<section class="climb" id="climb" aria-label="Coursework staircase">
+			<div class="stage" id="stage">
+
+				<div class="window w-left" aria-hidden="true"></div>
+
+				<div class="stair-area" id="stairArea">
+					<div class="scene" id="scene">
+						<div class="stair" id="stair"></div>
+					</div>
 				</div>
 
-				<details class="academic-year" open>
-
-					<summary>
-						Year 1 · AY 2024–2025
-					</summary>
-
-					<div class="year-content">
-
-						<div class="term">
-							<span class="term-title">Fall</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">BCIS 1305</td><td>Business Computer Applications</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">BUSI 1301</td><td>Business Principles</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MATH 1324</td><td>Finite Mathematics with Applications</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">CALCUL 1301</td><td>Calculus</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PROG 1301</td><td>General Introduction to Programming</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Spring</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">BUSI 2305</td><td>Business Statistics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ACCT 2301</td><td>Principles of Financial Accounting</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ECON 2302</td><td>Principles of Microeconomics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PATH-FIT 1</td><td>Movement Competency Training</td><td class="course-units">2</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Summer</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">PHYS 2325</td><td>University Physics I: Classical Mechanics (Lecture)</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PROG 2301</td><td>Data Structures and Algorithms</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PATH-FIT 2</td><td>Fitness Training</td><td class="course-units">2</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
+				<aside class="card" id="card" aria-live="polite">
+					<div class="card-inner" id="cardInner"></div>
+					<div class="card-nav">
+						<button type="button" id="prevStep">&larr; Down</button>
+						<div class="legend"><span><i style="background: var(--pink)"></i>AIM</span><span><i style="background: var(--lilac)"></i>UH</span></div>
+						<button type="button" id="nextStep">Up &rarr;</button>
 					</div>
-				</details>
+				</aside>
 
-				<details class="academic-year">
+			</div>
+		</section>
 
-					<summary>
-						Year 2 · AY 2025–2026
-					</summary>
+		<div class="fade out" aria-hidden="true"></div>
 
-					<div class="year-content">
 
-						<div class="term">
-							<span class="term-title">Fall</span>
+		<!-- ================= ALL COURSES (this list is the data for the staircase) ================= -->
 
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">ECON 2301</td><td>Principles of Macroeconomics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ACCT 2302</td><td>Principles of Managerial Accounting</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">WCL 2351</td><td>World Cultures Through Literature and the Arts</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PATH-FIT 3</td><td>Dance</td><td class="course-units">2</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
+		<section class="list-section">
+			<details class="all-courses">
+				<summary>See every course as a list</summary>
 
-						<div class="term">
-							<span class="term-title">Spring</span>
+				<!--
+					✏️ EDIT YOUR COURSES HERE — the staircase updates by itself.
+					• One <div class="term"> per term, in order (oldest first).
+					• Inside it, one <ul data-school="AIM"> and/or <ul data-school="UH">.
+					• Each course: <li><span class="code">CODE</span> <span class="name">Course name</span> <span class="units">3</span></li>
+					• Put data-current on the term you are taking right now (move it each term).
+				-->
+				<div class="course-data" id="courseData">
 
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">PHYS 2326</td><td>University Physics II: Thermodynamics, Electromagnetism and Optics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">DVS 2301</td><td>Data Visualization &amp; Storytelling</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">DMW 2301</td><td>Data Mining and Wrangling</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ML 2301</td><td>Machine Learning I</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">PATH-FIT 4</td><td>Sports</td><td class="course-units">2</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Summer</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">RIZAL</td><td>Rizal Life and Works</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MARK 3336</td><td>Introduction to Marketing</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MANA 3335</td><td>Introduction to Organizational Behavior and Management</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-					</div>
-				</details>
-
-				<details class="academic-year">
-
-					<summary>
-						Year 3 · AY 2026–2027
-					</summary>
-
-					<div class="year-content">
-
-						<div class="term">
-							<span class="term-title">Fall</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">BDCC 3301</td><td>Big Data and Cloud Computing</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">INTB 3355</td><td>Global Environment of Business</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MARK 3337</td><td>Professional Selling</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ML 3301</td><td>Machine Learning II</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">DSWI 1</td><td>Data Science Work Immersion 1</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Spring</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">COMMS 3322</td><td>Pitching and Scientific Writing</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ML 3302</td><td>Machine Learning III</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">FINA 3332</td><td>Principles of Financial Management</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">BUSI 4350</td><td>Business Law and Ethics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">DSWI 2</td><td>Data Science Work Immersion 2</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-					</div>
-				</details>
-
-			</section>
-
-			<section class="school-course-section" id="uh-courses">
-
-				<div class="school-course-heading">
-
-					<img
-						src="images/uh'.png"
-						alt="University of Houston logo"
-						style="mix-blend-mode: multiply;"
-					>
-
-					<div class="school-course-heading-text">
-						<h2>University of Houston</h2>
-						<p>51 units</p>
-					</div>
-
+				<div class="term" data-year="Year 1" data-ay="AY 2024–2025" data-term="Fall">
+					<h4>Year 1 · Fall <span>AY 2024–2025</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">BCIS 1305</span> <span class="name">Business Computer Applications</span> <span class="units">3</span></li>
+						<li><span class="code">BUSI 1301</span> <span class="name">Business Principles</span> <span class="units">3</span></li>
+						<li><span class="code">MATH 1324</span> <span class="name">Finite Mathematics with Applications</span> <span class="units">3</span></li>
+						<li><span class="code">CALCUL 1301</span> <span class="name">Calculus</span> <span class="units">3</span></li>
+						<li><span class="code">PROG 1301</span> <span class="name">General Introduction to Programming</span> <span class="units">3</span></li>
+					</ul>
 				</div>
 
-				<details class="academic-year" open>
+				<div class="term" data-year="Year 1" data-ay="AY 2024–2025" data-term="Spring">
+					<h4>Year 1 · Spring <span>AY 2024–2025</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">BUSI 2305</span> <span class="name">Business Statistics</span> <span class="units">3</span></li>
+						<li><span class="code">ACCT 2301</span> <span class="name">Principles of Financial Accounting</span> <span class="units">3</span></li>
+						<li><span class="code">ECON 2302</span> <span class="name">Principles of Microeconomics</span> <span class="units">3</span></li>
+						<li><span class="code">PATH-FIT 1</span> <span class="name">Movement Competency Training</span> <span class="units">2</span></li>
+					</ul>
+					<ul data-school="UH">
+						<li><span class="code">ENGL 1301</span> <span class="name">First Year Writing I</span> <span class="units">3</span></li>
+						<li><span class="code">HIST 1302</span> <span class="name">The United States Since 1877</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-					<summary>
-						Year 1 · AY 2024–2025
-					</summary>
+				<div class="term" data-year="Year 1" data-ay="AY 2024–2025" data-term="Summer">
+					<h4>Year 1 · Summer <span>AY 2024–2025</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">PHYS 2325</span> <span class="name">University Physics I: Classical Mechanics (Lecture)</span> <span class="units">3</span></li>
+						<li><span class="code">PROG 2301</span> <span class="name">Data Structures and Algorithms</span> <span class="units">3</span></li>
+						<li><span class="code">PATH-FIT 2</span> <span class="name">Fitness Training</span> <span class="units">2</span></li>
+					</ul>
+				</div>
 
-					<div class="year-content">
+				<div class="term" data-year="Year 2" data-ay="AY 2025–2026" data-term="Fall">
+					<h4>Year 2 · Fall <span>AY 2025–2026</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">ECON 2301</span> <span class="name">Principles of Macroeconomics</span> <span class="units">3</span></li>
+						<li><span class="code">ACCT 2302</span> <span class="name">Principles of Managerial Accounting</span> <span class="units">3</span></li>
+						<li><span class="code">WCL 2351</span> <span class="name">World Cultures Through Literature and the Arts</span> <span class="units">3</span></li>
+						<li><span class="code">PATH-FIT 3</span> <span class="name">Dance</span> <span class="units">2</span></li>
+					</ul>
+					<ul data-school="UH">
+						<li><span class="code">HIST 1301</span> <span class="name">United States to 1877</span> <span class="units">3</span></li>
+						<li><span class="code">ENGL 1302</span> <span class="name">First Year Writing II</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-						<div class="term">
-							<span class="term-title">Spring</span>
+				<div class="term" data-year="Year 2" data-ay="AY 2025–2026" data-term="Spring">
+					<h4>Year 2 · Spring <span>AY 2025–2026</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">PHYS 2326</span> <span class="name">University Physics II: Thermodynamics, Electromagnetism and Optics</span> <span class="units">3</span></li>
+						<li><span class="code">DVS 2301</span> <span class="name">Data Visualization &amp; Storytelling</span> <span class="units">3</span></li>
+						<li><span class="code">DMW 2301</span> <span class="name">Data Mining and Wrangling</span> <span class="units">3</span></li>
+						<li><span class="code">ML 2301</span> <span class="name">Machine Learning I</span> <span class="units">3</span></li>
+						<li><span class="code">PATH-FIT 4</span> <span class="name">Sports</span> <span class="units">2</span></li>
+					</ul>
+					<ul data-school="UH">
+						<li><span class="code">GOVT 2305</span> <span class="name">US Government: Congress, President and Courts</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">ENGL 1301</td><td>First Year Writing I</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">HIST 1302</td><td>The United States Since 1877</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
+				<div class="term" data-year="Year 2" data-ay="AY 2025–2026" data-term="Summer">
+					<h4>Year 2 · Summer <span>AY 2025–2026</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">RIZAL</span> <span class="name">Rizal Life and Works</span> <span class="units">3</span></li>
+						<li><span class="code">MARK 3336</span> <span class="name">Introduction to Marketing</span> <span class="units">3</span></li>
+						<li><span class="code">MANA 3335</span> <span class="name">Introduction to Organizational Behavior and Management</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-					</div>
-				</details>
+				<div class="term" data-year="Year 3" data-ay="AY 2026–2027" data-term="Fall" data-current>
+					<h4>Year 3 · Fall <span>AY 2026–2027</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">BDCC 3301</span> <span class="name">Big Data and Cloud Computing</span> <span class="units">3</span></li>
+						<li><span class="code">INTB 3355</span> <span class="name">Global Environment of Business</span> <span class="units">3</span></li>
+						<li><span class="code">MARK 3337</span> <span class="name">Professional Selling</span> <span class="units">3</span></li>
+						<li><span class="code">ML 3301</span> <span class="name">Machine Learning II</span> <span class="units">3</span></li>
+						<li><span class="code">DSWI 1</span> <span class="name">Data Science Work Immersion 1</span> <span class="units">3</span></li>
+					</ul>
+					<ul data-school="UH">
+						<li><span class="code">MIS 3360</span> <span class="name">Systems Analysis and Design</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-				<details class="academic-year">
+				<div class="term" data-year="Year 3" data-ay="AY 2026–2027" data-term="Spring">
+					<h4>Year 3 · Spring <span>AY 2026–2027</span></h4>
+					<ul data-school="AIM">
+						<li><span class="code">COMMS 3322</span> <span class="name">Pitching and Scientific Writing</span> <span class="units">3</span></li>
+						<li><span class="code">ML 3302</span> <span class="name">Machine Learning III</span> <span class="units">3</span></li>
+						<li><span class="code">FINA 3332</span> <span class="name">Principles of Financial Management</span> <span class="units">3</span></li>
+						<li><span class="code">BUSI 4350</span> <span class="name">Business Law and Ethics</span> <span class="units">3</span></li>
+						<li><span class="code">DSWI 2</span> <span class="name">Data Science Work Immersion 2</span> <span class="units">3</span></li>
+					</ul>
+					<ul data-school="UH">
+						<li><span class="code">MIS 3370</span> <span class="name">Information Systems Development Tools</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-					<summary>
-						Year 2 · AY 2025–2026
-					</summary>
+				<div class="term" data-year="Year 4" data-ay="AY 2027–2028" data-term="Fall">
+					<h4>Year 4 · Fall <span>AY 2027–2028</span></h4>
+					<ul data-school="UH">
+						<li><span class="code">GOVT 2306</span> <span class="name">US and Texas Constitution and Politics</span> <span class="units">3</span></li>
+						<li><span class="code">MIS 3371</span> <span class="name">Transaction Processing Systems I</span> <span class="units">3</span></li>
+						<li><span class="code">MIS 3376</span> <span class="name">Business Applications of Database Management I</span> <span class="units">3</span></li>
+						<li><span class="code">BUSI 3302</span> <span class="name">Connecting Bauer to Business</span> <span class="units">3</span></li>
+						<li><span class="code">MIS AE 1</span> <span class="name">MIS 3000–4000-Level Course</span> <span class="units">3</span></li>
+					</ul>
+				</div>
 
-					<div class="year-content">
+				<div class="term" data-year="Year 4" data-ay="AY 2027–2028" data-term="Spring">
+					<h4>Year 4 · Spring <span>AY 2027–2028</span></h4>
+					<ul data-school="UH">
+						<li><span class="code">SCM 3301</span> <span class="name">Supply Chain Management Fundamentals</span> <span class="units">3</span></li>
+						<li><span class="code">ARTS 1304</span> <span class="name">Art History II (15th Century to Present)</span> <span class="units">3</span></li>
+						<li><span class="code">MIS 4374</span> <span class="name">Information Technology Project Management</span> <span class="units">3</span></li>
+						<li><span class="code">MIS 4378</span> <span class="name">Administration of Computer-Based Management Information Systems</span> <span class="units">3</span></li>
+						<li><span class="code">MIS AE 2</span> <span class="name">MIS 3000–4000-Level Course</span> <span class="units">3</span></li>
+					</ul>
+				</div>
+				</div>
+			</details>
+		</section>
 
-						<div class="term">
-							<span class="term-title">Fall</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">HIST 1301</td><td>United States to 1877</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ENGL 1302</td><td>First Year Writing II</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Spring</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">GOVT 2305</td><td>US Government: Congress, President and Courts</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-					</div>
-				</details>
-
-				<details class="academic-year">
-
-					<summary>
-						Year 3 · AY 2026–2027
-					</summary>
-
-					<div class="year-content">
-
-						<div class="term">
-							<span class="term-title">Fall</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">MIS 3360</td><td>Systems Analysis and Design</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Spring</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">MIS 3370</td><td>Information Systems Development Tools</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-					</div>
-				</details>
-
-				<details class="academic-year">
-
-					<summary>
-						Year 4 · AY 2027–2028
-					</summary>
-
-					<div class="year-content">
-
-						<div class="term">
-							<span class="term-title">Fall</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">GOVT 2306</td><td>US and Texas Constitution and Politics</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS 3371</td><td>Transaction Processing Systems I</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS 3376</td><td>Business Applications of Database Management I</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">BUSI 3302</td><td>Connecting Bauer to Business</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS AE 1</td><td>MIS 3000–4000-Level Course</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-						<div class="term">
-							<span class="term-title">Spring</span>
-
-							<div class="course-table-wrap">
-								<table class="course-table">
-									<thead>
-										<tr><th>Code</th><th>Course</th><th>Units</th></tr>
-									</thead>
-									<tbody>
-										<tr><td class="course-code">SCM 3301</td><td>Supply Chain Management Fundamentals</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">ARTS 1304</td><td>Art History II (15th Century to Present)</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS 4374</td><td>Information Technology Project Management</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS 4378</td><td>Administration of Computer-Based Management Information Systems</td><td class="course-units">3</td></tr>
-										<tr><td class="course-code">MIS AE 2</td><td>MIS 3000–4000-Level Course</td><td class="course-units">3</td></tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-
-					</div>
-				</details>
-
-			</section>
-
-		</div>
+		<footer class="foot">
+			<a href="index.html" class="pill">&larr; Back to the castle</a>
+		</footer>
 
 	</div>
+
+	<script>
+	(function () {
+		document.documentElement.classList.add('js');
+
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var SCHOOL_NAMES = { AIM: 'Asian Institute of Management', UH: 'University of Houston' };
+
+		/* ---------- read the course list ---------- */
+		var terms = Array.prototype.map.call(document.querySelectorAll('#courseData .term'), function (el) {
+			var t = {
+				year: el.getAttribute('data-year'),
+				ay: el.getAttribute('data-ay'),
+				term: el.getAttribute('data-term'),
+				current: el.hasAttribute('data-current'),
+				schools: {}
+			};
+			el.querySelectorAll('ul[data-school]').forEach(function (ul) {
+				t.schools[ul.getAttribute('data-school')] = Array.prototype.map.call(ul.querySelectorAll('li'), function (li) {
+					var q = function (s) { var n = li.querySelector(s); return n ? n.textContent.trim() : ''; };
+					return { code: q('.code'), name: q('.name'), units: parseFloat(q('.units')) || 0 };
+				});
+			});
+			return t;
+		});
+		if (!terms.length) return;
+
+		function sum(list) { return (list || []).reduce(function (a, c) { return a + c.units; }, 0); }
+		var totals = { AIM: 0, UH: 0 };
+		var running = [];
+		terms.forEach(function (t) {
+			totals.AIM += sum(t.schools.AIM);
+			totals.UH += sum(t.schools.UH);
+			running.push({ AIM: totals.AIM, UH: totals.UH });
+		});
+		document.querySelectorAll('[data-total]').forEach(function (b) { b.textContent = totals[b.getAttribute('data-total')]; });
+
+		var currentIndex = terms.findIndex(function (t) { return t.current; });
+		if (currentIndex < 0) currentIndex = terms.length - 1;
+
+		/* ---------- geometry ---------- */
+		var P = terms.length + 1;          // + the top landing
+		var THETA = 32;                     // degrees between steps
+		var RISE = 64;                      // px between steps
+		var R0 = 40, R = 250, D = 140, T = 22, RAIL = 74;
+		var OUT = R0 + R;                   // outer radius
+
+		var stair = document.getElementById('stair');
+		var scene = document.getElementById('scene');
+		var stairArea = document.getElementById('stairArea');
+		var stepEls = [], tagEls = [];
+
+		function el(cls, parent, style) {
+			var d = document.createElement('div');
+			d.className = cls;
+			if (style) d.style.transform = style;
+			parent.appendChild(d);
+			return d;
+		}
+
+		// column + star
+		var colH = P * RISE + 360;
+		var column = el('column', stair);
+		column.style.height = colH + 'px';
+		column.style.top = (-(P - 1) * RISE - 150) + 'px';
+		var star = el('column-star', stair);
+		star.style.top = (-(P - 1) * RISE - 230) + 'px';
+
+		// floor
+		var FL = OUT + 120;
+		var floor = el('face disc floor', stair, 'translate(' + (-FL) + 'px,' + (-FL + T + 4) + 'px) rotateX(90deg)');
+		floor.style.width = floor.style.height = (FL * 2) + 'px';
+
+		for (var i = 0; i < P; i++) {
+			var isGrad = i === P - 1;
+			var t = terms[i];
+			var step = el('step', stair, 'rotateY(' + (-i * THETA) + 'deg) translateY(' + (-i * RISE) + 'px)');
+			step.dataset.index = i;
+
+			if (!isGrad) {
+				var a = !!(t.schools.AIM && t.schools.AIM.length), u = !!(t.schools.UH && t.schools.UH.length);
+				step.classList.add(a && u ? 'both' : (a ? 'aim' : 'uh'));
+				if (i > currentIndex) step.classList.add('upcoming');
+
+				var tread = el('face tread', step, 'translate(' + R0 + 'px,' + (-D / 2) + 'px) rotateX(90deg)');
+				tread.setAttribute('role', 'button');
+				tread.setAttribute('tabindex', '0');
+				tread.setAttribute('aria-label', t.year + ' ' + t.term + ', ' + t.ay);
+				el('face under', step, 'translate(' + R0 + 'px,' + (-D / 2 + T) + 'px) rotateX(-90deg)');
+				el('face endface', step, 'translate(' + (OUT - D / 2) + 'px,0px) rotateY(90deg)');
+
+				// railing post with a fairy light on top
+				el('face post', step, 'translate(' + (OUT - 12) + 'px,' + (-RAIL) + 'px)');
+				el('face post', step, 'translate(' + (OUT - 12) + 'px,' + (-RAIL) + 'px) rotateY(90deg)');
+				el('face light', step, 'translate(' + (OUT - 16.5) + 'px,' + (-RAIL - 6) + 'px)');
+				el('face light', step, 'translate(' + (OUT - 16.5) + 'px,' + (-RAIL - 6) + 'px) rotateY(90deg)');
+
+				// string of lights between this step and the next
+				[1 / 3, 2 / 3].forEach(function (k, j) {
+					var node = el('node', stair, 'rotateY(' + (-(i + k) * THETA) + 'deg) translateY(' + (-(i + k) * RISE - RAIL - 2 + j * 0) + 'px)');
+					var sag = 6;
+					el('face light small', node, 'translate(' + (OUT - 15) + 'px,' + (sag) + 'px)').style.animationDelay = (-(i + k)) + 's';
+					el('face light small', node, 'translate(' + (OUT - 15) + 'px,' + (sag) + 'px) rotateY(90deg)').style.animationDelay = (-(i + k)) + 's';
+				});
+			} else {
+				// round landing at the top, ringed with fairy lights
+				var LR = Math.round(OUT * 0.72);
+				var landing = el('face disc landing', step, 'translate(' + (-LR) + 'px,' + (-LR) + 'px) rotateX(90deg)');
+				landing.style.width = landing.style.height = (LR * 2) + 'px';
+				for (var k = 0; k < 18; k++) {
+					var ring = el('node', step, 'rotateY(' + (k * 20) + 'deg)');
+					el('face light', ring, 'translate(' + (LR - 10) + 'px,-14px)').style.animationDelay = (-k * 0.3) + 's';
+					el('face light', ring, 'translate(' + (LR - 10) + 'px,-14px) rotateY(90deg)').style.animationDelay = (-k * 0.3) + 's';
+				}
+			}
+
+			// floating label
+			var tag = el('tag3d' + (isGrad ? ' grad' : ''), step);
+			tag.innerHTML = isGrad
+				? '<span class="l-year">The top of the tower</span><span class="l-term">Graduation ✦</span>'
+				: '<span class="l-year">' + t.year + '</span><span class="l-term">' + t.term + '</span>' + (i === currentIndex ? '<span class="l-now">You are here</span>' : '');
+			tag.dataset.index = i;
+
+			stepEls.push(step);
+			tagEls.push(tag);
+		}
+
+		/* ---------- dust motes ---------- */
+		var stageEl = document.getElementById('stage');
+		for (var m = 0; m < 14; m++) {
+			var mote = document.createElement('span');
+			mote.className = 'mote';
+			mote.style.left = (5 + Math.random() * 60) + '%';
+			mote.style.top = (10 + Math.random() * 80) + '%';
+			mote.style.setProperty('--mx', (Math.random() * 60 - 30) + 'px');
+			mote.style.setProperty('--my', (Math.random() * -60) + 'px');
+			mote.style.animationDelay = (-Math.random() * 9) + 's';
+			stageEl.appendChild(mote);
+		}
+
+		/* ---------- card ---------- */
+		var cardInner = document.getElementById('cardInner');
+		var card = document.getElementById('card');
+		var prevBtn = document.getElementById('prevStep');
+		var nextBtn = document.getElementById('nextStep');
+
+		function meters(idx) {
+			var r = idx < terms.length ? running[idx] : totals;
+			return '<div class="meters"><div class="meter-label">Units climbed so far</div>' +
+				['AIM', 'UH'].map(function (s) {
+					var pct = totals[s] ? Math.round(r[s] / totals[s] * 100) : 0;
+					return '<div class="meter ' + s.toLowerCase() + '"><span>' + s + '</span><div class="bar"><i style="width:' + pct + '%"></i></div><span class="num">' + r[s] + ' / ' + totals[s] + '</span></div>';
+				}).join('') + '</div>';
+		}
+
+		function cardHTML(idx) {
+			if (idx >= terms.length) {
+				return '<div class="card-top"><span>The top</span><span class="badge grad">Graduation</span></div>' +
+					'<h2>Graduation ✦</h2>' +
+					'<p class="ay">' + (totals.AIM + totals.UH) + ' units across two degrees</p>' +
+					'<p class="grad-note">Every step on the way up was a term. This is where both degrees meet.</p>' +
+					meters(idx);
+			}
+			var t = terms[idx];
+			var badge = idx < currentIndex ? '<span class="badge done">Completed</span>'
+				: idx === currentIndex ? '<span class="badge now">You are here</span>'
+				: '<span class="badge next">Coming up</span>';
+			var blocks = ['AIM', 'UH'].filter(function (s) { return t.schools[s] && t.schools[s].length; }).map(function (s) {
+				return '<div class="sb ' + s.toLowerCase() + '"><div class="sb-head"><span class="tag">' + s + '</span>' + SCHOOL_NAMES[s] +
+					'<span class="sb-units">' + sum(t.schools[s]) + ' units</span></div><ul>' +
+					t.schools[s].map(function (c) {
+						return '<li><span class="code">' + c.code + '</span><span class="name">' + c.name + '</span><span class="units">' + c.units + '</span></li>';
+					}).join('') + '</ul></div>';
+			}).join('');
+			return '<div class="card-top"><span>Step ' + (idx + 1) + ' of ' + terms.length + '</span>' + badge + '</div>' +
+				'<h2>' + t.year + ' · ' + t.term + '</h2>' +
+				'<p class="ay">' + t.ay + '</p>' + blocks + meters(idx);
+		}
+
+		var shown = -1;
+		function showCard(idx) {
+			if (idx === shown) return;
+			var first = shown === -1;
+			shown = idx;
+			stepEls.forEach(function (s, j) { s.classList.toggle('active', j === idx); });
+			prevBtn.disabled = idx === 0;
+			nextBtn.disabled = idx === P - 1;
+			if (first || reduceMotion) { cardInner.innerHTML = cardHTML(idx); return; }
+			card.classList.add('swap');
+			setTimeout(function () {
+				cardInner.innerHTML = cardHTML(idx);
+				card.classList.remove('swap');
+			}, 180);
+		}
+
+		/* ---------- scroll → climb ---------- */
+		var climb = document.getElementById('climb');
+		var STEP_VH = 0.62;
+		function layout() {
+			climb.style.height = ((P - 1) * STEP_VH * window.innerHeight + window.innerHeight) + 'px';
+			var w = stairArea.clientWidth, h = stairArea.clientHeight;
+			var s = Math.min(1, w / 680, h / 620);
+			scene.style.setProperty('--s', s.toFixed(3));
+			labelScale = s < 0.8 ? Math.min(1.2, 0.7 / s) : 1;
+		}
+		function climbTop() { return climb.getBoundingClientRect().top + window.pageYOffset; }
+		function stepScroll() { return (climb.offsetHeight - window.innerHeight) / (P - 1); }
+		function targetFromScroll() {
+			var p = (window.pageYOffset - climbTop()) / Math.max(1, climb.offsetHeight - window.innerHeight);
+			return Math.max(0, Math.min(1, p)) * (P - 1);
+		}
+		function goTo(idx) {
+			idx = Math.max(0, Math.min(P - 1, idx));
+			window.scrollTo({ top: climbTop() + idx * stepScroll() + 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+		}
+
+		var f = 0, target = 0, raf = null, labelScale = 1;
+		function render() {
+			var rot = f * THETA - 58;
+			stair.style.transform = 'translateY(' + (f * RISE) + 'px) rotateY(' + rot + 'deg)';
+			column.style.transform = 'rotateY(' + (-rot) + 'deg)';
+			star.style.transform = 'rotateY(' + (-rot) + 'deg)';
+			for (var i = 0; i < P; i++) {
+				var d = Math.abs(i - f);
+				var o = i === P - 1 ? Math.max(0, 1 - Math.max(0, d - 1) * 0.6)
+					: i < f ? Math.max(0, 1 - Math.max(0, d - 1.4) * 0.5)
+					: Math.max(0.12, 1 - Math.max(0, d - 2.5) * 0.3);
+				stepEls[i].style.setProperty('--o', o.toFixed(2));
+				if (i === P - 1) {
+					tagEls[i].style.transform = 'rotateY(' + (i * THETA - rot) + 'deg) rotateX(17deg) translate3d(-84px,-150px,' + (OUT * 0.8) + 'px) scale(' + labelScale + ')';
+				} else {
+					tagEls[i].style.transform = 'translate3d(' + (OUT - 30) + 'px,' + (-RAIL - 64) + 'px,0) rotateY(' + (i * THETA - rot) + 'deg) rotateX(17deg) scale(' + labelScale + ')';
+				}
+				var to = labelScale > 1 ? Math.max(0, 1 - d * 1.6) : Math.max(0, 1 - Math.max(0, d - 0.6) * 0.8);
+				tagEls[i].style.opacity = to.toFixed(2);
+				tagEls[i].style.pointerEvents = to > 0.2 ? 'auto' : 'none';
+			}
+			showCard(Math.round(f));
+		}
+		var lastT = 0;
+		function tick(now) {
+			var dt = lastT ? Math.min(100, now - lastT) : 16;
+			lastT = now;
+			var diff = target - f;
+			if (Math.abs(diff) < 0.002 || reduceMotion) { f = target; render(); raf = null; lastT = 0; return; }
+			f += diff * (1 - Math.exp(-dt / 110));
+			render();
+			raf = requestAnimationFrame(tick);
+		}
+		function onScroll() {
+			target = targetFromScroll();
+			if (!raf) raf = requestAnimationFrame(tick);
+		}
+
+		layout();
+		f = target = targetFromScroll();
+		render();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', function () { layout(); onScroll(); });
+
+		/* ---------- clicks + keys ---------- */
+		stair.addEventListener('click', function (e) {
+			var s = e.target.closest('.step');
+			if (s) goTo(parseInt(s.dataset.index, 10));
+		});
+		stair.addEventListener('keydown', function (e) {
+			if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tread')) {
+				e.preventDefault();
+				goTo(parseInt(e.target.closest('.step').dataset.index, 10));
+			}
+		});
+		prevBtn.addEventListener('click', function () { goTo(Math.round(f) - 1); });
+		nextBtn.addEventListener('click', function () { goTo(Math.round(f) + 1); });
+	})();
+	</script>
 
 </body>
 </html>
