@@ -1,895 +1,1039 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
-	<title>Global Diplomacy | Anya Sinha</title>
+	<title>AIM Model UN | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	<style>
-
 		/* =========================================================
-		   GLOBAL
+		   AIM MODEL UN — the page is a committee session:
+		   gavel opens it → opening speech → roll call →
+		   resolution + vote → gavel adjourns it.
 		   ========================================================= */
 
-		*, body, p, li, a, span {
-			font-family: 'Inter', sans-serif !important;
-			color: #000 !important;
+		:root {
+			--hall: #0e1f44;
+			--hall-2: #1f3f86;
+			--hall-3: #081430;
+			--un: #5b92e5;
+			--un-deep: #2f6bc4;
+			--gold: #d6ad52;
+			--gold-soft: #f1d58a;
+			--ink: #151a22;
+			--muted: #5d6676;
+			--wash: #eef3fb;
+			--red: #b3261e;
+			--serif: 'Cormorant Garamond', Georgia, serif;
+			--sans: 'Inter', system-ui, sans-serif;
+			--dais-h: clamp(110px, 17vh, 160px);
 		}
 
-		h1, h2, h3 {
-			font-family: 'Cormorant Garamond', serif !important;
-			font-weight: 700 !important;
-		}
-
-		p, li {
-			line-height: 1.85 !important;
-		}
-
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
 		body {
-			background: linear-gradient(
-				to bottom,
-				#f6e7ff 0%,
-				#eaf5ff 24%,
-				#fff7e7 48%,
-				#fff 78%,
-				#fff 100%
-			);
 			margin: 0;
+			font-family: var(--sans);
+			color: var(--ink);
+			background: var(--hall);
+			-webkit-font-smoothing: antialiased;
 		}
-
-
-		/* =========================================================
-		   LAYOUT
-		   ========================================================= */
-
-		.page-wrap {
-			max-width: 720px;
-			margin: 0 auto;
-			padding: 55px 30px 100px;
-			position: relative;
-		}
-
-		.nav-links {
-			display: flex;
-			gap: 22px;
-			flex-wrap: wrap;
-			margin-bottom: 40px;
-		}
-
-		.back-link {
-			display: inline-block;
-			font-weight: 600;
-			font-size: 0.92em;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-			padding-bottom: 2px;
-			transition: opacity 0.2s ease, transform 0.2s ease;
-		}
-
-		.back-link:hover {
-			opacity: 0.65;
-			transform: translateX(2px);
-		}
-
-
-		/* =========================================================
-		   BUTTERFLIES
-		   ========================================================= */
-
-		.gd-butterflies {
-			position: absolute;
-			top: 10px;
-			left: 0;
-			right: 0;
-			height: 170px;
-			pointer-events: none;
-			z-index: 0;
-			overflow: visible;
-		}
-
-		.gd-butterfly {
-			position: absolute;
-			width: 16px;
-			height: 13px;
-			opacity: 0.7;
-			animation: gd-float 7.5s ease-in-out infinite;
-		}
-
-		.gd-butterfly .wing {
-			position: absolute;
-			top: 0;
-			width: 8px;
-			height: 12px;
-			border-radius: 65% 65% 65% 8%;
-			animation: gd-flap 0.45s ease-in-out infinite alternate;
-		}
-
-		.gd-butterfly .wing.left {
-			left: 0;
-			transform-origin: right center;
-			background: linear-gradient(135deg, #f8b4d8, #d47caf);
-		}
-
-		.gd-butterfly .wing.right {
-			right: 0;
-			transform-origin: left center;
-			border-radius: 65% 65% 8% 65%;
-			background: linear-gradient(225deg, #e8c4ff, #b985df);
-		}
-
-		.gd-butterfly.gold .wing.left {
-			background: linear-gradient(135deg, #ffeab0, #efc060);
-		}
-
-		.gd-butterfly.gold .wing.right {
-			background: linear-gradient(225deg, #fff0c3, #e8b553);
-		}
-
-		@keyframes gd-flap {
-			from { transform: scaleX(1); }
-			to { transform: scaleX(0.4); }
-		}
-
-		@keyframes gd-float {
-			0%, 100% { transform: translateY(0) rotate(-3deg); }
-			50% { transform: translateY(-11px) rotate(5deg); }
-		}
-
-
-		/* =========================================================
-		   SCROLL REVEAL — subtle, gradual
-		   ========================================================= */
-
-		.reveal {
-			opacity: 0;
-			transform: translateY(18px);
-			transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-		}
-
-		.reveal.visible {
-			opacity: 1;
-			transform: translateY(0);
-		}
-
-
-		/* =========================================================
-		   HERO TITLE
-		   ========================================================= */
-
-		.gd-hero {
-			position: relative;
-			z-index: 1;
-			text-align: center;
-			margin-bottom: 44px;
-		}
-
-		.gd-eyebrow {
-			display: inline-block;
-			font-size: 0.76em;
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+		.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+		h2 {
+			margin: 0 0 22px;
+			font-family: var(--serif);
 			font-weight: 700;
-			letter-spacing: 0.13em;
-			text-transform: uppercase;
-			padding: 7px 16px;
-			border-radius: 20px;
-			background: #000;
-			color: #fff !important;
-			margin-bottom: 16px;
+			font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+			line-height: 1;
+			letter-spacing: -0.01em;
+			color: var(--hall);
 		}
 
-		h1.gd-title {
-			font-size: 2.5em;
-			margin: 0 0 12px;
-			background: linear-gradient(90deg, #c46b9d, #9a6bd4, #d9a34e);
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-
-		.gd-subtitle {
-			font-size: 1.08em;
-			font-weight: 400 !important;
-			max-width: 480px;
-			margin: 0 auto;
-			opacity: 0.85;
-		}
-
-
-		/* =========================================================
-		   REFLECTION CARD
-		   ========================================================= */
-
-		.reflection-card {
-			position: relative;
-			z-index: 1;
-			background: rgba(255, 255, 255, 0.72);
-			border-radius: 16px;
-			padding: 28px 30px;
-			margin-bottom: 44px;
-			box-shadow: 0 14px 32px rgba(150, 60, 120, 0.1);
-		}
-
-		.reflection-card::before {
-			content: '✦';
-			display: block;
-			font-size: 1.2em;
-			color: #c46b9d !important;
-			margin-bottom: 8px;
-		}
-
-		.reflection-card p {
-			margin-bottom: 0.9em;
-			font-size: 1em;
-		}
-
-		.reflection-card p:last-child {
-			margin-bottom: 0;
-		}
-
-
-		/* =========================================================
-		   BODY CONTENT
-		   ========================================================= */
-
-		.gd-body {
-			position: relative;
-			z-index: 1;
-		}
-
-		.gd-body p {
-			margin-bottom: 1.2em;
-			font-size: 1em;
-		}
-
-		.gd-section {
-			overflow: auto;
-			margin-bottom: 6px;
-		}
-
-
-		/* =========================================================
-		   FLOATED EDITORIAL IMAGES — small, tucked into the text
-		   ========================================================= */
-
-		.float-img {
-			display: block;
-			width: 210px;
-			height: 250px;
-			object-fit: cover;
-			border-radius: 12px;
-			box-shadow: 0 12px 26px rgba(150, 60, 120, 0.16);
-			cursor: zoom-in;
-			transition: transform 0.25s ease;
-			margin-bottom: 10px;
-		}
-
-		.float-img:hover {
-			transform: translateY(-3px);
-		}
-
-		.float-right {
-			float: right;
-			margin: 4px 0 16px 24px;
-		}
-
-		.float-left {
-			float: left;
-			margin: 4px 24px 16px 0;
-		}
-
-
-		/* =========================================================
-		   SMALL GALLERY ROWS (asymmetric for variety)
-		   ========================================================= */
-
-		.mini-gallery {
-			display: grid;
+		/* ---------- top bar ---------- */
+		.topbar {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 50;
+			display: flex;
+			align-items: center;
 			gap: 10px;
-			margin: 30px 0 8px;
+			padding: 14px 22px;
+			transition: background 0.3s ease, box-shadow 0.3s ease;
 		}
-
-		.mini-gallery.pair {
-			grid-template-columns: 1.4fr 1fr;
+		.topbar.solid {
+			background: rgba(8, 20, 48, 0.86);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			box-shadow: 0 1px 0 rgba(214, 173, 82, 0.25);
 		}
-
-		.mini-gallery.trio {
-			grid-template-columns: 1fr 1fr;
-			grid-auto-rows: 120px;
-		}
-
-		.mini-gallery.trio img:first-child {
-			grid-column: 1 / -1;
-			height: 170px;
-		}
-
-		.mini-gallery img {
-			display: block;
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			border-radius: 12px;
-			cursor: zoom-in;
-			box-shadow: 0 10px 22px rgba(150, 60, 120, 0.14);
-			transition: transform 0.25s ease;
-		}
-
-		.mini-gallery.pair img {
-			height: 190px;
-		}
-
-		.mini-gallery img:hover {
-			transform: translateY(-3px);
-		}
-
-		.mini-gallery-caption {
-			text-align: center;
-			font-size: 0.8em !important;
-			font-weight: 600 !important;
-			letter-spacing: 0.03em;
-			text-transform: uppercase;
-			opacity: 0.5;
-			margin: 12px 0 34px;
-		}
-
-
-		/* =========================================================
-		   INSTAGRAM LAPTOP MOCKUP
-		   ========================================================= */
-
-		.ig-section {
-			text-align: center;
-			margin: 54px 0 46px;
-		}
-
-		.ig-heading {
-			font-size: 1.7em;
-			margin: 0 0 6px;
-		}
-
-		.ig-subheading {
-			font-size: 0.98em;
-			font-weight: 400 !important;
-			opacity: 0.75;
-			margin: 0 0 30px;
-		}
-
-		.laptop {
-			max-width: 400px;
-			margin: 0 auto;
-		}
-
-		.laptop-lid {
-			background: linear-gradient(160deg, #2b2b2f, #17171a);
-			border-radius: 16px 16px 4px 4px;
-			padding: 10px 10px 0;
-			box-shadow: 0 24px 46px rgba(60, 30, 70, 0.28);
-		}
-
-		.laptop-camera {
-			width: 5px;
-			height: 5px;
-			border-radius: 50%;
-			background: #444;
-			margin: 0 auto 8px;
-		}
-
-		.laptop-screen {
-			background: #fff;
-			border-radius: 6px;
-			overflow: hidden;
-			display: flex;
-			flex-direction: column;
-			height: 400px;
-		}
-
-		.browser-bar {
-			display: flex;
-			align-items: center;
-			gap: 6px;
-			padding: 8px 10px;
-			background: #ececec;
-			flex-shrink: 0;
-		}
-
-		.browser-dot {
-			width: 8px;
-			height: 8px;
-			border-radius: 50%;
-		}
-
-		.browser-dot.red { background: #ff5f57; }
-		.browser-dot.yellow { background: #febc2e; }
-		.browser-dot.green { background: #28c840; }
-
-		.browser-url {
-			flex: 1;
-			background: #fff;
-			border-radius: 5px;
-			padding: 3px 10px;
-			font-size: 0.68em !important;
-			text-align: center;
-			opacity: 0.55;
-			margin-left: 6px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-
-		.ig-profile-header {
-			display: flex;
-			align-items: center;
-			gap: 12px;
-			padding: 14px 16px 12px;
-			border-bottom: 1px solid #eee;
-			flex-shrink: 0;
-			text-align: left;
-		}
-
-		.ig-avatar {
-			width: 46px;
-			height: 46px;
-			border-radius: 50%;
-			flex-shrink: 0;
-			background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-
-		.ig-avatar svg {
-			width: 22px;
-			height: 22px;
-		}
-
-		.ig-handle {
-			font-weight: 700 !important;
-			font-size: 0.95em;
-			margin: 0;
-		}
-
-		.ig-bio {
-			font-size: 0.78em !important;
-			opacity: 0.6;
-			margin: 2px 0 0;
-		}
-
-		.ig-feed {
-			flex: 1;
-			overflow-y: auto;
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 3px;
-			padding: 3px;
-		}
-
-		.ig-feed img {
-			width: 100%;
-			height: 108px;
-			object-fit: cover;
-		}
-
-		.laptop-base {
-			height: 13px;
-			background: linear-gradient(180deg, #3a3a3f, #232326);
-			border-radius: 0 0 10px 10px;
-			position: relative;
-		}
-
-		.laptop-base::after {
-			content: '';
-			position: absolute;
-			left: 50%;
-			top: 100%;
-			transform: translateX(-50%);
-			width: 70px;
-			height: 6px;
-			background: #1a1a1c;
-			border-radius: 0 0 8px 8px;
-		}
-
-		.ig-cta {
+		.topbar .spacer { flex: 1; }
+		.pill {
 			display: inline-flex;
 			align-items: center;
 			gap: 8px;
-			margin-top: 30px;
-			padding: 12px 26px;
-			border-radius: 24px;
-			background: linear-gradient(90deg, #f9ce34, #ee2a7b, #6228d7);
-			color: #fff !important;
-			font-weight: 700;
-			text-decoration: none !important;
-			font-size: 0.95em;
-			transition: transform 0.2s ease, box-shadow 0.2s ease;
-			box-shadow: 0 12px 26px rgba(150, 40, 120, 0.28);
+			padding: 8px 14px;
+			border: 1px solid rgba(214, 173, 82, 0.5);
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.05);
+			color: #fff;
+			font-size: 0.86rem;
+			font-weight: 600;
+			text-decoration: none;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background 0.2s ease;
 		}
+		.pill:hover { background: rgba(214, 173, 82, 0.18); }
+		.pill svg { width: 16px; height: 16px; }
+		.sound[aria-pressed="false"] .on-icon, .sound[aria-pressed="true"] .off-icon { display: none; }
 
-		.ig-cta:hover {
-			transform: translateY(-2px);
-			box-shadow: 0 16px 32px rgba(150, 40, 120, 0.34);
-		}
-
-		.ig-cta svg {
-			width: 16px;
-			height: 16px;
-		}
-
-
-		/* =========================================================
-		   HIGHLIGHT LIST
-		   ========================================================= */
-
-		.highlight-list {
-			list-style: none;
-			padding: 0;
-			margin: 2em 0 0;
-			display: grid;
-			gap: 14px;
-		}
-
-		.highlight-list li {
+		/* ---------- hero: the chamber ---------- */
+		.hero {
 			position: relative;
-			padding: 18px 20px 18px 48px;
-			border-radius: 12px;
-			background: rgba(255, 255, 255, 0.65);
-			box-shadow: 0 8px 20px rgba(150, 60, 120, 0.09);
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+			min-height: 100svh;
+			overflow: hidden;
+			color: #fff;
+			background: radial-gradient(120% 85% at 68% 0%, var(--hall-2) 0%, var(--hall) 48%, var(--hall-3) 100%);
 		}
-
-		.highlight-list li::before {
-			content: '✦';
+		.hall {
 			position: absolute;
-			left: 18px;
-			top: 18px;
-			font-size: 0.95em;
-			color: #c46b9d !important;
+			left: 0;
+			right: 0;
+			bottom: var(--dais-h);
+			width: 100%;
+			height: 66%;
+			pointer-events: none;
+			-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+			mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
 		}
+		.hall .desk { fill: rgba(91, 146, 229, 0.22); }
+		.hall .desk-top { fill: rgba(214, 173, 82, 0.55); }
+		.hall .pl { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+		.hall .pl rect { fill: rgba(228, 236, 250, 0.52); transition: fill 0.3s ease; }
+		.hall .pl .line { fill: rgba(14, 31, 68, 0.45); }
+		.hall .pl.up { transform: translateY(-14px); }
+		.hall .pl.up rect:first-child { fill: #fff; }
 
-		.highlight-list strong {
-			display: block;
-			font-size: 1.08em;
-			margin-bottom: 3px;
-			font-family: 'Cormorant Garamond', serif !important;
-			font-weight: 700 !important;
+		.beam {
+			position: absolute;
+			top: -8%;
+			right: 14%;
+			z-index: 1;
+			width: 36vw;
+			height: 112%;
+			background: linear-gradient(to bottom, rgba(255, 234, 186, 0.26), rgba(255, 234, 186, 0.05) 70%, transparent);
+			clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+			filter: blur(6px);
+			transform-origin: 50% 0;
+			animation: sway 10s ease-in-out infinite alternate;
+			pointer-events: none;
 		}
-
-		.highlight-list span {
-			font-size: 0.94em;
-			opacity: 0.85;
-		}
-
-
-		/* =========================================================
-		   IMAGE MODAL
-		   ========================================================= */
-
-		.image-modal {
-			display: none;
-			position: fixed;
-			z-index: 100000;
+		@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
+		.veil {
+			position: absolute;
 			inset: 0;
+			z-index: 1;
+			pointer-events: none;
+			background: linear-gradient(90deg, rgba(8, 20, 48, 0.92) 0%, rgba(8, 20, 48, 0.72) 32%, rgba(8, 20, 48, 0) 60%);
+		}
+
+		.hero-inner {
+			position: relative;
+			z-index: 4;
+			flex: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+			gap: 24px;
+			align-items: end;
+			width: 100%;
+			max-width: 1240px;
+			margin: 0 auto;
+			padding: 110px 32px 0;
+		}
+		.hero-text { align-self: center; padding-bottom: 40px; }
+		.hero-text > * { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+		.hero-text > :nth-child(2) { animation-delay: 0.08s; }
+		.hero-text > :nth-child(3) { animation-delay: 0.16s; }
+		.hero-text > :nth-child(4) { animation-delay: 0.24s; }
+		@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+		.org { margin: 0 0 14px; color: var(--gold); font-weight: 600; font-size: 1rem; }
+		.hero h1 {
+			margin: 0;
+			font-family: var(--serif);
+			font-weight: 700;
+			font-size: clamp(2.7rem, 6.2vw, 5.4rem);
+			line-height: 0.98;
+			letter-spacing: -0.01em;
+			text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+		}
+		.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+		.date { font-weight: 600; font-size: 1.05rem; }
+		.session {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 5px 12px;
+			border: 1px solid rgba(91, 146, 229, 0.55);
+			border-radius: 999px;
+			background: rgba(91, 146, 229, 0.16);
+			font-size: 0.82rem;
+			font-weight: 600;
+		}
+		.session i {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: #7fe0a3;
+			animation: pulse 2s ease-out infinite;
+		}
+		@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(127, 224, 163, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(127, 224, 163, 0); } }
+		.hint { margin: 30px 0 0; color: rgba(255, 255, 255, 0.72); font-size: 0.92rem; }
+
+		.gavel-stage {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-self: center;
+			width: min(100%, 520px);
+		}
+		.chair-line {
+			min-height: 2.6em;
+			margin: 0 0 4px;
+			font-family: var(--serif);
+			font-style: italic;
+			font-weight: 600;
+			font-size: clamp(1.25rem, 2vw, 1.6rem);
+			line-height: 1.25;
+			text-align: center;
+			transition: opacity 0.25s ease, transform 0.25s ease;
+		}
+		.chair-line.swap { opacity: 0; transform: translateY(6px); }
+		.gavel-btn {
+			display: block;
+			width: 100%;
+			margin: 0 0 -14px;
+			padding: 0;
+			border: 0;
+			background: none;
+			cursor: pointer;
+			-webkit-tap-highlight-color: transparent;
+		}
+		.gavel-btn svg { display: block; width: 100%; height: auto; overflow: visible; }
+		.gavel-btn .ring, .gavel-btn .sparks, .gavel-btn .flash, .gavel-btn .block {
+			transform-box: fill-box;
+			transform-origin: 50% 50%;
+		}
+		.gavel-btn .block { transform-origin: 50% 100%; }
+
+		.dais {
+			position: relative;
+			z-index: 3;
+			display: flex;
 			align-items: center;
 			justify-content: center;
-			padding: 30px;
-			background: rgba(0, 0, 0, 0.9);
+			height: var(--dais-h);
+			padding-top: 24px;
+			background:
+				linear-gradient(to bottom, #b57a4c 0, #8a5532 18px, var(--gold) 18px, var(--gold-soft) 21px, #8a6a25 24px, transparent 24px),
+				repeating-linear-gradient(90deg, transparent 0 178px, rgba(0, 0, 0, 0.28) 178px 180px, rgba(255, 255, 255, 0.06) 180px 182px),
+				repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 3px, rgba(0, 0, 0, 0.035) 3px 7px),
+				linear-gradient(to bottom, #6e4024, #4a2a16 70%, #2e190c);
+			box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.35);
 		}
-
-		.image-modal.is-open {
-			display: flex;
+		.nameplate {
+			padding: 10px 30px 9px;
+			border-radius: 4px;
+			background: linear-gradient(180deg, #f3dc9a, #c9a14a 55%, #a07a2c);
+			color: #3a2a0b;
+			text-align: center;
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 14px rgba(0, 0, 0, 0.35);
 		}
+		.nameplate b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
+		.nameplate span { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; }
 
-		.image-modal img {
-			max-width: 92vw;
-			max-height: 88vh;
-			object-fit: contain;
-			border-radius: 6px;
+		/* ---------- opening speech ---------- */
+		.speech { padding: 120px 0; background: var(--wash); }
+		.speech-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; }
+		.podium { display: flex; justify-content: center; }
+		.podium svg { width: 100%; max-width: 330px; height: auto; overflow: visible; }
+		.podium .wave { opacity: 0; }
+		.podium.live .wave { animation: wave 1.5s ease-out infinite; }
+		.podium.live .w2 { animation-delay: 0.25s; }
+		.podium.live .w3 { animation-delay: 0.5s; }
+		@keyframes wave { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+		.podium .mic-light { transition: fill 0.3s ease; }
+		.podium.live .mic-light { fill: #e5484d; }
+
+		.speech blockquote {
+			position: relative;
+			margin: 0;
+			font-family: var(--serif);
+			font-weight: 500;
+			font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+			line-height: 1.5;
+			color: var(--ink);
 		}
-
-		.image-modal-close {
+		.speech blockquote::before {
+			content: '\201C';
 			position: absolute;
-			top: 15px;
-			right: 22px;
-			border: 0 !important;
-			background: transparent !important;
-			color: #fff !important;
-			font-size: 2.5rem;
+			left: -0.55em;
+			top: -0.28em;
+			font-size: 3.2em;
 			line-height: 1;
+			color: var(--gold);
+		}
+		.timer { display: flex; align-items: center; gap: 14px; margin-top: 34px; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+		.t-bar { flex: 1; height: 8px; border-radius: 99px; background: #d5deec; overflow: hidden; }
+		.t-bar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: var(--un-deep); transition: background 0.3s ease; }
+		.timer.low .t-bar i { background: var(--red); }
+		.t-time { min-width: 3em; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 1rem; }
+		.timer.low .t-time { color: var(--red); }
+		.yield { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
+		.yield.show { opacity: 1; }
+
+		/* ---------- roll call ---------- */
+		.rollcall { padding: 120px 0; background: #fff; }
+		.lede { max-width: 620px; margin: 0; font-size: 1.08rem; line-height: 1.7; color: var(--muted); }
+		.placards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 54px; }
+		.seat { text-align: center; }
+		.raise-zone { position: relative; height: 172px; overflow: hidden; }
+		.raise {
+			position: absolute;
+			left: 50%;
+			bottom: -8px;
+			width: min(150px, 100%);
+			transform: translate(-50%, 130px) rotate(var(--tilt));
+			transition: transform 0.75s cubic-bezier(0.2, 1.35, 0.4, 1);
+			transition-delay: calc(var(--i) * 230ms);
+		}
+		.rollcall.called .raise { transform: translate(-50%, 0) rotate(var(--tilt)); }
+		.rollcall.done .raise { transition-delay: 0s; transition-duration: 0.35s; }
+		.rollcall.done .seat:hover .raise { transform: translate(-50%, -10px) rotate(0deg); }
+		.card {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 86px;
+			padding: 20px 10px 10px;
+			border-radius: 4px;
+			background: #fff;
+			border: 1px solid #e2e7ef;
+			box-shadow: 0 12px 24px -12px rgba(14, 31, 68, 0.45);
+			/* placards are printed in capitals, like the real ones */
+			font-size: 0.82rem;
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			line-height: 1.3;
+			text-transform: uppercase;
+		}
+		.card::before {
+			content: '';
+			position: absolute;
+			top: -1px;
+			left: -1px;
+			right: -1px;
+			height: 9px;
+			border-radius: 4px 4px 0 0;
+			background: var(--un-deep);
+		}
+		.stick { display: block; width: 10px; height: 74px; margin: 0 auto; background: linear-gradient(90deg, #4a2a16, #9a5f34, #4a2a16); }
+		.desk { position: relative; z-index: 1; height: 22px; border-radius: 3px 3px 0 0; background: linear-gradient(#a0643a, #6b3f22 40%, #3a2112); box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.5); }
+		.seat small {
+			display: block;
+			margin-top: 12px;
+			font-size: 0.8rem;
+			font-weight: 600;
+			color: var(--un-deep);
+			opacity: 0;
+			transition: opacity 0.4s ease;
+			transition-delay: calc(var(--i) * 230ms + 550ms);
+		}
+		.rollcall.called .seat small { opacity: 1; }
+		.quorum { margin: 40px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
+		.rollcall.done .quorum { opacity: 1; }
+
+		/* ---------- resolution ---------- */
+		.resolution { padding: 120px 0 130px; background: linear-gradient(#e6ecf6, #dbe3f0); }
+		.paper {
+			position: relative;
+			max-width: 820px;
+			margin: 0 auto;
+			padding: clamp(28px, 6vw, 72px);
+			background: #fff;
+			border-radius: 3px;
+			box-shadow: 0 1px 0 #cfd8e6, 0 30px 60px -30px rgba(14, 31, 68, 0.45);
+			font-family: var(--serif);
+			font-weight: 500;
+			font-size: 1.32rem;
+			line-height: 1.65;
+		}
+		.paper.thud { animation: thud 0.35s ease; }
+		@keyframes thud { 0% { transform: none; } 35% { transform: translateY(3px) scale(0.997); } 100% { transform: none; } }
+		.paper dl {
+			display: grid;
+			grid-template-columns: 112px 1fr;
+			gap: 6px 14px;
+			margin: 0 0 8px;
+			padding-bottom: 22px;
+			border-bottom: 1px solid #e3e7ee;
+			font-family: var(--sans);
+			font-size: 0.88rem;
+			line-height: 1.5;
+		}
+		.paper dt { font-weight: 600; color: var(--muted); }
+		.paper dd { margin: 0; }
+		#signatories.signed { color: var(--un-deep); font-weight: 700; }
+		.res-title { margin: 30px 0 22px; text-align: center; font-size: clamp(1.9rem, 3vw, 2.3rem); transition: color 0.3s ease; }
+		.paper p { margin: 0 0 0.7em; }
+		.paper .addr { margin-bottom: 1em; }
+		.paper em { font-style: italic; font-weight: 600; }
+		.paper ol { margin: 1.2em 0 0; padding-left: 1.6em; }
+		.paper li { margin: 0 0 0.6em; padding-left: 0.3em; }
+		.op { position: relative; font-weight: 700; }
+		.op::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 3px;
+			height: 1.5px;
+			background: currentColor;
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform 0.6s ease 0.3s;
+		}
+		.rv { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+		.rv.in { opacity: 1; transform: none; }
+		.rv.in .op::after { transform: scaleX(1); }
+
+		.stamp {
+			position: absolute;
+			right: 7%;
+			bottom: 9%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 10px 22px 8px;
+			border: 4px solid var(--red);
+			border-radius: 8px;
+			box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px var(--red);
+			color: var(--red);
+			font-family: var(--sans);
+			opacity: 0;
+			transform: rotate(-12deg) scale(2.2);
+			mix-blend-mode: multiply;
+			pointer-events: none;
+		}
+		.stamp b { font-size: 2rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; }
+		.stamp span { margin-top: 5px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; }
+		.stamp.on { animation: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards; }
+		@keyframes stamp {
+			0% { opacity: 0; transform: rotate(-12deg) scale(2.2); }
+			60% { opacity: 0.95; transform: rotate(-12deg) scale(0.94); }
+			100% { opacity: 0.88; transform: rotate(-12deg) scale(1); }
+		}
+
+		.vote {
+			max-width: 820px;
+			margin: 34px auto 0;
+			padding: 26px 28px;
+			border: 1px solid #cdd7e6;
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.65);
+		}
+		.vote-q { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.05rem; line-height: 1.5; }
+		.vote-q b { color: var(--hall); }
+		.mini-gavel { flex-shrink: 0; width: 34px; height: 34px; transform-origin: 85% 70%; }
+		.mini-gavel.tap { animation: tap 0.5s ease; }
+		@keyframes tap { 0% { transform: rotate(0); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-14deg); } 100% { transform: rotate(0); } }
+		.vote-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+		.vote-btns button {
+			flex: 1 1 140px;
+			padding: 16px 18px 14px;
+			border: 1px solid #cfd8e6;
+			border-top: 8px solid var(--c);
+			border-radius: 5px;
+			background: #fff;
+			font-size: 0.84rem;
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
 			cursor: pointer;
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
 		}
+		.vote-btns button:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -12px rgba(14, 31, 68, 0.5); }
+		.vote-btns button[aria-pressed="true"] { transform: translateY(-8px); box-shadow: 0 14px 22px -12px rgba(14, 31, 68, 0.6), 0 0 0 2px var(--c); }
+		.vote-result { min-height: 1.6em; margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--hall); }
 
-
-		/* =========================================================
-		   RESPONSIVE
-		   ========================================================= */
-
-		@media screen and (max-width: 600px) {
-
-			h1.gd-title {
-				font-size: 2em;
-			}
-
-			.reflection-card {
-				padding: 22px 22px;
-			}
-
-			.float-img {
-				float: none;
-				width: 100%;
-				height: 220px;
-				margin: 0 0 18px;
-			}
-
-			.mini-gallery.pair {
-				grid-template-columns: 1fr 1fr;
-			}
-
-			.mini-gallery.pair img {
-				height: 150px;
-			}
-
-			.laptop {
-				max-width: 300px;
-			}
-
-			.laptop-screen {
-				height: 340px;
-			}
-
-			.ig-feed img {
-				height: 78px;
-			}
-
-			.gd-butterflies {
-				display: none;
-			}
-
+		/* ---------- adjourn ---------- */
+		.adjourn {
+			padding: 90px 0 110px;
+			text-align: center;
+			color: #fff;
+			background: radial-gradient(90% 90% at 50% 0%, var(--hall-2), var(--hall) 55%, var(--hall-3));
 		}
+		.adjourn .gavel-btn { width: min(300px, 70vw); margin: 0 auto 28px; }
+		.adjourn h2 { color: #fff; }
+		.adjourn p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: rgba(255, 255, 255, 0.8); }
+		.adj-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
+		/* ---------- responsive ---------- */
+		@media (max-width: 960px) {
+			.hero-inner { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 92px; }
+			.hero-text { padding-bottom: 0; }
+			.gavel-stage { width: min(88vw, 420px); }
+			.beam { right: 50%; transform: translateX(50%); width: 70vw; animation: none; }
+			.veil { background: linear-gradient(180deg, rgba(8, 20, 48, 0.9) 0%, rgba(8, 20, 48, 0.75) 42%, rgba(8, 20, 48, 0.15) 70%, transparent 85%); }
+			.speech-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+			.podium svg { max-width: 220px; }
+			.placards { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
+		}
+		@media (max-width: 560px) {
+			.wrap { padding: 0 20px; }
+			.topbar { padding: 12px 14px; gap: 8px; }
+			.pill { padding: 7px 11px; font-size: 0.8rem; }
+			.sound .label { display: none; }
+			.hero-inner { padding: 84px 20px 0; }
+			.hint { margin-top: 18px; }
+			.speech, .rollcall { padding: 90px 0; }
+			.speech blockquote::before { left: -0.35em; top: -0.45em; font-size: 2.6em; }
+			.placards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; row-gap: 30px; }
+			.paper { font-size: 1.16rem; }
+			.paper dl { grid-template-columns: 92px 1fr; }
+			.stamp { right: 5%; bottom: 5%; padding: 8px 14px 6px; }
+			.stamp b { font-size: 1.45rem; }
+			.vote { padding: 22px 18px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+			.rv { opacity: 1; transform: none; }
+			.op::after { transform: scaleX(1); }
+			.stamp.on { opacity: 0.88; transform: rotate(-12deg) scale(1); }
+		}
 	</style>
 </head>
 <body>
 
-	<div class="page-wrap">
+	<!-- shared wood + brass colours for the gavel and podium drawings -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<defs>
+			<linearGradient id="gHead" x1="0" x2="1">
+				<stop offset="0" stop-color="#2f1a0d"/><stop offset=".22" stop-color="#6e3d21"/><stop offset=".45" stop-color="#b07244"/>
+				<stop offset=".62" stop-color="#8a5230"/><stop offset=".85" stop-color="#4a2a16"/><stop offset="1" stop-color="#2a170b"/>
+			</linearGradient>
+			<linearGradient id="gHandle" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#c08452"/><stop offset=".45" stop-color="#8a5230"/><stop offset="1" stop-color="#4a2a16"/>
+			</linearGradient>
+			<linearGradient id="gBrass" x1="0" x2="1">
+				<stop offset="0" stop-color="#7a5c1f"/><stop offset=".4" stop-color="#f3dc9a"/><stop offset=".6" stop-color="#c9a14a"/><stop offset="1" stop-color="#6f5418"/>
+			</linearGradient>
+			<linearGradient id="gBrassV" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#c9a14a"/><stop offset="1" stop-color="#7a5c1f"/>
+			</linearGradient>
+			<linearGradient id="gBlockSide" x1="0" x2="1">
+				<stop offset="0" stop-color="#2b180c"/><stop offset=".25" stop-color="#6e3d21"/><stop offset=".48" stop-color="#a8693d"/>
+				<stop offset=".7" stop-color="#7a4628"/><stop offset="1" stop-color="#2b180c"/>
+			</linearGradient>
+			<radialGradient id="gBlockTop" cx=".45" cy=".4" r=".7">
+				<stop offset="0" stop-color="#b9804f"/><stop offset=".7" stop-color="#8a5230"/><stop offset="1" stop-color="#5e341c"/>
+			</radialGradient>
+			<radialGradient id="gFlash">
+				<stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+			</radialGradient>
+		</defs>
+	</svg>
 
-		<!-- Decorative butterflies -->
-		<div class="gd-butterflies" aria-hidden="true">
 
-			<div class="gd-butterfly" style="left: 4%; top: 6px; animation-delay: 0s;">
-				<div class="wing left"></div>
-				<div class="wing right"></div>
+	<!-- ================= TOP BAR ================= -->
+	<nav class="topbar" id="topbar" aria-label="Page">
+		<a class="pill" href="index.html">&larr; Home</a>
+		<a class="pill" href="index.html#experience">&larr; Experience</a>
+		<span class="spacer"></span>
+		<button class="pill sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Gavel sound">
+			<svg class="on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+			<svg class="off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+			<span class="label">Sound on</span>
+		</button>
+	</nav>
+
+
+	<!-- ================= HERO: THE CHAMBER ================= -->
+	<header class="hero" id="hero">
+		<svg class="hall" id="hall" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+		<div class="beam" aria-hidden="true"></div>
+		<div class="veil" aria-hidden="true"></div>
+
+		<div class="hero-inner" id="heroInner">
+			<div class="hero-text">
+				<!-- ✏️ EDIT: organisation, title and dates -->
+				<p class="org">AIM Model UN</p>
+				<h1>Undersecretary General of Internal Affairs</h1>
+				<div class="meta">
+					<span class="date">Aug 2025 – Present</span>
+					<span class="session"><i></i>In session</span>
+				</div>
+				<p class="hint">Strike the gavel to keep order.</p>
 			</div>
 
-			<div class="gd-butterfly gold" style="right: 6%; top: 22px; animation-delay: 1.8s;">
-				<div class="wing left"></div>
-				<div class="wing right"></div>
+			<div class="gavel-stage">
+				<p class="chair-line" id="chairLine" aria-live="polite"></p>
+				<button class="gavel-btn" id="heroGavel" type="button" aria-label="Strike the gavel"></button>
 			</div>
-
-			<div class="gd-butterfly" style="left: 24%; top: 46px; animation-delay: 3.2s;">
-				<div class="wing left"></div>
-				<div class="wing right"></div>
-			</div>
-
-			<div class="gd-butterfly gold" style="right: 26%; top: 2px; animation-delay: 4.6s;">
-				<div class="wing left"></div>
-				<div class="wing right"></div>
-			</div>
-
 		</div>
 
-
-		<!-- Navigation -->
-		<nav class="nav-links">
-			<a href="index.html" class="back-link">&larr; Back to Home</a>
-			<a href="index.html#interests" class="back-link">&larr; Back to Beyond the Metrics</a>
-		</nav>
-
-
-		<!-- Hero title -->
-		<header class="gd-hero reveal visible">
-			<span class="gd-eyebrow">Beyond the Metrics</span>
-			<h1 class="gd-title">Global Diplomacy</h1>
-			<p class="gd-subtitle">I'm endlessly curious about how people from completely different backgrounds find a way to talk to each other, negotiate, and actually move forward together.</p>
-		</header>
-
-
-		<!-- Reflection -->
-		<div class="reflection-card reveal">
-			<p>AIM MUN will forever hold a really special place in my heart. The amazing executive board and learnings I gained were exceptional. From late nights fine-tuning conference logistics to the buzz of watching a committee session come together, I found a group of people who pushed me to think faster, listen harder, and lead with a lot more patience than I thought I had.</p>
-			<p>Serving alongside such a dedicated board taught me lessons in trust, follow-through, and quiet leadership that no classroom could have given me, and I still carry pieces of that experience into every room I walk into today.</p>
+		<div class="dais">
+			<!-- ✏️ EDIT: nameplate on the dais -->
+			<div class="nameplate"><b>Anya Sinha</b><span>Secretariat</span></div>
 		</div>
+	</header>
 
 
-		<!-- Body content, with small floated photos tucked into the text -->
-		<div class="gd-body">
+	<main>
 
-			<div class="gd-section reveal">
-				<img src="images/mun/c5535df6-6f53-40cc-aa23-c48b84b380b1.jpg" alt="AIM Model UN moment 1" class="float-img float-left gallery-img">
-				<p>That curiosity is what pulled me into Model United Nations in the first place, and it's what keeps me there as Undersecretary General of Internal Affairs for AIM Model UN. My role sits behind the scenes, training delegates on public speaking, negotiation, and diplomatic tact, while keeping the internal machinery of our conferences running smoothly.</p>
-			</div>
-
-			<div class="gd-section reveal">
-				<img src="images/mun/fe94139a-f566-4e39-9143-99f12bab6aae.jpg" alt="AIM Model UN moment 2" class="float-img float-right gallery-img">
-				<p>What I love most is watching a delegate go from nervous and unsure to genuinely persuasive over the course of a single committee session. There's a real skill to disagreeing with someone while still keeping the conversation open, and helping people build that skill feels like some of the most useful work I do.</p>
-			</div>
-
-			<p class="reveal">Diplomacy, to me, isn't just a debate format. It's a way of thinking about complex problems that carries over into how I approach data, business, and pretty much everything else I care about.</p>
-
-
-			<!-- ===================================================
-			     INSTAGRAM LAPTOP MOCKUP
-			     =================================================== -->
-
-			<div class="ig-section reveal">
-
-				<h2 class="ig-heading">Follow the Journey</h2>
-				<p class="ig-subheading">AIM Model UN's Instagram, one scroll away.</p>
-
-				<div class="laptop">
-
-					<div class="laptop-lid">
-
-						<div class="laptop-camera"></div>
-
-						<div class="laptop-screen">
-
-							<div class="browser-bar">
-								<span class="browser-dot red"></span>
-								<span class="browser-dot yellow"></span>
-								<span class="browser-dot green"></span>
-								<span class="browser-url">instagram.com/aim.mun</span>
-							</div>
-
-							<div class="ig-profile-header">
-
-								<div class="ig-avatar">
-									<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-										<rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.6"/>
-										<circle cx="12" cy="12" r="4.2" stroke="#fff" stroke-width="1.6"/>
-										<circle cx="17.2" cy="6.8" r="1" fill="#fff"/>
-									</svg>
-								</div>
-
-								<div>
-									<p class="ig-handle">@aim.mun</p>
-									<p class="ig-bio">AIM Model United Nations</p>
-								</div>
-
-							</div>
-
-							<div class="ig-feed" id="ig-feed">
-								<img src="images/mun/c5535df6-6f53-40cc-aa23-c48b84b380b1.jpg" alt="AIM Model UN Instagram post">
-								<img src="images/mun/fe94139a-f566-4e39-9143-99f12bab6aae.jpg" alt="AIM Model UN Instagram post">
-								<img src="images/mun/UnSC.png" alt="AIM Model UN Instagram post">
-								<img src="images/mun/AWARDS%20ABD%20SPONSORS%20WOOT%20WOOT.png" alt="AIM Model UN Instagram post">
-								<img src="images/mun/ANYA.png" alt="AIM Model UN Instagram post">
-								<img src="images/mun/UnSC%20(1).png" alt="AIM Model UN Instagram post">
-								<img src="images/mun/UnSC%20(2).png" alt="AIM Model UN Instagram post">
-								<img src="images/mun/c5535df6-6f53-40cc-aa23-c48b84b380b1.jpg" alt="AIM Model UN Instagram post">
-								<img src="images/mun/fe94139a-f566-4e39-9143-99f12bab6aae.jpg" alt="AIM Model UN Instagram post">
-							</div>
-
-						</div>
-
-					</div>
-
-					<div class="laptop-base"></div>
-
+		<!-- ================= OPENING SPEECH ================= -->
+		<section class="speech" id="speech">
+			<div class="wrap speech-grid">
+				<div class="podium" id="podium" aria-hidden="true">
+					<svg viewBox="0 0 300 380">
+						<g fill="none" stroke="#5b92e5" stroke-width="4" stroke-linecap="round">
+							<path class="wave w1" d="M108 44 Q98 62 108 80"/>
+							<path class="wave w2" d="M94 34 Q78 62 94 90"/>
+							<path class="wave w3" d="M80 24 Q58 62 80 100"/>
+						</g>
+						<path d="M196 134 C196 100 172 86 152 80" fill="none" stroke="#2b2f36" stroke-width="6" stroke-linecap="round"/>
+						<g transform="rotate(-32 140 64)">
+							<rect x="126" y="42" width="28" height="44" rx="13" fill="#2b2f36"/>
+							<path d="M131 54h18M131 61h18M131 68h18" stroke="#5a616b" stroke-width="2"/>
+						</g>
+						<circle class="mic-light" cx="196" cy="136" r="5" fill="#5d636d"/>
+						<path d="M48 138 L252 138 L238 166 L62 166 Z" fill="url(#gHandle)"/>
+						<path d="M70 166 L230 166 L216 352 L84 352 Z" fill="url(#gBlockSide)"/>
+						<path d="M96 190 L204 190 L196 322 L104 322 Z" fill="none" stroke="url(#gBrass)" stroke-width="3"/>
+						<text x="150" y="264" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="26" fill="#e7c879">AIM MUN</text>
+						<rect x="60" y="350" width="180" height="14" rx="3" fill="#2b180c"/>
+						<ellipse cx="150" cy="372" rx="120" ry="7" fill="rgba(14,31,68,.16)"/>
+					</svg>
 				</div>
 
-				<a
-					href="https://www.instagram.com/aim.mun/"
-					target="_blank"
-					rel="noopener"
-					class="ig-cta"
-				>
-					<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8"/>
-						<circle cx="12" cy="12" r="4.2" stroke="#fff" stroke-width="1.8"/>
-						<circle cx="17.2" cy="6.8" r="1" fill="#fff"/>
-					</svg>
-					Open on Instagram
-				</a>
+				<div>
+					<h2>Opening speech</h2>
+					<!-- ✏️ EDIT: your intro paragraph -->
+					<blockquote>Orchestrating high-energy global discussions and dynamic training sessions with a smile! It is such a rewarding adventure helping delegates sharpen their public speaking, negotiation, and diplomatic flair while keeping all our internal operations running like clockwork.</blockquote>
 
+					<div class="timer" id="timer">
+						<span>Speaking time</span>
+						<div class="t-bar"><i id="tBar"></i></div>
+						<span class="t-time" id="tTime">1:00</span>
+					</div>
+					<p class="yield" id="yield">The delegate yields the remaining 12 seconds to the chair.</p>
+				</div>
 			</div>
+		</section>
 
 
-			<ul class="highlight-list reveal">
+		<!-- ================= ROLL CALL ================= -->
+		<section class="rollcall" id="rollcall">
+			<div class="wrap">
+				<h2>Roll call</h2>
+				<p class="lede">When the chair calls the roll, every skill this role needs answers “present and voting.”</p>
 
-				<li>
-					<strong>Delegate training</strong>
-					<span>Coaching public speaking, negotiation, and diplomatic strategy for MUN delegates.</span>
-				</li>
+				<!-- ✏️ EDIT: one .seat per skill. Change the text inside .card. Keep --i counting up 0, 1, 2… -->
+				<div class="placards">
+					<div class="seat" style="--i:0; --tilt:-3deg"><div class="raise-zone"><div class="raise"><div class="card">Public speaking</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+					<div class="seat" style="--i:1; --tilt:2deg"><div class="raise-zone"><div class="raise"><div class="card">Negotiation</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+					<div class="seat" style="--i:2; --tilt:-1deg"><div class="raise-zone"><div class="raise"><div class="card">Diplomatic flair</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+					<div class="seat" style="--i:3; --tilt:3deg"><div class="raise-zone"><div class="raise"><div class="card">Training sessions</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+					<div class="seat" style="--i:4; --tilt:-2deg"><div class="raise-zone"><div class="raise"><div class="card">Global discussions</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+					<div class="seat" style="--i:5; --tilt:1deg"><div class="raise-zone"><div class="raise"><div class="card">Internal operations</div><i class="stick"></i></div></div><div class="desk"></div><small>Present and voting</small></div>
+				</div>
 
-				<li>
-					<strong>Internal operations</strong>
-					<span>Keeping conference logistics and internal affairs running smoothly behind the scenes.</span>
-				</li>
+				<p class="quorum">Quorum reached. The committee may proceed.</p>
+			</div>
+		</section>
 
-				<li>
-					<strong>Cross-cultural dialogue</strong>
-					<span>A continued interest in how differing perspectives find common ground.</span>
-				</li>
 
-			</ul>
+		<!-- ================= THE RESOLUTION + VOTE ================= -->
+		<section class="resolution" id="resolution">
+			<div class="wrap">
+				<article class="paper" id="paper">
+					<dl>
+						<div style="display:contents"><dt>Committee</dt><dd>Secretariat</dd></div>
+						<div style="display:contents"><dt>Topic</dt><dd>The office of the Undersecretary General of Internal Affairs</dd></div>
+						<div style="display:contents"><dt>Sponsor</dt><dd>Anya Sinha</dd></div>
+						<div style="display:contents"><dt>Signatories</dt><dd id="signatories">Waiting for your vote</dd></div>
+					</dl>
 
+					<h2 class="res-title" id="resTitle">Draft Resolution 1.1</h2>
+
+					<!-- ✏️ EDIT: clauses. Italic phrases open the "why" lines; underlined verbs open the "what I do" lines -->
+					<p class="rv addr">The Undersecretary General of Internal Affairs,</p>
+					<p class="rv"><em>Recognizing</em> that delegates grow through public speaking, negotiation and diplomacy,</p>
+					<p class="rv"><em>Bearing in mind</em> that a conference only works when its internal operations run like clockwork,</p>
+					<p class="rv"><em>Noting with appreciation</em> the energy of global discussions at AIM Model UN,</p>
+					<ol>
+						<li class="rv"><span class="op">Orchestrates</span> high-energy global discussions;</li>
+						<li class="rv"><span class="op">Leads</span> dynamic training sessions for delegates;</li>
+						<li class="rv"><span class="op">Helps</span> delegates sharpen their public speaking, negotiation and diplomatic flair;</li>
+						<li class="rv"><span class="op">Keeps</span> all internal operations running like clockwork;</li>
+						<li class="rv"><span class="op">Decides</span> to remain actively seized of the matter.</li>
+					</ol>
+
+					<div class="stamp" id="stamp" aria-hidden="true"><b>Adopted</b><span>AIM MODEL UN</span></div>
+				</article>
+
+				<div class="vote">
+					<p class="vote-q">
+						<svg class="mini-gavel" id="miniGavel" viewBox="0 0 40 40" aria-hidden="true">
+							<rect x="4" y="6" width="14" height="20" rx="3" transform="rotate(-35 11 16)" fill="url(#gHead)"/>
+							<rect x="13" y="17" width="24" height="5" rx="2.5" transform="rotate(-35 25 19.5) translate(0 6)" fill="url(#gHandle)"/>
+							<rect x="2" y="33" width="22" height="5" rx="2" fill="#6e3d21"/>
+						</svg>
+						<span><b>The chair:</b> We now move into voting procedure. All those in favour?</span>
+					</p>
+					<div class="vote-btns">
+						<button type="button" data-vote="favour" aria-pressed="false" style="--c:#2f6bc4">In favour</button>
+						<button type="button" data-vote="against" aria-pressed="false" style="--c:#b3261e">Against</button>
+						<button type="button" data-vote="abstain" aria-pressed="false" style="--c:#8a94a6">Abstain</button>
+					</div>
+					<p class="vote-result" id="voteResult" aria-live="polite"></p>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- ================= ADJOURN ================= -->
+	<footer class="adjourn" id="adjourn">
+		<div class="wrap">
+			<button class="gavel-btn" id="footGavel" type="button" aria-label="Strike the gavel"></button>
+			<h2>This session is adjourned.</h2>
+			<p>Thank you, honourable delegates.</p>
+			<div class="adj-links">
+				<a class="pill" href="index.html#experience">&larr; Back to Experience</a>
+				<a class="pill" href="index.html">&larr; Back to Home</a>
+			</div>
 		</div>
-
-	</div>
-
-
-	<!-- Image modal -->
-	<div class="image-modal" id="image-modal" aria-hidden="true">
-		<button class="image-modal-close" id="image-modal-close" aria-label="Close image viewer">&times;</button>
-		<img id="image-modal-photo" src="" alt="">
-	</div>
+	</footer>
 
 
 	<script>
+	(function () {
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var NS = 'http://www.w3.org/2000/svg';
 
-		document.addEventListener("DOMContentLoaded", function () {
+		/* ---------- top bar ---------- */
+		var topbar = document.getElementById('topbar');
+		function onScroll() { topbar.classList.toggle('solid', window.pageYOffset > 30); }
+		window.addEventListener('scroll', onScroll, { passive: true });
+		onScroll();
 
-			/* Subtle, gradual scroll reveal */
+		/* ---------- gavel sound (made in the browser, no file needed) ---------- */
+		var soundOn = true, actx = null;
+		var soundBtn = document.getElementById('soundBtn');
+		soundBtn.addEventListener('click', function () {
+			soundOn = !soundOn;
+			soundBtn.setAttribute('aria-pressed', soundOn);
+			soundBtn.querySelector('.label').textContent = soundOn ? 'Sound on' : 'Sound off';
+		});
+		function unlockAudio() {
+			if (!soundOn) return;
+			try {
+				actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+				if (actx.state === 'suspended') actx.resume();
+			} catch (e) {}
+		}
+		function knock() {
+			if (!soundOn || !actx) return;
+			try {
+				var t = actx.currentTime + 0.005;
+				var o = actx.createOscillator(), g = actx.createGain();
+				o.type = 'triangle';
+				o.frequency.setValueAtTime(230, t);
+				o.frequency.exponentialRampToValueAtTime(78, t + 0.14);
+				g.gain.setValueAtTime(0.0001, t);
+				g.gain.exponentialRampToValueAtTime(0.75, t + 0.003);
+				g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+				o.connect(g); g.connect(actx.destination);
+				o.start(t); o.stop(t + 0.22);
+				var len = Math.floor(actx.sampleRate * 0.05);
+				var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+				for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+				var n = actx.createBufferSource(), bp = actx.createBiquadFilter(), ng = actx.createGain();
+				n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 1.1; ng.gain.value = 0.55;
+				n.connect(bp); bp.connect(ng); ng.connect(actx.destination);
+				n.start(t);
+			} catch (e) {}
+		}
 
-			const revealEls = document.querySelectorAll(".reveal");
+		/* ---------- the gavel drawing ---------- */
+		var GAVEL_SVG =
+			'<svg viewBox="0 5 440 270" aria-hidden="true">' +
+				'<ellipse cx="170" cy="266" rx="122" ry="11" fill="rgba(0,0,0,.35)"/>' +
+				'<g class="block">' +
+					'<path d="M75 238 V258 A95 20 0 0 0 265 258 V238 Z" fill="url(#gBlockSide)"/>' +
+					'<path d="M75 246 A95 20 0 0 0 265 246 V251 A95 20 0 0 1 75 251 Z" fill="url(#gBrass)"/>' +
+					'<ellipse cx="170" cy="238" rx="95" ry="20" fill="url(#gBlockTop)"/>' +
+					'<ellipse cx="170" cy="238" rx="72" ry="14" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' +
+					'<ellipse cx="148" cy="232" rx="40" ry="5" fill="rgba(255,255,255,.12)"/>' +
+				'</g>' +
+				'<ellipse class="flash" cx="170" cy="238" rx="70" ry="16" fill="url(#gFlash)" opacity="0"/>' +
+				'<ellipse class="ring" cx="170" cy="238" rx="95" ry="20" fill="none" stroke="#f1d58a" stroke-width="3" opacity="0"/>' +
+				'<ellipse class="ring" cx="170" cy="238" rx="95" ry="20" fill="none" stroke="#f1d58a" stroke-width="2" opacity="0"/>' +
+				'<g class="sparks" opacity="0" fill="none" stroke="#f1d58a" stroke-width="4" stroke-linecap="round">' +
+					'<path d="M56 232 L28 228 M62 212 L38 198 M80 197 L66 176 M284 232 L312 228 M278 212 L302 198 M260 197 L274 176"/>' +
+				'</g>' +
+				'<g class="arm">' +
+					'<path d="M206 171 L372 175 L372 185 L206 189 Z" fill="url(#gHandle)"/>' +
+					'<rect x="366" y="173" width="8" height="14" rx="2" fill="url(#gBrassV)"/>' +
+					'<ellipse cx="392" cy="180" rx="20" ry="12" fill="url(#gHandle)"/>' +
+					'<rect x="202" y="167" width="12" height="26" rx="3" fill="url(#gBrassV)"/>' +
+					'<rect x="136" y="122" width="68" height="114" rx="12" fill="url(#gHead)"/>' +
+					'<rect x="136" y="140" width="68" height="9" fill="url(#gBrass)"/>' +
+					'<rect x="136" y="209" width="68" height="9" fill="url(#gBrass)"/>' +
+					'<rect x="147" y="126" width="8" height="106" rx="4" fill="rgba(255,255,255,.14)"/>' +
+				'</g>' +
+			'</svg>';
 
-			const revealObserver = new IntersectionObserver(function (entries) {
-
-				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("visible");
-					}
-				});
-
-			}, { threshold: 0.12 });
-
-			revealEls.forEach(function (el) {
-				revealObserver.observe(el);
-			});
-
-
-			/* Image modal — applies to editorial photos, not the Instagram feed thumbnails */
-
-			const modal = document.getElementById("image-modal");
-			const modalPhoto = document.getElementById("image-modal-photo");
-			const closeModal = document.getElementById("image-modal-close");
-
-			document.querySelectorAll(".gallery-img").forEach(function (image) {
-
-				image.addEventListener("click", function () {
-					modalPhoto.src = this.src;
-					modalPhoto.alt = this.alt;
-					modal.classList.add("is-open");
-					modal.setAttribute("aria-hidden", "false");
-				});
-
-			});
-
-			function hideModal() {
-				modal.classList.remove("is-open");
-				modal.setAttribute("aria-hidden", "true");
-				modalPhoto.src = "";
-			}
-
-			closeModal.addEventListener("click", hideModal);
-
-			modal.addEventListener("click", function (event) {
-				if (event.target === modal) {
-					hideModal();
+		var REST = 26, DUR = 950, IMPACT = 0.48;
+		var KEYS = [[0, REST], [0.3, REST + 14], [0.48, 0], [0.6, 6], [0.7, 0], [1, REST]];
+		function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+		function angleAt(p) {
+			for (var i = 0; i < KEYS.length - 1; i++) {
+				var a = KEYS[i], b = KEYS[i + 1];
+				if (p <= b[0]) {
+					var l = (p - a[0]) / (b[0] - a[0]);
+					var e = i === 1 ? l * l * l : easeInOut(l); // speeds up into the hit
+					return a[1] + (b[1] - a[1]) * e;
 				}
-			});
-
-
-			/* Clicking inside the mock Instagram feed opens the real account */
-
-			const igFeed = document.getElementById("ig-feed");
-
-			if (igFeed) {
-				igFeed.addEventListener("click", function () {
-					window.open("https://www.instagram.com/aim.mun/", "_blank", "noopener");
-				});
 			}
+			return REST;
+		}
 
+		var gavels = [];
+		function Gavel(btn) {
+			btn.innerHTML = GAVEL_SVG;
+			this.btn = btn;
+			this.arm = btn.querySelector('.arm');
+			this.block = btn.querySelector('.block');
+			this.rings = btn.querySelectorAll('.ring');
+			this.sparks = btn.querySelector('.sparks');
+			this.flash = btn.querySelector('.flash');
+			this.phase = Math.random() * 6;
+			this.t0 = null;
+			this.visible = true;
+			this.onHit = null;
+			this.arm.setAttribute('transform', 'rotate(' + REST + ' 392 180)');
+			gavels.push(this);
+		}
+		Gavel.prototype.strike = function (onHit) {
+			if (this.t0 !== null) return false;
+			this.onHit = onHit || null;
+			if (reduce) { this.hit(); return true; }
+			this.t0 = performance.now();
+			this.didHit = false;
+			return true;
+		};
+		Gavel.prototype.hit = function () {
+			if (this.onHit) this.onHit();
+			if (reduce) return;
+			var ease = 'cubic-bezier(.2,.7,.3,1)';
+			Array.prototype.forEach.call(this.rings, function (r, i) {
+				r.animate([{ transform: 'scale(.7)', opacity: 0.95 }, { transform: 'scale(' + (1.7 + i * 0.5) + ')', opacity: 0 }],
+					{ duration: 650 + i * 200, delay: i * 90, easing: ease });
+			});
+			this.sparks.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)', offset: 0.25 }, { opacity: 0, transform: 'scale(1.2)' }],
+				{ duration: 420, easing: 'ease-out' });
+			this.flash.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 380, easing: 'ease-out' });
+			this.block.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.95)', offset: 0.3 }, { transform: 'scaleY(1)' }],
+				{ duration: 220, easing: 'ease-out' });
+		};
+		function loop(now) {
+			gavels.forEach(function (g) {
+				var a;
+				if (g.t0 !== null) {
+					var p = Math.min(1, (now - g.t0) / DUR);
+					if (!g.didHit && p >= IMPACT) { g.didHit = true; g.hit(); }
+					a = angleAt(p);
+					if (p >= 1) g.t0 = null;
+				} else if (g.visible && !reduce) {
+					a = REST + 1.8 * Math.sin(now / 650 + g.phase);
+				} else {
+					return;
+				}
+				g.arm.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' 392 180)');
+			});
+			requestAnimationFrame(loop);
+		}
+		requestAnimationFrame(loop);
+
+		/* ---------- hero gavel ---------- */
+		// ✏️ EDIT (optional): what the chair says on each strike
+		var PHRASES = [
+			'This session is now called to order.',
+			'The chair recognizes the delegate.',
+			'Point of order noted.',
+			'The motion passes.',
+			'We are now in a moderated caucus.',
+			'Delegates, please mind your speaking time.',
+			'Order, order!',
+			'The committee will now break for lunch.'
+		];
+		var chairLine = document.getElementById('chairLine');
+		var heroInner = document.getElementById('heroInner');
+		var phraseIdx = 0;
+		function say(text) {
+			chairLine.classList.add('swap');
+			setTimeout(function () { chairLine.textContent = '“' + text + '”'; chairLine.classList.remove('swap'); }, reduce ? 0 : 180);
+		}
+		var heroGavel = new Gavel(document.getElementById('heroGavel'));
+		heroGavel.btn.addEventListener('click', function () {
+			unlockAudio();
+			heroGavel.strike(function () {
+				knock();
+				phraseIdx = (phraseIdx + 1) % PHRASES.length;
+				say(PHRASES[phraseIdx]);
+				if (!reduce) heroInner.animate([{ transform: 'none' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(2px,-1px)' }, { transform: 'none' }], { duration: 220 });
+			});
+		});
+		// the opening strike: the session is called to order
+		setTimeout(function () { heroGavel.strike(function () { say(PHRASES[0]); }); }, reduce ? 0 : 700);
+
+		/* ---------- the chamber: rows of delegate desks ---------- */
+		var hall = document.getElementById('hall');
+		var placards = [];
+		for (var r = 0; r < 7; r++) {
+			var s = 1 - r * 0.11, rx = 430 + r * 150, ry = rx * 0.34, cy = 650, gap = 76 * s + 10;
+			var row = document.createElementNS(NS, 'g');
+			row.setAttribute('opacity', (1 - r * 0.1).toFixed(2));
+			for (var t = 0.04 * Math.PI; t < 0.96 * Math.PI;) {
+				var x = 720 + rx * Math.cos(t), y = cy - ry * Math.sin(t);
+				var speed = Math.sqrt(Math.pow(rx * Math.sin(t), 2) + Math.pow(ry * Math.cos(t), 2));
+				t += gap / speed;
+				if (x < -60 || x > 1500 || y > 590) continue;
+				var g = document.createElementNS(NS, 'g');
+				g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')');
+				g.innerHTML =
+					'<g class="pl"><rect x="-14" y="-22" width="28" height="18" rx="1.5"/><rect class="line" x="-9" y="-14" width="18" height="2.4" rx="1"/></g>' +
+					'<rect class="desk" x="-28" y="-4" width="56" height="13" rx="2"/>' +
+					'<rect class="desk-top" x="-28" y="-4" width="56" height="2"/>';
+				row.appendChild(g);
+				placards.push(g.querySelector('.pl'));
+			}
+			hall.appendChild(row);
+		}
+		var heroVisible = true;
+		if (!reduce) {
+			setInterval(function () {
+				if (!heroVisible || document.hidden) return;
+				var up = hall.querySelectorAll('.pl.up').length;
+				if (up > 7) return;
+				var p = placards[Math.floor(Math.random() * placards.length)];
+				if (p.classList.contains('up')) return;
+				p.classList.add('up');
+				setTimeout(function () { p.classList.remove('up'); }, 1100 + Math.random() * 1400);
+			}, 240);
+		}
+
+		/* ---------- watch what is on screen ---------- */
+		function watch(el, threshold, cb) {
+			if (!('IntersectionObserver' in window)) { cb(true); return; }
+			new IntersectionObserver(function (entries) {
+				entries.forEach(function (e) { cb(e.isIntersecting); });
+			}, { threshold: threshold }).observe(el);
+		}
+		watch(document.getElementById('hero'), 0.05, function (v) { heroVisible = v; heroGavel.visible = v; });
+
+		/* ---------- opening speech timer ---------- */
+		var timer = document.getElementById('timer'), tBar = document.getElementById('tBar'), tTime = document.getElementById('tTime');
+		var podium = document.getElementById('podium'), yieldEl = document.getElementById('yield');
+		var spoke = false;
+		function setTime(sec) {
+			var whole = Math.ceil(sec);
+			tTime.textContent = whole >= 60 ? '1:00' : '0:' + (whole < 10 ? '0' : '') + whole;
+			tBar.style.width = (sec / 60 * 100) + '%';
+			timer.classList.toggle('low', sec <= 15);
+		}
+		function finishSpeech() { podium.classList.remove('live'); yieldEl.classList.add('show'); }
+		watch(document.getElementById('speech'), 0.45, function (v) {
+			if (!v || spoke) return;
+			spoke = true;
+			if (reduce) { setTime(12); finishSpeech(); return; }
+			podium.classList.add('live');
+			var start = performance.now(), D = 7000;
+			(function tick(now) {
+				var p = Math.min(1, (now - start) / D);
+				setTime(60 - 48 * p);
+				if (p < 1) requestAnimationFrame(tick); else finishSpeech();
+			})(start);
 		});
 
+		/* ---------- roll call ---------- */
+		var roll = document.getElementById('rollcall');
+		watch(roll, 0.3, function (v) {
+			if (!v || roll.classList.contains('called')) return;
+			roll.classList.add('called');
+			setTimeout(function () { roll.classList.add('done'); }, reduce ? 0 : 6 * 230 + 900);
+		});
+
+		/* ---------- resolution clauses ---------- */
+		document.querySelectorAll('.rv').forEach(function (el) {
+			watch(el, 0.6, function (v) { if (v) el.classList.add('in'); });
+		});
+
+		/* ---------- vote ---------- */
+		var adopted = false;
+		var stamp = document.getElementById('stamp'), paper = document.getElementById('paper');
+		var result = document.getElementById('voteResult'), mini = document.getElementById('miniGavel');
+		// ✏️ EDIT (optional): what the chair says after each vote
+		var MESSAGES = {
+			favour: 'The resolution passes with your vote. Thank you, delegate.',
+			against: 'Your vote against is noted. The resolution passes anyway.',
+			abstain: 'Your abstention is noted. The resolution passes.'
+		};
+		document.querySelectorAll('[data-vote]').forEach(function (b) {
+			b.addEventListener('click', function () {
+				unlockAudio();
+				document.querySelectorAll('[data-vote]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+				mini.classList.remove('tap'); void mini.getBoundingClientRect(); mini.classList.add('tap');
+				setTimeout(function () {
+					knock();
+					result.textContent = MESSAGES[b.getAttribute('data-vote')];
+					if (!adopted) {
+						adopted = true;
+						stamp.classList.add('on');
+						paper.classList.add('thud');
+						document.getElementById('resTitle').textContent = 'Resolution 1.1';
+						var sig = document.getElementById('signatories');
+						sig.textContent = 'You';
+						sig.classList.add('signed');
+					}
+				}, reduce ? 0 : 200);
+			});
+		});
+
+		/* ---------- adjourn ---------- */
+		var footGavel = new Gavel(document.getElementById('footGavel'));
+		footGavel.visible = false;
+		var adjourned = false;
+		watch(document.getElementById('adjourn'), 0.5, function (v) {
+			footGavel.visible = v;
+			if (v && !adjourned) { adjourned = true; setTimeout(function () { footGavel.strike(); }, 300); }
+		});
+		footGavel.btn.addEventListener('click', function () { unlockAudio(); footGavel.strike(knock); });
+	})();
 	</script>
 
 </body>
