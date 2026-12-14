@@ -72,7 +72,8 @@
 		@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(14px, -20px) rotate(6deg); } }
 
 		/* ---------- project spreads ---------- */
-		.spreads { display: grid; gap: 110px; padding: 30px 0 110px; }
+		.spreads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 110px; padding: 30px 0 110px; }
+		.spreads > *, .deck-feature > *, .deck-intro > * { min-width: 0; }
 		.spread {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
@@ -104,7 +105,7 @@
 		.print:hover { box-shadow: 0 30px 50px -18px rgba(107, 74, 122, 0.65); z-index: 5; }
 
 		.spread-date { display: block; font-weight: 600; font-size: 0.9rem; color: var(--plum); margin-bottom: 12px; }
-		.spread h2 {
+		.spread h2, .deck-feature h2 {
 			font-family: 'Cormorant Garamond', serif;
 			font-weight: 700;
 			font-size: clamp(2rem, 4vw, 2.9rem);
@@ -112,7 +113,7 @@
 			letter-spacing: -0.01em;
 			margin: 0 0 18px;
 		}
-		.spread p { line-height: 1.8; color: var(--body); margin: 0; max-width: 56ch; }
+		.spread p, .deck-feature p { line-height: 1.8; color: var(--body); margin: 0; max-width: 56ch; }
 		.made {
 			margin-top: 26px;
 			padding: 20px 22px;
@@ -122,6 +123,142 @@
 		}
 		.made h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; }
 		.made p { font-size: 0.96rem; }
+
+		/* ---------- slide decks ---------- */
+		.deck-feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+		.deck-intro {
+			display: grid;
+			grid-template-columns: 1.1fr 0.9fr;
+			gap: 56px;
+			align-items: end;
+		}
+		.deck-intro .made { margin-top: 0; }
+		.deck-file {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			margin-top: 16px;
+			font-weight: 600;
+			font-size: 0.92rem;
+			color: var(--plum);
+			border-bottom: 1.5px solid currentColor;
+			padding-bottom: 2px;
+		}
+		.deck-file svg { width: 16px; height: 16px; }
+		.deck-file:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+
+		.deck {
+			--frame: #13254a;
+			--accent: #ffc72c;
+			--on-frame: #fdf6e3;
+			border-radius: 28px;
+			padding: 22px 22px 18px;
+			background: var(--frame);
+			box-shadow: 0 40px 70px -40px rgba(29, 22, 38, 0.6);
+		}
+		.deck-screen {
+			position: relative;
+			border-radius: 14px;
+			overflow: hidden;
+			background: rgba(0, 0, 0, 0.25);
+		}
+		.deck-track {
+			display: flex;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+			outline: none;
+		}
+		.deck-track::-webkit-scrollbar { display: none; }
+		.deck-slide {
+			flex: 0 0 100%;
+			aspect-ratio: 16 / 9;
+			scroll-snap-align: start;
+			padding: 0;
+			border: 0;
+			background: none;
+			cursor: zoom-in;
+		}
+		.deck-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+		.deck.is-missing .deck-track { visibility: hidden; height: 0; }
+		.deck.is-missing .deck-screen { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 30px; text-align: center; color: var(--on-frame); }
+		.deck.is-missing .deck-screen::after { content: attr(data-missing); font-size: 0.95rem; line-height: 1.6; max-width: 46ch; }
+		.deck.is-missing .deck-bar, .deck.is-missing .deck-thumbs { display: none; }
+
+		.deck-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			margin-top: 16px;
+		}
+		.deck-arrow {
+			width: 46px; height: 46px;
+			flex-shrink: 0;
+			border-radius: 50%;
+			border: 2px solid var(--accent);
+			background: transparent;
+			color: var(--accent);
+			display: flex; align-items: center; justify-content: center;
+			cursor: pointer;
+			transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+		}
+		.deck-arrow:hover { background: var(--accent); color: var(--frame); }
+		.deck-arrow:disabled { opacity: 0.3; cursor: default; background: transparent; color: var(--accent); }
+		.deck-arrow svg { width: 20px; height: 20px; }
+		.deck-arrow:focus-visible, .deck-thumb:focus-visible, .deck-slide:focus-visible, .deck-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+		.deck-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 14px; padding: 4px 2px 6px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+		.deck-thumb {
+			flex: 0 0 104px;
+			aspect-ratio: 16 / 9;
+			padding: 0;
+			border: 0;
+			border-radius: 6px;
+			overflow: hidden;
+			background: rgba(0, 0, 0, 0.2);
+			opacity: 0.5;
+			cursor: pointer;
+			transition: opacity 0.2s ease, box-shadow 0.2s ease;
+		}
+		.deck-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+		.deck-thumb:hover { opacity: 0.85; }
+		.deck-thumb.is-active { opacity: 1; box-shadow: 0 0 0 2.5px var(--accent); }
+
+		/* THANK QUEUE: a "now serving" ticket counts the slides */
+		.ticket {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 10px 26px;
+			background: var(--accent);
+			color: var(--frame);
+			-webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+			mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+			border-radius: 6px;
+		}
+		.ticket small { font-size: 0.78rem; font-weight: 600; line-height: 1.2; }
+		.ticket b { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+		.ticket b span { font-size: 1.1rem; opacity: 0.6; }
+		.ticket.bump { animation: bump 0.35s ease; }
+		@keyframes bump { 40% { transform: translateY(-4px) scale(1.04); } }
+
+		/* NINTENDO: red frame, white bezel, gold coin counter */
+		.deck-nin { --frame: #e60012; --accent: #ffffff; --on-frame: #ffffff; }
+		.deck-nin .deck-screen { box-shadow: 0 0 0 5px #fff; }
+		.coins { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+		.coin-row { display: flex; gap: 8px; }
+		.coin {
+			width: 18px; height: 22px;
+			border-radius: 50%;
+			background: radial-gradient(ellipse at 40% 35%, #fff3a6, #ffd23f 45%, #e0a800 100%);
+			box-shadow: inset 0 0 0 2px rgba(150, 100, 0, 0.35);
+			opacity: 0.35;
+			transition: opacity 0.25s ease, transform 0.25s ease;
+		}
+		.coin.got { opacity: 1; }
+		.coin.now { transform: translateY(-4px); box-shadow: inset 0 0 0 2px rgba(150, 100, 0, 0.35), 0 0 14px rgba(255, 220, 80, 0.9); }
 
 		/* ---------- cross link ---------- */
 		.cross {
@@ -160,13 +297,22 @@
 			transition: opacity 0.25s ease, visibility 0.25s ease;
 		}
 		.lightbox.open { opacity: 1; visibility: visible; }
-		.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 10px; }
+		.lightbox img { max-width: 100%; max-height: 84vh; border-radius: 10px; }
 		.lightbox button {
 			position: absolute; top: 18px; right: 18px;
 			width: 44px; height: 44px; border-radius: 50%;
 			border: 0; background: rgba(255, 255, 255, 0.15);
 			color: #fff; font-size: 22px; cursor: pointer;
+			transition: background 0.2s ease;
 		}
+		.lightbox button:hover { background: rgba(255, 255, 255, 0.3); }
+		.lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+		.lightbox .lb-nav { top: 50%; transform: translateY(-50%); font-size: 30px; line-height: 1; }
+		.lightbox .lb-prev { left: 16px; right: auto; }
+		.lightbox .lb-next { right: 16px; }
+		.lightbox.single .lb-nav, .lightbox.single .lb-count { display: none; }
+		.lb-count { position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; text-align: center; color: #fff; font-weight: 600; font-size: 0.9rem; }
+		@media (max-width: 600px) { .lightbox .lb-nav { top: auto; bottom: 10px; transform: none; } }
 
 		/* ---------- responsive + motion ---------- */
 		@media (max-width: 820px) {
@@ -174,6 +320,14 @@
 			.spread:nth-child(even) .prints { order: 0; }
 			.prints { max-width: 440px; width: 100%; margin: 0 auto; }
 			.spreads { gap: 80px; }
+			.deck-intro { grid-template-columns: 1fr; gap: 24px; }
+			.deck { padding: 14px 14px 12px; border-radius: 20px; }
+			.deck-thumb { flex-basis: 84px; }
+			.ticket { padding: 8px 18px; }
+			.ticket b { font-size: 1.5rem; }
+			.coin-row { gap: 5px; }
+			.coin { width: 14px; height: 17px; }
+			.coins { gap: 8px; font-size: 0.85rem; }
 			.hero { padding: 56px 0 40px; }
 		}
 		@media (prefers-reduced-motion: reduce) {
@@ -239,6 +393,87 @@
 				</div>
 			</article>
 
+			<!-- ================= SLIDE DECKS =================
+			     Each deck reads its slide images from a folder:
+			       data-slides="images/thank-queue/slide"  → images/thank-queue/slide1.jpg, slide2.jpg ...
+			       data-count="16"                          → how many slides there are
+			     ✏️ TO ADD A DECK: copy a whole <article class="deck-feature"> block and change
+			     data-slides, data-count, data-title, the text, and the .pptx link. -->
+
+			<!-- ---------- THANK QUEUE ---------- -->
+			<article class="deck-feature">
+				<div class="deck-intro">
+					<div>
+						<span class="spread-date">Startup pitch</span>
+						<h2>THANK QUEUE: a personal queueing service</h2>
+						<p>A pitch for a service that waits in line so you don't have to. Customers book a trained queue assistant through an app, pick a package by how long the wait is, and track their spot in real time. The deck walks through the problem, a four-step booking flow, Gen Z and young millennials in Metro Manila as the target market, and a witty brand voice built on one line: "We take the wait off your shoulders."</p>
+					</div>
+					<div>
+						<div class="made">
+							<h3>What I made</h3>
+							<p>A 16-slide pitch deck covering positioning, a campus and social-first promotional plan, tiered pricing from ₱99 to ₱449, key risks, a competitor comparison, and unit economics showing a ₱24 profit on each ₱179 booking.</p>
+						</div>
+						<!-- ✏️ EDIT: path to the .pptx in your repo -->
+						<a class="deck-file" href="THANK%20QUEUE.pptx" download>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+							Download the deck (.pptx)
+						</a>
+					</div>
+				</div>
+
+				<div class="deck deck-tq" data-slides="images/thank-queue/slide" data-count="16" data-title="THANK QUEUE">
+					<div class="deck-screen" data-missing="Slides not found. Upload the thank-queue folder into your images folder on GitHub.">
+						<div class="deck-track" tabindex="0" aria-label="THANK QUEUE slides"></div>
+					</div>
+					<div class="deck-bar">
+						<button class="deck-arrow deck-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<div class="ticket" aria-live="polite">
+							<small>Now<br>serving</small>
+							<b><span class="deck-current">01</span><span> / </span><span class="deck-total">16</span></b>
+						</div>
+						<button class="deck-arrow deck-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+					</div>
+					<div class="deck-thumbs"></div>
+				</div>
+			</article>
+
+			<!-- ---------- NINTENDO: SWITCH IT UP ---------- -->
+			<article class="deck-feature">
+				<div class="deck-intro">
+					<div>
+						<span class="spread-date">Group presentation</span>
+						<h2>Switch It Up: inside Nintendo's business</h2>
+						<p>A look at how Nintendo grew from hanafuda playing cards in 1889 to the Switch 2, and what that growth depends on. The deck pairs headline results (¥2.31T in net sales, up 98.6%, with 19.86M Switch 2 units in its first fiscal year) with the global supply chain behind each console and the risks along it, from chip shortages and tariffs to currency exposure on sales made outside Japan.</p>
+					</div>
+					<div>
+						<div class="made">
+							<h3>What I made</h3>
+							<p>A game-styled business presentation with a company timeline, a component-by-component supply chain breakdown, and a price comparison against Valve's Steam Deck.</p>
+						</div>
+						<!-- ✏️ EDIT: path to the .pptx in your repo -->
+						<a class="deck-file" href="nintendo.pptx" download>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+							Download the deck (.pptx)
+						</a>
+					</div>
+				</div>
+
+				<div class="deck deck-nin" data-slides="images/nintendo/slide" data-count="4" data-title="Switch It Up">
+					<div class="deck-screen" data-missing="Slides not found. Upload the nintendo folder into your images folder on GitHub.">
+						<div class="deck-track" tabindex="0" aria-label="Switch It Up slides"></div>
+					</div>
+					<div class="deck-bar">
+						<button class="deck-arrow deck-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<div class="coins" aria-live="polite">
+							<div class="coin-row"></div>
+							<span>Slide <span class="deck-current">1</span> of <span class="deck-total">4</span></span>
+						</div>
+						<button class="deck-arrow deck-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+					</div>
+					<div class="deck-thumbs"></div>
+				</div>
+			</article>
+
 		</main>
 
 		<div class="cross">
@@ -251,8 +486,11 @@
 	</div>
 
 	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-		<button type="button" aria-label="Close">&times;</button>
+		<button type="button" class="lb-close" aria-label="Close">&times;</button>
+		<button type="button" class="lb-nav lb-prev" aria-label="Previous">&lsaquo;</button>
 		<img src="" alt="">
+		<button type="button" class="lb-nav lb-next" aria-label="Next">&rsaquo;</button>
+		<p class="lb-count"></p>
 	</div>
 
 	<script>
@@ -269,20 +507,120 @@
 			next();
 		});
 
-		/* ---------- lightbox ---------- */
-		var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lastBtn;
+		/* ---------- lightbox (works for photos and deck slides) ---------- */
+		var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
+		var lbList = [], lbIndex = 0, lastBtn, onStep = null;
+
+		function renderLb() {
+			var img = lbList[lbIndex];
+			lbImg.src = img.src; lbImg.alt = img.alt;
+			lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+			if (onStep) onStep(lbIndex);
+		}
+		function openLb(list, index, btn, stepFn) {
+			lbList = list; lbIndex = index; lastBtn = btn; onStep = stepFn || null;
+			lb.classList.toggle('single', list.length < 2);
+			renderLb();
+			lb.classList.add('open'); document.body.style.overflow = 'hidden';
+			lb.querySelector('.lb-close').focus();
+		}
+		function stepLb(d) { lbIndex = (lbIndex + d + lbList.length) % lbList.length; renderLb(); }
+		function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); }
+
 		document.querySelectorAll('.print').forEach(function (btn) {
 			btn.addEventListener('click', function () {
-				var img = btn.querySelector('img');
-				lbImg.src = img.src; lbImg.alt = img.alt; lastBtn = btn;
-				lb.classList.add('open'); document.body.style.overflow = 'hidden';
-				lb.querySelector('button').focus();
+				var group = Array.prototype.slice.call(btn.parentNode.querySelectorAll('.print'))
+					.filter(function (p) { return p.style.display !== 'none'; });
+				openLb(group.map(function (p) { return p.querySelector('img'); }), group.indexOf(btn), btn);
 			});
 		});
-		function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); }
-		lb.querySelector('button').addEventListener('click', closeLb);
+		lb.querySelector('.lb-close').addEventListener('click', closeLb);
+		lb.querySelector('.lb-prev').addEventListener('click', function () { stepLb(-1); });
+		lb.querySelector('.lb-next').addEventListener('click', function () { stepLb(1); });
 		lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+		document.addEventListener('keydown', function (e) {
+			if (!lb.classList.contains('open')) return;
+			if (e.key === 'Escape') closeLb();
+			if (e.key === 'ArrowLeft' && lbList.length > 1) stepLb(-1);
+			if (e.key === 'ArrowRight' && lbList.length > 1) stepLb(1);
+		});
+
+		/* ---------- slide decks ---------- */
+		document.querySelectorAll('.deck').forEach(function (deck) {
+			var base = deck.getAttribute('data-slides');
+			var count = parseInt(deck.getAttribute('data-count'), 10) || 0;
+			var title = deck.getAttribute('data-title') || 'Slide';
+			var track = deck.querySelector('.deck-track');
+			var thumbs = deck.querySelector('.deck-thumbs');
+			var curEl = deck.querySelector('.deck-current');
+			var totEl = deck.querySelector('.deck-total');
+			var prev = deck.querySelector('.deck-prev'), next = deck.querySelector('.deck-next');
+			var ticket = deck.querySelector('.ticket');
+			var coinRow = deck.querySelector('.coin-row');
+			var pad = ticket ? 2 : 1;
+			var slides = [], thumbBtns = [], coins = [], current = -1;
+
+			function fmt(n) { var s = String(n); while (s.length < pad) s = '0' + s; return s; }
+			totEl.textContent = fmt(count);
+
+			for (var i = 1; i <= count; i++) {
+				(function (i) {
+					var b = document.createElement('button');
+					b.type = 'button'; b.className = 'deck-slide';
+					b.setAttribute('aria-label', 'View ' + title + ' slide ' + i + ' full size');
+					var img = document.createElement('img');
+					img.alt = title + ' slide ' + i;
+					if (i > 2) img.loading = 'lazy';
+					img.src = base + i + '.jpg';
+					if (i === 1) img.addEventListener('error', function () { deck.classList.add('is-missing'); });
+					b.appendChild(img);
+					b.addEventListener('click', function () {
+						openLb(slides.map(function (s) { return s.querySelector('img'); }), i - 1, b, goTo);
+					});
+					track.appendChild(b); slides.push(b);
+
+					var t = document.createElement('button');
+					t.type = 'button'; t.className = 'deck-thumb';
+					t.setAttribute('aria-label', 'Go to slide ' + i);
+					var ti = document.createElement('img');
+					ti.alt = ''; ti.loading = 'lazy'; ti.src = base + i + '.jpg';
+					t.appendChild(ti);
+					t.addEventListener('click', function () { goTo(i - 1); });
+					thumbs.appendChild(t); thumbBtns.push(t);
+
+					if (coinRow) { var c = document.createElement('span'); c.className = 'coin'; coinRow.appendChild(c); coins.push(c); }
+				})(i);
+			}
+
+			function goTo(idx, instant) {
+				idx = Math.max(0, Math.min(count - 1, idx));
+				track.scrollTo({ left: idx * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+			}
+			function update() {
+				var idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+				if (idx === current) return;
+				current = idx;
+				curEl.textContent = fmt(idx + 1);
+				prev.disabled = idx === 0;
+				next.disabled = idx === count - 1;
+				thumbBtns.forEach(function (t, j) { t.classList.toggle('is-active', j === idx); });
+				var at = thumbBtns[idx];
+				if (at) thumbs.scrollTo({ left: at.offsetLeft - thumbs.clientWidth / 2 + at.offsetWidth / 2, behavior: 'smooth' });
+				coins.forEach(function (c, j) { c.classList.toggle('got', j <= idx); c.classList.toggle('now', j === idx); });
+				if (ticket) { ticket.classList.remove('bump'); void ticket.offsetWidth; ticket.classList.add('bump'); }
+			}
+
+			var raf;
+			track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+			prev.addEventListener('click', function () { goTo(current - 1); });
+			next.addEventListener('click', function () { goTo(current + 1); });
+			track.addEventListener('keydown', function (e) {
+				if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+				if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+			});
+			window.addEventListener('resize', function () { var c = current; current = -1; goTo(c, true); update(); });
+			update();
+		});
 	})();
 	</script>
 </body>
