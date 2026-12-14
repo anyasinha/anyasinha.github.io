@@ -1,101 +1,1172 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <title>Marketing Head | Anya Sinha</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #000;
-            background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 35%, #fff7e7 68%, #fff 100%);
-            min-height: 100vh;
-        }
-        h1, h2, h3 { font-family: 'Cormorant Garamond', serif !important; color: #000; }
-        p, li, a { line-height: 1.8; color: #000; }
-        #wrapper { max-width: 1200px; margin: 0 auto; }
-        #main > .inner { padding-top: 2em; }
-        #header { border-bottom: 0; display:flex; justify-content:space-between; align-items:center; gap:1em; }
-        #header .logo { border:0; text-decoration:none; }
-        .detail-hero {
-            padding: clamp(2rem, 6vw, 5rem) 0 2rem;
-            max-width: 850px;
-        }
-        .eyebrow {
-            display:inline-block; text-transform:uppercase; letter-spacing:.13em;
-            font-size:.78rem; font-weight:700; opacity:.65; margin-bottom:1rem;
-        }
-        .detail-hero h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1.05; margin:0 0 .35em; }
-        .organization { font-size:1.25rem; font-weight:600; margin:0 0 1.25rem; }
-        .intro { font-size:1.08rem; max-width:760px; }
-        .detail-content { max-width:850px; padding-bottom:3rem; }
-        .detail-section { margin:2.5rem 0; }
-        .detail-section h2 { font-size:2rem; margin-bottom:.5rem; }
-        .back-link {
-            display:inline-block; margin:1.5rem 0 3rem; border-bottom:1px solid currentColor;
-            text-decoration:none; font-weight:700;
-        }
-        .detail-card {
-            background:rgba(255,255,255,.68); border-radius:12px;
-            padding:1.5rem 1.75rem; margin-top:2rem;
-        }
-        .detail-card h2 { margin-top:0; }
-        @media (max-width:736px) {
-            #header { align-items:flex-start; flex-direction:column; }
-            #main > .inner { padding-top:1rem; }
-        }
-    </style>
+	<title>Marketing Head · AIM CPUS | Anya Sinha</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+	<style>
+		/* =========================================================
+		   AIM CPUS — a retro desktop with robots.
+		   Windows can be dragged by their title bars (on big screens).
+		   ========================================================= */
+
+		:root {
+			--wall-1: #0f1440;
+			--wall-2: #241f6b;
+			--cyan: #6ff3ff;
+			--pink: #ff8cc6;
+			--pink-deep: #e0559c;
+			--chrome: #eceaf6;
+			--chrome-2: #dcd9ec;
+			--shade: #8b87a8;
+			--ink: #1a1633;
+			--muted: #5d5878;
+			--title-a: #2b2fa8;
+			--title-b: #ff6fb1;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: 'Inter', sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(ellipse at 12% 8%, rgba(255, 140, 198, 0.28), transparent 45%),
+				radial-gradient(ellipse at 88% 92%, rgba(111, 243, 255, 0.18), transparent 50%),
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%236ff3ff' stroke-opacity='0.13' stroke-width='1.5'%3E%3Cpath d='M0 40h50l20 20h90'/%3E%3Cpath d='M40 0v18l18 18v124'/%3E%3Cpath d='M110 0v40l-14 14H70'/%3E%3Cpath d='M0 120h30l16-16h40l14 14h60'/%3E%3Cpath d='M130 60v40l-16 16v44'/%3E%3C/g%3E%3Cg fill='%236ff3ff' fill-opacity='0.22'%3E%3Ccircle cx='50' cy='40' r='3'/%3E%3Ccircle cx='58' cy='36' r='3'/%3E%3Ccircle cx='70' cy='54' r='3'/%3E%3Ccircle cx='86' cy='104' r='3'/%3E%3Ccircle cx='130' cy='60' r='3'/%3E%3Ccircle cx='114' cy='116' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+				linear-gradient(160deg, var(--wall-1) 0%, var(--wall-2) 55%, #3b1f6e 100%);
+			background-attachment: fixed;
+		}
+		/* faint screen scanlines */
+		body::after {
+			content: '';
+			position: fixed;
+			inset: 0;
+			z-index: 900;
+			pointer-events: none;
+			background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+		}
+		a { color: inherit; }
+		button { font: inherit; }
+		:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+		.pixel { font-family: 'VT323', monospace; }
+
+		/* ---------- boot screen ---------- */
+		.boot {
+			position: fixed;
+			inset: 0;
+			z-index: 1000;
+			display: none;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 18px;
+			background: #0a0d2b;
+			color: var(--cyan);
+			font-family: 'VT323', monospace;
+			transition: opacity 0.45s ease;
+		}
+		.boot.show { display: flex; }
+		.boot.hide { opacity: 0; }
+		.boot-bot { width: 90px; }
+		.boot-title { font-size: 40px; letter-spacing: 0.04em; color: #fff; }
+		.boot-line { font-size: 22px; opacity: 0.85; padding: 0 20px; text-align: center; }
+		.boot-bar {
+			width: min(320px, 70vw);
+			height: 22px;
+			padding: 3px;
+			border: 2px solid var(--cyan);
+		}
+		.boot-bar i {
+			display: block;
+			height: 100%;
+			width: 0;
+			background: repeating-linear-gradient(90deg, var(--cyan) 0 12px, transparent 12px 16px);
+			animation: boot-fill 1.1s steps(18) forwards;
+		}
+		@keyframes boot-fill { to { width: 100%; } }
+		.boot-skip { font-size: 18px; opacity: 0.5; }
+
+		/* ---------- desktop icons ---------- */
+		.icons {
+			position: fixed;
+			top: 22px;
+			left: 18px;
+			z-index: 5;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+		.icon {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			width: 84px;
+			padding: 8px 4px 6px;
+			border: 1px solid transparent;
+			border-radius: 6px;
+			background: none;
+			color: #fff;
+			font-size: 12px;
+			font-weight: 600;
+			line-height: 1.25;
+			text-align: center;
+			text-decoration: none;
+			text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+			cursor: pointer;
+		}
+		.icon:hover { background: rgba(111, 243, 255, 0.14); border-color: rgba(111, 243, 255, 0.4); }
+		.icon svg { width: 44px; height: 44px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
+
+		/* ---------- desktop grid ---------- */
+		.desktop {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: 28px;
+			align-items: start;
+			max-width: 1280px;
+			margin: 0 auto;
+			padding: 40px 32px 140px 132px;
+		}
+		.w-about { grid-column: 1 / 8; }
+		.w-eb { grid-column: 8 / 13; grid-row: 1 / 3; }
+		.w-tabs { grid-column: 1 / 8; }
+		.w-insta { grid-column: 1 / 7; }
+		.w-notes { grid-column: 7 / 13; }
+		.win.max { grid-column: 1 / -1 !important; grid-row: auto !important; transform: none !important; }
+
+		/* ---------- window chrome ---------- */
+		.win {
+			position: relative;
+			background: var(--chrome);
+			border: 1px solid #fff;
+			border-radius: 7px;
+			box-shadow:
+				inset -2px -2px 0 var(--shade),
+				inset 2px 2px 0 #fff,
+				0 26px 50px -24px rgba(0, 0, 0, 0.7);
+			overflow: hidden;
+			touch-action: auto;
+		}
+		.win.closed { display: none; }
+		.win.min .win-body, .win.min .win-extra { display: none; }
+		.win.flash { animation: flash 0.7s ease; }
+		@keyframes flash {
+			30% { box-shadow: inset -2px -2px 0 var(--shade), inset 2px 2px 0 #fff, 0 0 0 4px var(--cyan), 0 26px 50px -24px rgba(0, 0, 0, 0.7); }
+		}
+		.win-bar {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 5px 5px 5px 10px;
+			margin: 3px 3px 0;
+			border-radius: 4px 4px 0 0;
+			background: linear-gradient(90deg, var(--title-a) 0%, #6b5ce7 55%, var(--title-b) 100%);
+			color: #fff;
+			font-family: 'VT323', monospace;
+			font-size: 21px;
+			line-height: 1.2;
+			user-select: none;
+		}
+		.win.inactive .win-bar { background: linear-gradient(90deg, #8582a3, #b7b3cb); }
+		.drag .win-bar { cursor: grab; }
+		.dragging .win-bar { cursor: grabbing; }
+		.win-bar svg { width: 18px; height: 18px; flex-shrink: 0; }
+		.win-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 2px; }
+		.win-btns { display: flex; gap: 3px; }
+		.win-btns button {
+			width: 24px;
+			height: 22px;
+			padding: 0;
+			border: 0;
+			border-radius: 3px;
+			background: var(--chrome);
+			box-shadow: inset -1.5px -1.5px 0 var(--shade), inset 1.5px 1.5px 0 #fff;
+			color: var(--ink);
+			font-family: 'VT323', monospace;
+			font-size: 18px;
+			line-height: 22px;
+			cursor: pointer;
+		}
+		.win-btns button:active { box-shadow: inset 1.5px 1.5px 0 var(--shade), inset -1.5px -1.5px 0 #fff; }
+		.win-btns .x:hover { background: var(--pink); color: #fff; }
+		.win-body { padding: 24px 26px 26px; }
+		.statusbar {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			margin: 0 3px 3px;
+			padding: 5px 10px;
+			border-top: 1px solid var(--chrome-2);
+			font-family: 'VT323', monospace;
+			font-size: 17px;
+			color: var(--muted);
+		}
+
+		/* ---------- about window ---------- */
+		.term {
+			margin: 0 0 22px;
+			padding: 12px 14px;
+			border-radius: 5px;
+			background: #12163f;
+			box-shadow: inset 2px 2px 0 #070920;
+			color: var(--cyan);
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 13px;
+			line-height: 1.6;
+			min-height: 64px;
+		}
+		.term .ok { color: #8dffc8; }
+		.caret { display: inline-block; width: 8px; height: 14px; background: var(--cyan); vertical-align: -2px; animation: blink 1s step-end infinite; }
+		@keyframes blink { 50% { opacity: 0; } }
+		.kicker {
+			margin: 0;
+			font-size: 0.82rem;
+			font-weight: 700;
+			color: var(--pink-deep);
+		}
+		.about h1 {
+			margin: 4px 0 6px;
+			font-family: 'VT323', monospace;
+			font-size: clamp(3rem, 6vw, 4.6rem);
+			font-weight: 400;
+			line-height: 0.95;
+			letter-spacing: 0.01em;
+		}
+		.org { margin: 0; font-weight: 600; font-size: 1.05rem; }
+		.org span { color: var(--muted); font-weight: 500; }
+		.intro { margin: 16px 0 0; font-size: 1.02rem; line-height: 1.75; max-width: 60ch; }
+		.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 6px #3ddc97; margin-right: 6px; vertical-align: 0; }
+
+		/* ---------- image viewer ---------- */
+		.viewer-tools {
+			display: flex;
+			gap: 6px;
+			margin: 6px 3px 0;
+			padding: 6px 8px;
+			border-bottom: 1px solid var(--chrome-2);
+		}
+		.tool {
+			padding: 4px 10px;
+			border: 0;
+			border-radius: 3px;
+			background: var(--chrome);
+			box-shadow: inset -1.5px -1.5px 0 var(--shade), inset 1.5px 1.5px 0 #fff;
+			font-family: 'VT323', monospace;
+			font-size: 17px;
+			color: var(--ink);
+			cursor: pointer;
+		}
+		.viewer {
+			margin: 12px;
+			padding: 10px;
+			border-radius: 4px;
+			background:
+				conic-gradient(#e4e1f0 25%, #f3f2f9 0 50%, #e4e1f0 0 75%, #f3f2f9 0) 0 0 / 18px 18px;
+			box-shadow: inset 2px 2px 0 var(--shade), inset -2px -2px 0 #fff;
+		}
+		.viewer button {
+			display: block;
+			width: 100%;
+			padding: 0;
+			border: 0;
+			background: none;
+			cursor: zoom-in;
+		}
+		.viewer img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 2px;
+			box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+		}
+		.viewer.missing button { cursor: default; }
+		.viewer.missing img { display: none; }
+		.viewer.missing::after {
+			content: 'Image not found. Check that "cpus meet the eb.png" is in your images folder.';
+			display: block;
+			padding: 60px 20px;
+			text-align: center;
+			font-family: 'VT323', monospace;
+			font-size: 20px;
+			color: var(--muted);
+		}
+		.caption { margin: 0 14px 14px; font-size: 0.92rem; line-height: 1.6; }
+		.caption b { color: var(--pink-deep); }
+
+		/* ---------- tabs window ---------- */
+		.tabs { display: flex; gap: 2px; margin: 10px 14px 0; flex-wrap: wrap; }
+		.tab {
+			padding: 7px 14px 6px;
+			border: 0;
+			border-radius: 5px 5px 0 0;
+			background: var(--chrome-2);
+			box-shadow: inset 1.5px 1.5px 0 #fff, inset -1.5px 0 0 var(--shade);
+			font-size: 0.84rem;
+			font-weight: 600;
+			color: var(--muted);
+			cursor: pointer;
+		}
+		.tab[aria-selected="true"] { background: #fff; color: var(--ink); position: relative; top: 1px; }
+		.tabpanel {
+			display: grid;
+			grid-template-columns: 64px 1fr;
+			gap: 20px;
+			align-items: start;
+			margin: 0 14px 16px;
+			padding: 22px 22px 24px;
+			border-radius: 0 6px 6px 6px;
+			background: #fff;
+			box-shadow: inset -1.5px -1.5px 0 var(--chrome-2);
+		}
+		.tabpanel[hidden] { display: none; }
+		.tabpanel svg { width: 64px; height: 64px; }
+		.tabpanel h2 { margin: 0 0 6px; font-family: 'VT323', monospace; font-size: 2rem; font-weight: 400; line-height: 1; }
+		.tabpanel p { margin: 0; line-height: 1.75; }
+
+		/* ---------- instagram window ---------- */
+		.addr {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin: 10px 14px 0;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: #fff;
+			box-shadow: inset 1.5px 1.5px 0 var(--shade);
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 12.5px;
+			color: var(--muted);
+		}
+		.addr svg { width: 13px; height: 13px; }
+		.ig {
+			margin: 14px;
+			padding: 22px;
+			border-radius: 10px;
+			background: #fff;
+		}
+		.ig-head { display: flex; align-items: center; gap: 16px; }
+		.ig-avatar {
+			width: 76px;
+			height: 76px;
+			flex-shrink: 0;
+			padding: 3px;
+			border-radius: 50%;
+			background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34);
+		}
+		.ig-avatar div {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+			border: 3px solid #fff;
+			border-radius: 50%;
+			background: #eef0ff;
+		}
+		.ig-avatar svg { width: 44px; height: 44px; }
+		.ig-handle { font-weight: 700; font-size: 1.1rem; }
+		.ig-name { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+		.ig p { margin: 16px 0 18px; line-height: 1.7; color: var(--muted); }
+		.ig-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 12px 22px;
+			border-radius: 999px;
+			background: linear-gradient(90deg, #f9ce34, #ee2a7b 45%, #6228d7);
+			color: #fff;
+			font-weight: 700;
+			text-decoration: none;
+			box-shadow: 0 10px 22px -10px rgba(140, 60, 180, 0.7);
+			transition: transform 0.2s ease;
+		}
+		.ig-btn:hover { transform: translateY(-2px); }
+		.ig-btn svg { width: 18px; height: 18px; }
+		.ig-posts { display: grid; gap: 14px; margin-top: 20px; }
+		.ig-posts:empty { display: none; }
+		.ig-posts .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+
+		/* ---------- notepad window ---------- */
+		.menu {
+			display: flex;
+			gap: 16px;
+			margin: 4px 3px 0;
+			padding: 4px 10px;
+			font-size: 0.8rem;
+			color: var(--muted);
+		}
+		.menu u { text-decoration: none; border-bottom: 1px solid currentColor; }
+		.paper {
+			margin: 0 14px 14px;
+			padding: 18px 20px 22px;
+			border-radius: 3px;
+			background:
+				linear-gradient(90deg, transparent 38px, rgba(255, 140, 198, 0.45) 38px 39px, transparent 39px),
+				repeating-linear-gradient(180deg, #fff 0 29px, #e6ecff 29px 30px);
+			box-shadow: inset 2px 2px 0 var(--shade), inset -2px -2px 0 #fff;
+			font-family: 'JetBrains Mono', monospace;
+			font-size: 14px;
+			line-height: 30px;
+		}
+		.paper h2 { margin: 0; padding-left: 30px; font: inherit; font-weight: 600; color: var(--pink-deep); }
+		.paper p { margin: 0; padding-left: 30px; }
+
+		/* ---------- CPUS-bot notification ---------- */
+		.toast {
+			position: fixed;
+			right: 22px;
+			bottom: 66px;
+			z-index: 700;
+			width: min(330px, calc(100vw - 32px));
+			opacity: 0;
+			transform: translateY(20px);
+			pointer-events: none;
+			transition: opacity 0.4s ease, transform 0.4s ease;
+		}
+		.toast.show { opacity: 1; transform: none; pointer-events: auto; }
+		.toast .win-body { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 16px; align-items: start; }
+		.toast p { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.55; }
+		.toast .tool { font-size: 18px; padding: 4px 18px; }
+
+		/* ---------- taskbar ---------- */
+		.taskbar {
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 800;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			height: 48px;
+			padding: 5px 8px;
+			background: var(--chrome);
+			box-shadow: inset 0 2px 0 #fff, 0 -2px 0 var(--shade);
+		}
+		.tb-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			height: 36px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: 4px;
+			background: var(--chrome);
+			box-shadow: inset -1.5px -1.5px 0 var(--shade), inset 1.5px 1.5px 0 #fff;
+			color: var(--ink);
+			font-family: 'VT323', monospace;
+			font-size: 19px;
+			text-decoration: none;
+			white-space: nowrap;
+			cursor: pointer;
+		}
+		.tb-btn svg { width: 20px; height: 20px; }
+		.tb-btn.on { background: #fff; box-shadow: inset 1.5px 1.5px 0 var(--shade), inset -1.5px -1.5px 0 #fff; }
+		.start {
+			background: linear-gradient(90deg, var(--title-a), #6b5ce7);
+			color: #fff;
+			font-size: 21px;
+		}
+		.start.on { background: linear-gradient(90deg, #1d2080, #5546c9); color: #fff; box-shadow: inset 1.5px 1.5px 0 #0c0e45, inset -1.5px -1.5px 0 #8f84f0; }
+		.tasks { display: flex; gap: 6px; flex: 1; overflow: hidden; }
+		.tray {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			height: 36px;
+			padding: 0 12px;
+			box-shadow: inset 1.5px 1.5px 0 var(--shade), inset -1.5px -1.5px 0 #fff;
+			border-radius: 4px;
+			font-family: 'VT323', monospace;
+			font-size: 20px;
+			white-space: nowrap;
+		}
+		.tray svg { width: 18px; height: 18px; }
+
+		.start-menu {
+			position: fixed;
+			left: 8px;
+			bottom: 54px;
+			z-index: 850;
+			display: none;
+			width: 250px;
+			border-radius: 7px;
+			background: var(--chrome);
+			box-shadow: inset -2px -2px 0 var(--shade), inset 2px 2px 0 #fff, 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+			overflow: hidden;
+		}
+		.start-menu.open { display: flex; }
+		.start-side {
+			width: 36px;
+			background: linear-gradient(0deg, var(--title-a), var(--title-b));
+			color: #fff;
+			font-family: 'VT323', monospace;
+			font-size: 22px;
+			writing-mode: vertical-rl;
+			transform: rotate(180deg);
+			padding: 10px 6px;
+		}
+		.start-menu ul { list-style: none; margin: 0; padding: 6px; flex: 1; }
+		.start-menu a {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 9px 10px;
+			border-radius: 4px;
+			font-size: 0.9rem;
+			font-weight: 600;
+			text-decoration: none;
+		}
+		.start-menu a:hover { background: var(--title-a); color: #fff; }
+		.start-menu svg { width: 22px; height: 22px; }
+
+		/* ---------- taskbar robot pet ---------- */
+		.pet {
+			position: fixed;
+			left: 140px;
+			bottom: 46px;
+			z-index: 790;
+			width: 46px;
+			animation: patrol 26s linear infinite;
+			cursor: pointer;
+		}
+		.pet:hover, .pet:hover .pet-flip, .pet:hover .leg { animation-play-state: paused; }
+		.pet-flip { animation: face 26s linear infinite; }
+		.pet svg { display: block; width: 100%; height: auto; overflow: visible; }
+		@keyframes patrol {
+			0% { transform: translateX(0); }
+			48% { transform: translateX(calc(100vw - 420px)); }
+			50% { transform: translateX(calc(100vw - 420px)); }
+			98% { transform: translateX(0); }
+			100% { transform: translateX(0); }
+		}
+		@keyframes face {
+			0%, 48.9% { transform: scaleX(1); }
+			49%, 99.9% { transform: scaleX(-1); }
+			100% { transform: scaleX(1); }
+		}
+		.leg { animation: step 0.5s steps(2) infinite; transform-box: fill-box; transform-origin: top center; }
+		.leg.b { animation-delay: -0.25s; }
+		@keyframes step { 50% { transform: translateY(-2px); } }
+		.eye { transform-box: fill-box; transform-origin: center; animation: eye-blink 4s infinite; }
+		@keyframes eye-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.15); } }
+		.pet-bubble {
+			position: absolute;
+			bottom: 100%;
+			left: 50%;
+			margin-bottom: 8px;
+			padding: 8px 12px;
+			border-radius: 10px;
+			background: #fff;
+			box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+			font-size: 0.8rem;
+			font-weight: 600;
+			white-space: nowrap;
+			transform: translateX(-50%);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.25s ease;
+		}
+		.pet-bubble.show { opacity: 1; }
+
+		/* ---------- lightbox ---------- */
+		.lightbox {
+			position: fixed;
+			inset: 0;
+			z-index: 950;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 30px;
+			background: rgba(8, 10, 35, 0.9);
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.25s ease, visibility 0.25s ease;
+		}
+		.lightbox.open { opacity: 1; visibility: visible; }
+		.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 6px; }
+		.lightbox .tool { position: absolute; top: 16px; right: 16px; font-size: 22px; }
+
+		/* ---------- responsive ---------- */
+		@media (max-width: 1099px) {
+			.icons { display: none; }
+			.desktop { padding: 28px 20px 120px; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+			.w-about, .w-eb, .w-tabs, .w-insta, .w-notes { grid-column: 1 / -1; grid-row: auto; }
+			.w-eb { max-width: 560px; width: 100%; justify-self: center; }
+			.tasks .tb-btn { display: none; }
+			.pet { display: none; }
+		}
+		@media (max-width: 560px) {
+			.win-body { padding: 18px 16px 20px; }
+			.tabpanel { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+			.tabpanel svg { width: 48px; height: 48px; }
+			.tray .tray-icons { display: none; }
+			.statusbar span + span { display: none; }
+			.tb-label { display: none; }
+			.boot-line { font-size: 19px; }
+			.toast { bottom: 62px; right: 16px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+			.pet { display: none; }
+		}
+	</style>
 </head>
 <body>
-<div id="wrapper">
-    <div id="main">
-        <div class="inner">
-            <header id="header">
-                <a href="index.html" class="logo"><strong>Anya Sinha</strong> | Portfolio</a>
-                <a href="index.html#experience">Back to Experience</a>
-            </header>
 
-            <main>
-                <div class="detail-hero">
-                    <span class="eyebrow">Marketing &amp; Leadership</span>
-                    <h1>Marketing Head</h1>
-                    <p class="organization">AIM CPUS</p>
-                    <p class="intro">Leading marketing and creative communications for AIM CPUS, helping shape how the organization presents its work and connects with its student audience.</p>
-                </div>
+	<!-- ================= SVG ICON LIBRARY ================= -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<defs>
+			<!-- cute robot -->
+			<symbol id="i-bot" viewBox="0 0 64 74">
+				<line x1="32" y1="11" x2="32" y2="4" stroke="#1a1633" stroke-width="2.5" stroke-linecap="round"/>
+				<circle cx="32" cy="4" r="3.5" fill="#ff8cc6" stroke="#1a1633" stroke-width="2"/>
+				<rect x="9" y="11" width="46" height="31" rx="9" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.5"/>
+				<rect x="15" y="17" width="34" height="19" rx="5" fill="#1b1f5e"/>
+				<rect class="eye" x="21" y="22" width="6" height="7" rx="1.5" fill="#6ff3ff"/>
+				<rect class="eye" x="37" y="22" width="6" height="7" rx="1.5" fill="#6ff3ff"/>
+				<path d="M28 31 q4 3 8 0" stroke="#6ff3ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+				<rect x="12" y="30" width="4" height="3" rx="1" fill="#ff8cc6"/>
+				<rect x="48" y="30" width="4" height="3" rx="1" fill="#ff8cc6"/>
+				<rect x="5" y="44" width="7" height="15" rx="3.5" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.2"/>
+				<rect x="52" y="44" width="7" height="15" rx="3.5" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.2"/>
+				<rect x="15" y="43" width="34" height="21" rx="6" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.5"/>
+				<path d="M32 58 c-6-4-8-7-6-9.5 1.6-2 4.4-1.2 6 .8 1.6-2 4.4-2.8 6-.8 2 2.5 0 5.5-6 9.5z" fill="#ff8cc6"/>
+				<rect class="leg" x="21" y="64" width="8" height="8" rx="2.5" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.2"/>
+				<rect class="leg b" x="35" y="64" width="8" height="8" rx="2.5" fill="#e9ecfd" stroke="#1a1633" stroke-width="2.2"/>
+			</symbol>
+			<symbol id="i-app" viewBox="0 0 48 48">
+				<rect x="4" y="7" width="40" height="34" rx="4" fill="#eceaf6" stroke="#1a1633" stroke-width="2.5"/>
+				<path d="M4 15h40" stroke="#1a1633" stroke-width="2.5"/>
+				<rect x="5.5" y="8.5" width="37" height="6" rx="2" fill="#6b5ce7"/>
+				<path d="M12 24l6 5-6 5M22 34h12" stroke="#2b2fa8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+			</symbol>
+			<symbol id="i-image" viewBox="0 0 48 48">
+				<rect x="5" y="8" width="38" height="32" rx="4" fill="#fff" stroke="#1a1633" stroke-width="2.5"/>
+				<circle cx="16" cy="18" r="4" fill="#ffcf5c"/>
+				<path d="M8 37l11-12 8 8 5-5 9 9" fill="#ff8cc6" stroke="#1a1633" stroke-width="2.2" stroke-linejoin="round"/>
+			</symbol>
+			<symbol id="i-tabs" viewBox="0 0 48 48">
+				<rect x="5" y="12" width="38" height="29" rx="4" fill="#fff" stroke="#1a1633" stroke-width="2.5"/>
+				<path d="M5 16v-6a3 3 0 0 1 3-3h10l3 5" fill="#6ff3ff" stroke="#1a1633" stroke-width="2.5" stroke-linejoin="round"/>
+				<path d="M12 22h24M12 28h24M12 34h14" stroke="#6b5ce7" stroke-width="2.6" stroke-linecap="round"/>
+			</symbol>
+			<symbol id="i-ig" viewBox="0 0 48 48">
+				<defs>
+					<linearGradient id="igg" x1="0" y1="1" x2="1" y2="0">
+						<stop offset="0" stop-color="#f9ce34"/>
+						<stop offset="0.5" stop-color="#ee2a7b"/>
+						<stop offset="1" stop-color="#6228d7"/>
+					</linearGradient>
+				</defs>
+				<rect x="6" y="6" width="36" height="36" rx="11" fill="url(#igg)" stroke="#1a1633" stroke-width="2.2"/>
+				<circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+				<circle cx="33.5" cy="14.5" r="2.2" fill="#fff"/>
+			</symbol>
+			<symbol id="i-notes" viewBox="0 0 48 48">
+				<rect x="9" y="5" width="30" height="38" rx="3" fill="#fff" stroke="#1a1633" stroke-width="2.5"/>
+				<path d="M15 14h18M15 20h18M15 26h18M15 32h11" stroke="#ff8cc6" stroke-width="2.4" stroke-linecap="round"/>
+			</symbol>
+			<symbol id="i-folder" viewBox="0 0 48 48">
+				<path d="M5 13a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#ffd36e" stroke="#1a1633" stroke-width="2.5" stroke-linejoin="round"/>
+				<path d="M5 19h38" stroke="#1a1633" stroke-width="2.2"/>
+			</symbol>
+			<symbol id="i-megaphone" viewBox="0 0 64 64">
+				<path d="M10 26h10l24-12v36L20 38H10z" fill="#ff8cc6" stroke="#1a1633" stroke-width="3" stroke-linejoin="round"/>
+				<path d="M20 38l4 14h8l-4-14" fill="#e9ecfd" stroke="#1a1633" stroke-width="3" stroke-linejoin="round"/>
+				<path d="M50 24c3 2 4 5 4 8s-1 6-4 8" stroke="#6b5ce7" stroke-width="3" fill="none" stroke-linecap="round"/>
+			</symbol>
+			<symbol id="i-palette" viewBox="0 0 64 64">
+				<path d="M32 8C18 8 8 18 8 31s10 25 22 25c4 0 5-3 3-6-2-4 1-7 5-7h6c8 0 12-6 12-12C56 18 45 8 32 8z" fill="#e9ecfd" stroke="#1a1633" stroke-width="3"/>
+				<circle cx="20" cy="30" r="4" fill="#ff8cc6"/><circle cx="26" cy="19" r="4" fill="#ffcf5c"/>
+				<circle cx="38" cy="18" r="4" fill="#6ff3ff"/><circle cx="46" cy="28" r="4" fill="#6b5ce7"/>
+			</symbol>
+			<symbol id="i-people" viewBox="0 0 64 64">
+				<circle cx="24" cy="22" r="8" fill="#ffcf5c" stroke="#1a1633" stroke-width="3"/>
+				<circle cx="42" cy="24" r="7" fill="#6ff3ff" stroke="#1a1633" stroke-width="3"/>
+				<path d="M10 50c1-9 7-14 14-14s13 5 14 14z" fill="#ff8cc6" stroke="#1a1633" stroke-width="3" stroke-linejoin="round"/>
+				<path d="M36 38c2-1 4-2 6-2 6 0 11 4 12 13H40" fill="#e9ecfd" stroke="#1a1633" stroke-width="3" stroke-linejoin="round"/>
+			</symbol>
+			<symbol id="i-lock" viewBox="0 0 16 16">
+				<rect x="3" y="7" width="10" height="7" rx="1.5" fill="#3ddc97"/>
+				<path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#3ddc97" stroke-width="1.8" fill="none"/>
+			</symbol>
+			<symbol id="i-wifi" viewBox="0 0 24 24">
+				<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" stroke="#1a1633" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+				<circle cx="12" cy="19.5" r="1.6" fill="#1a1633"/>
+			</symbol>
+			<symbol id="i-home" viewBox="0 0 24 24">
+				<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#ff8cc6" stroke="#1a1633" stroke-width="2" stroke-linejoin="round"/>
+			</symbol>
+		</defs>
+	</svg>
 
-                <div class="detail-content">
-                    
-        <section class="detail-section">
-            <h2>Marketing and communications</h2>
-            <p>Supporting the planning and execution of promotional communication for AIM CPUS and its activities.</p>
-        </section>
 
-        <section class="detail-section">
-            <h2>Creative content</h2>
-            <p>Developing promotional content and visual materials that communicate information clearly and maintain a consistent organizational identity.</p>
-        </section>
+	<!-- ================= BOOT SCREEN ================= -->
+	<div class="boot" id="boot" aria-hidden="true">
+		<svg class="boot-bot"><use href="#i-bot"/></svg>
+		<div class="boot-title">CPUS OS</div>
+		<div class="boot-line">loading marketing_head.exe ...</div>
+		<div class="boot-bar"><i></i></div>
+		<div class="boot-skip">click anywhere to skip</div>
+	</div>
 
-        <section class="detail-section">
-            <h2>Audience engagement</h2>
-            <p>Helping make organizational initiatives visible and accessible to the student community through purposeful messaging and creative communication.</p>
-        </section>
-                    <div class="detail-card">
-                        <h2>What I'm learning</h2>
-                        <p>This experience is helping me connect practical work with the bigger picture: understanding the information, people, and decisions behind an organization&#x27;s goals.</p>
-                    </div>
-                    <a class="back-link" href="index.html#experience">← Back to Experience &amp; Leadership</a>
-                </div>
-            </main>
-        </div>
-    </div>
-</div>
-<script src="assets/js/jquery.min.js"></script>
-<script src="assets/js/browser.min.js"></script>
-<script src="assets/js/breakpoints.min.js"></script>
-<script src="assets/js/util.js"></script>
-<script src="assets/js/main.js"></script>
+
+	<!-- ================= DESKTOP ICONS ================= -->
+	<nav class="icons" aria-label="Desktop">
+		<a class="icon" href="index.html#experience"><svg><use href="#i-folder"/></svg>Portfolio</a>
+		<button class="icon" type="button" data-open="w-about"><svg><use href="#i-app"/></svg>marketing_<br>head.exe</button>
+		<button class="icon" type="button" data-open="w-eb"><svg><use href="#i-image"/></svg>meet_the_eb.png</button>
+		<button class="icon" type="button" data-open="w-tabs"><svg><use href="#i-tabs"/></svg>what_i_do</button>
+		<button class="icon" type="button" data-open="w-insta"><svg><use href="#i-ig"/></svg>Instagram</button>
+		<button class="icon" type="button" data-open="w-notes"><svg><use href="#i-notes"/></svg>learning.txt</button>
+		<button class="icon" type="button" id="iconBot"><svg><use href="#i-bot"/></svg>CPUS-bot</button>
+	</nav>
+
+
+	<!-- ================= WINDOWS ================= -->
+	<main class="desktop" id="desktop">
+
+		<!-- ---------- ABOUT ---------- -->
+		<section class="win w-about" id="w-about" data-title="marketing_head.exe" aria-labelledby="t-about">
+			<div class="win-bar">
+				<svg><use href="#i-app"/></svg>
+				<span class="win-title" id="t-about">marketing_head.exe · AIM CPUS</span>
+				<div class="win-btns"><button class="m" type="button" aria-label="Minimize">_</button><button class="mx" type="button" aria-label="Maximize">□</button><button class="x" type="button" aria-label="Close">×</button></div>
+			</div>
+			<div class="win-body about">
+				<div class="term" id="term" aria-hidden="true"></div>
+				<p class="kicker">Marketing &amp; Leadership</p>
+				<h1>Marketing Head</h1>
+				<!-- ✏️ EDIT: organization + dates -->
+				<p class="org">AIM CPUS <span>· Nov 2026 – Present</span></p>
+				<!-- ✏️ EDIT: intro -->
+				<p class="intro">Leading marketing and creative communications for AIM CPUS, helping shape how the organization presents its work and connects with its student audience.</p>
+			</div>
+			<div class="statusbar win-extra"><span><span class="dot"></span>Status: active</span><span>Anya Sinha</span></div>
+		</section>
+
+		<!-- ---------- MEET THE EB (image viewer) ---------- -->
+		<section class="win w-eb" id="w-eb" data-title="meet_the_eb.png" aria-labelledby="t-eb">
+			<div class="win-bar">
+				<svg><use href="#i-image"/></svg>
+				<span class="win-title" id="t-eb">meet_the_eb.png · Photos</span>
+				<div class="win-btns"><button class="m" type="button" aria-label="Minimize">_</button><button class="mx" type="button" aria-label="Maximize">□</button><button class="x" type="button" aria-label="Close">×</button></div>
+			</div>
+			<div class="win-extra">
+				<div class="viewer-tools">
+					<button class="tool" type="button" id="ebZoom">⤢ View full size</button>
+				</div>
+			</div>
+			<div class="win-body" style="padding:0">
+				<div class="viewer" id="ebViewer">
+					<button type="button" id="ebOpen" aria-label="View Meet the EB image full size">
+						<!-- ✏️ EDIT: image file (spaces become %20) -->
+						<img src="images/cpus%20meet%20the%20eb.png" alt="AIM CPUS Meet the EB post featuring Anya Sinha, Marketing Head" id="ebImg">
+					</button>
+				</div>
+				<p class="caption"><b>Meet the EB.</b> That's me, AIM CPUS's Marketing Head.</p>
+			</div>
+			<div class="statusbar win-extra"><span>cpus meet the eb.png</span><span id="ebSize">—</span></div>
+		</section>
+
+		<!-- ---------- WHAT I DO (tabs) ---------- -->
+		<section class="win w-tabs" id="w-tabs" data-title="what_i_do" aria-labelledby="t-tabs">
+			<div class="win-bar">
+				<svg><use href="#i-tabs"/></svg>
+				<span class="win-title" id="t-tabs">what_i_do · Properties</span>
+				<div class="win-btns"><button class="m" type="button" aria-label="Minimize">_</button><button class="mx" type="button" aria-label="Maximize">□</button><button class="x" type="button" aria-label="Close">×</button></div>
+			</div>
+			<div class="win-body" style="padding:0">
+				<div class="tabs" role="tablist" aria-label="What I do">
+					<button class="tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Marketing &amp; comms</button>
+					<button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Creative content</button>
+					<button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Audience engagement</button>
+				</div>
+				<!-- ✏️ EDIT: the three tabs -->
+				<div class="tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+					<svg aria-hidden="true"><use href="#i-megaphone"/></svg>
+					<div>
+						<h2>Marketing and communications</h2>
+						<p>Supporting the planning and execution of promotional communication for AIM CPUS and its activities.</p>
+					</div>
+				</div>
+				<div class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+					<svg aria-hidden="true"><use href="#i-palette"/></svg>
+					<div>
+						<h2>Creative content</h2>
+						<p>Developing promotional content and visual materials that communicate information clearly and maintain a consistent organizational identity.</p>
+					</div>
+				</div>
+				<div class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+					<svg aria-hidden="true"><use href="#i-people"/></svg>
+					<div>
+						<h2>Audience engagement</h2>
+						<p>Helping make organizational initiatives visible and accessible to the student community through purposeful messaging and creative communication.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ---------- INSTAGRAM ---------- -->
+		<section class="win w-insta" id="w-insta" data-title="Instagram" aria-labelledby="t-insta">
+			<div class="win-bar">
+				<svg><use href="#i-ig"/></svg>
+				<span class="win-title" id="t-insta">@aimcpus · Instagram</span>
+				<div class="win-btns"><button class="m" type="button" aria-label="Minimize">_</button><button class="mx" type="button" aria-label="Maximize">□</button><button class="x" type="button" aria-label="Close">×</button></div>
+			</div>
+			<div class="win-body" style="padding:0">
+				<div class="addr"><svg><use href="#i-lock"/></svg>instagram.com/aimcpus</div>
+				<div class="ig">
+					<div class="ig-head">
+						<div class="ig-avatar"><div><svg><use href="#i-bot"/></svg></div></div>
+						<div>
+							<span class="ig-handle">@aimcpus</span>
+							<span class="ig-name">AIM CPUS</span>
+						</div>
+					</div>
+					<p>See the team's posts, announcements and event updates on Instagram.</p>
+					<a class="ig-btn" href="https://www.instagram.com/aimcpus/" target="_blank" rel="noopener noreferrer">
+						<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>
+						Open @aimcpus on Instagram
+					</a>
+					<!-- Real Instagram posts appear here when you add links in the script at the bottom (IG_POSTS) -->
+					<div class="ig-posts" id="igPosts"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ---------- WHAT I'M LEARNING (notepad) ---------- -->
+		<section class="win w-notes" id="w-notes" data-title="learning.txt" aria-labelledby="t-notes">
+			<div class="win-bar">
+				<svg><use href="#i-notes"/></svg>
+				<span class="win-title" id="t-notes">learning.txt · Notepad</span>
+				<div class="win-btns"><button class="m" type="button" aria-label="Minimize">_</button><button class="mx" type="button" aria-label="Maximize">□</button><button class="x" type="button" aria-label="Close">×</button></div>
+			</div>
+			<div class="win-body" style="padding:0">
+				<div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>F</u>ormat</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+				<div class="paper">
+					<h2>What I'm learning</h2>
+					<!-- ✏️ EDIT: what you're learning -->
+					<p>This experience is helping me connect practical work with the bigger picture: understanding the information, people, and decisions behind an organization's goals.<span class="caret" aria-hidden="true"></span></p>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- ================= CPUS-BOT NOTIFICATION ================= -->
+	<div class="win toast" id="toast" role="status">
+		<div class="win-bar">
+			<svg><use href="#i-bot"/></svg>
+			<span class="win-title">CPUS-bot</span>
+			<div class="win-btns"><button class="x" type="button" id="toastX" aria-label="Close">×</button></div>
+		</div>
+		<div class="win-body">
+			<svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-bot"/></svg>
+			<div>
+				<p id="toastMsg">Beep boop! Welcome to the AIM CPUS desktop. Drag windows by their title bars, or click the icons to open them.</p>
+				<button class="tool" type="button" id="toastOk">OK!</button>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- ================= TASKBAR ================= -->
+	<div class="start-menu" id="startMenu">
+		<div class="start-side">CPUS OS</div>
+		<ul>
+			<li><a href="index.html#experience"><svg><use href="#i-folder"/></svg>Back to Experience</a></li>
+			<li><a href="index.html"><svg><use href="#i-home"/></svg>Portfolio home</a></li>
+			<li><a href="projects.html"><svg><use href="#i-app"/></svg>Projects</a></li>
+			<li><a href="https://www.instagram.com/aimcpus/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ig"/></svg>@aimcpus</a></li>
+		</ul>
+	</div>
+
+	<footer class="taskbar">
+		<button class="tb-btn start" type="button" id="startBtn" aria-expanded="false" aria-controls="startMenu"><svg><use href="#i-bot"/></svg>CPUS</button>
+		<a class="tb-btn" href="index.html#experience" aria-label="Back to portfolio"><svg><use href="#i-home"/></svg><span class="tb-label">Portfolio</span></a>
+		<div class="tasks" id="tasks"></div>
+		<div class="tray"><span class="tray-icons"><svg><use href="#i-wifi"/></svg></span><span id="clock">--:--</span></div>
+	</footer>
+
+	<div class="pet" id="pet" role="button" tabindex="0" aria-label="CPUS-bot, the taskbar robot">
+		<div class="pet-bubble" id="petBubble">Beep boop!</div>
+		<div class="pet-flip"><svg viewBox="0 0 64 74"><use href="#i-bot"/></svg></div>
+	</div>
+
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Meet the EB, full size">
+		<button class="tool" type="button" id="lbClose" aria-label="Close">×</button>
+		<img src="" alt="" id="lbImg">
+	</div>
+
+
+	<script>
+	/* =========================================================
+	   ✏️ EDIT: to show real Instagram posts inside the Instagram
+	   window, paste post links between the brackets, e.g.
+	   var IG_POSTS = [
+	     'https://www.instagram.com/p/ABC123xyz/',
+	     'https://www.instagram.com/p/DEF456uvw/'
+	   ];
+	   (Open a post on Instagram and copy its link.)
+	   ========================================================= */
+	var IG_POSTS = [];
+
+	(function () {
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var wide = window.matchMedia('(min-width: 1100px)');
+		var wins = Array.prototype.slice.call(document.querySelectorAll('.desktop .win'));
+		var tasks = document.getElementById('tasks');
+		var z = 10;
+
+		/* ---------- boot screen (once per visit) ---------- */
+		var boot = document.getElementById('boot');
+		var booted = false;
+		try { booted = sessionStorage.getItem('cpus-booted') === '1'; } catch (e) {}
+		function endBoot() {
+			if (!boot.classList.contains('show')) return;
+			boot.classList.add('hide');
+			setTimeout(function () { boot.classList.remove('show', 'hide'); }, 450);
+			try { sessionStorage.setItem('cpus-booted', '1'); } catch (e) {}
+			startIntro();
+		}
+		if (!booted && !reduceMotion) {
+			boot.classList.add('show');
+			boot.addEventListener('click', endBoot);
+			document.addEventListener('keydown', endBoot, { once: true });
+			setTimeout(endBoot, 1500);
+		} else {
+			setTimeout(startIntro, 300);
+		}
+
+		/* ---------- terminal intro + robot hello ---------- */
+		var introStarted = false;
+		function startIntro() {
+			if (introStarted) return;
+			introStarted = true;
+			typeTerm();
+			if (!wide.matches) {
+				document.getElementById('toastMsg').textContent = 'Beep boop! Welcome to the AIM CPUS desktop. Tap CPUS at the bottom for the menu.';
+				setTimeout(hideToast, 6000);
+			}
+			setTimeout(function () { document.getElementById('toast').classList.add('show'); }, reduceMotion ? 0 : 1200);
+		}
+		var termLines = [
+			['', 'C:\\CPUS> run marketing_head.exe'],
+			['ok', '✓ creative assets loaded'],
+			['ok', '✓ student audience connected']
+		];
+		function typeTerm() {
+			var term = document.getElementById('term');
+			if (reduceMotion) {
+				term.innerHTML = termLines.map(function (l) { return '<div class="' + l[0] + '">' + l[1] + '</div>'; }).join('') + '<span class="caret"></span>';
+				return;
+			}
+			var li = 0, ci = 0, row;
+			(function step() {
+				if (li >= termLines.length) { term.insertAdjacentHTML('beforeend', '<span class="caret"></span>'); return; }
+				if (ci === 0) { row = document.createElement('div'); row.className = termLines[li][0]; term.appendChild(row); }
+				row.textContent = termLines[li][1].slice(0, ++ci);
+				if (ci >= termLines[li][1].length) { li++; ci = 0; setTimeout(step, 260); } else { setTimeout(step, 24); }
+			})();
+		}
+
+		/* ---------- window manager ---------- */
+		function focusWin(w) {
+			wins.forEach(function (o) { o.classList.toggle('inactive', o !== w); });
+			w.style.zIndex = ++z;
+			renderTasks();
+		}
+		function openWin(w) {
+			w.classList.remove('closed', 'min');
+			focusWin(w);
+			w.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+			w.classList.remove('flash');
+			void w.offsetWidth;
+			w.classList.add('flash');
+		}
+		function renderTasks() {
+			tasks.innerHTML = '';
+			wins.forEach(function (w) {
+				if (w.classList.contains('closed')) return;
+				var b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'tb-btn' + (!w.classList.contains('inactive') && !w.classList.contains('min') ? ' on' : '');
+				b.innerHTML = w.querySelector('.win-bar svg').outerHTML + w.getAttribute('data-title');
+				b.addEventListener('click', function () {
+					if (!w.classList.contains('inactive') && !w.classList.contains('min')) { w.classList.add('min'); renderTasks(); }
+					else openWin(w);
+				});
+				tasks.appendChild(b);
+			});
+		}
+
+		wins.forEach(function (w) {
+			w.addEventListener('pointerdown', function () { focusWin(w); });
+			w.querySelector('.m').addEventListener('click', function (e) { e.stopPropagation(); w.classList.toggle('min'); renderTasks(); });
+			w.querySelector('.mx').addEventListener('click', function (e) {
+				e.stopPropagation();
+				w.classList.toggle('max');
+				w.dataset.x = 0; w.dataset.y = 0; w.style.transform = '';
+				w.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+			});
+			w.querySelector('.x').addEventListener('click', function (e) { e.stopPropagation(); w.classList.add('closed'); renderTasks(); });
+
+			// drag by the title bar (big screens only)
+			var bar = w.querySelector('.win-bar');
+			var sx, sy, ox, oy, dragging = false;
+			bar.addEventListener('pointerdown', function (e) {
+				if (!wide.matches || e.target.closest('button') || w.classList.contains('max')) return;
+				dragging = true;
+				sx = e.clientX; sy = e.clientY;
+				ox = parseFloat(w.dataset.x || 0); oy = parseFloat(w.dataset.y || 0);
+				document.body.classList.add('dragging');
+				bar.setPointerCapture(e.pointerId);
+			});
+			bar.addEventListener('pointermove', function (e) {
+				if (!dragging) return;
+				var x = ox + e.clientX - sx, y = oy + e.clientY - sy;
+				w.dataset.x = x; w.dataset.y = y;
+				w.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+			});
+			function stop() { dragging = false; document.body.classList.remove('dragging'); }
+			bar.addEventListener('pointerup', stop);
+			bar.addEventListener('pointercancel', stop);
+			bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) w.querySelector('.mx').click(); });
+		});
+		function syncDrag() { document.body.classList.toggle('drag', wide.matches); }
+		syncDrag();
+		if (wide.addEventListener) wide.addEventListener('change', function () {
+			syncDrag();
+			if (!wide.matches) wins.forEach(function (w) { w.style.transform = ''; w.dataset.x = 0; w.dataset.y = 0; });
+		});
+		focusWin(wins[0]);
+
+		document.querySelectorAll('[data-open]').forEach(function (b) {
+			b.addEventListener('click', function () { openWin(document.getElementById(b.getAttribute('data-open'))); });
+		});
+
+		/* ---------- tabs ---------- */
+		var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+		function selectTab(t) {
+			tabs.forEach(function (o) {
+				var on = o === t;
+				o.setAttribute('aria-selected', on);
+				o.tabIndex = on ? 0 : -1;
+				document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+			});
+		}
+		tabs.forEach(function (t, i) {
+			t.addEventListener('click', function () { selectTab(t); });
+			t.addEventListener('keydown', function (e) {
+				var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+				if (!d) return;
+				var n = tabs[(i + d + tabs.length) % tabs.length];
+				selectTab(n); n.focus();
+			});
+		});
+
+		/* ---------- Meet the EB image + lightbox ---------- */
+		var ebImg = document.getElementById('ebImg');
+		var ebViewer = document.getElementById('ebViewer');
+		function ebLoaded() { document.getElementById('ebSize').textContent = ebImg.naturalWidth + ' × ' + ebImg.naturalHeight + ' px'; }
+		if (ebImg.complete && ebImg.naturalWidth) ebLoaded();
+		else if (ebImg.complete) ebViewer.classList.add('missing');
+		ebImg.addEventListener('load', function () { ebViewer.classList.remove('missing'); ebLoaded(); });
+		ebImg.addEventListener('error', function () { ebViewer.classList.add('missing'); });
+		var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lastFocus;
+		function openLb() {
+			if (ebViewer.classList.contains('missing')) return;
+			lbImg.src = ebImg.src; lbImg.alt = ebImg.alt;
+			lastFocus = document.activeElement;
+			lb.classList.add('open');
+			document.getElementById('lbClose').focus();
+		}
+		function closeLb() { lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+		document.getElementById('ebOpen').addEventListener('click', openLb);
+		document.getElementById('ebZoom').addEventListener('click', openLb);
+		document.getElementById('lbClose').addEventListener('click', closeLb);
+		lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape') { closeLb(); closeStart(); }
+		});
+
+		/* ---------- CPUS-bot notification + desktop icon ---------- */
+		var toast = document.getElementById('toast');
+		function hideToast() { toast.classList.remove('show'); }
+		document.getElementById('toastOk').addEventListener('click', hideToast);
+		document.getElementById('toastX').addEventListener('click', hideToast);
+		var botTips = [
+			'Beep boop! Drag windows by their title bars, or click the icons to open them.',
+			'Double-click a title bar to make a window bigger.',
+			'Click the Meet the EB picture to see it full size.',
+			'Looking for the Instagram? It is in the @aimcpus window.'
+		];
+		var tipIndex = 0;
+		document.getElementById('iconBot').addEventListener('click', function () {
+			tipIndex = (tipIndex + 1) % botTips.length;
+			document.getElementById('toastMsg').textContent = botTips[tipIndex];
+			toast.classList.add('show');
+		});
+
+		/* ---------- taskbar robot ---------- */
+		var pet = document.getElementById('pet'), petBubble = document.getElementById('petBubble');
+		var petLines = ['Beep boop!', 'Marketing Head, reporting!', 'I love a good poster.', 'Have you met the EB?'];
+		var petIndex = 0, petTimer;
+		function petTalk() {
+			petBubble.textContent = petLines[petIndex++ % petLines.length];
+			petBubble.classList.add('show');
+			clearTimeout(petTimer);
+			petTimer = setTimeout(function () { petBubble.classList.remove('show'); }, 1800);
+		}
+		pet.addEventListener('click', petTalk);
+		pet.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); petTalk(); } });
+
+		/* ---------- start menu ---------- */
+		var startBtn = document.getElementById('startBtn'), startMenu = document.getElementById('startMenu');
+		function closeStart() { startMenu.classList.remove('open'); startBtn.setAttribute('aria-expanded', 'false'); startBtn.classList.remove('on'); }
+		startBtn.addEventListener('click', function (e) {
+			e.stopPropagation();
+			var open = !startMenu.classList.contains('open');
+			startMenu.classList.toggle('open', open);
+			startBtn.classList.toggle('on', open);
+			startBtn.setAttribute('aria-expanded', open);
+		});
+		document.addEventListener('click', function (e) { if (!e.target.closest('#startMenu')) closeStart(); });
+
+		/* ---------- clock ---------- */
+		function tick() {
+			var d = new Date();
+			document.getElementById('clock').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+		}
+		tick();
+		setInterval(tick, 15000);
+
+		/* ---------- real Instagram posts (optional) ---------- */
+		if (IG_POSTS.length) {
+			var box = document.getElementById('igPosts');
+			IG_POSTS.forEach(function (url) {
+				var bq = document.createElement('blockquote');
+				bq.className = 'instagram-media';
+				bq.setAttribute('data-instgrm-permalink', url);
+				bq.setAttribute('data-instgrm-version', '14');
+				box.appendChild(bq);
+			});
+			var s = document.createElement('script');
+			s.async = true;
+			s.src = 'https://www.instagram.com/embed.js';
+			document.body.appendChild(s);
+		}
+	})();
+	</script>
+
 </body>
 </html>
