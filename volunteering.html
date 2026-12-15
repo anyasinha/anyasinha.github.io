@@ -1,132 +1,580 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
 	<title>Volunteering | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<style>
-		*, body, p, li, a { font-family: 'Inter', sans-serif !important; color: #000 !important; }
-		h1, h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 700 !important; }
-		p, li { line-height: 1.8 !important; }
-		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
+		/* =========================================================
+		   VOLUNTEERING — a service garden, in Rotaract colours
+		   butterflies everywhere · a flight path through three chapters ·
+		   the old age home scrapbook · @aimrotaract on Instagram
+		   ========================================================= */
+
+		:root {
+			--cran: #d41367;
+			--cran-d: #a30e50;
+			--blush: #ffe3ef;
+			--gold: #f7a81b;
+			--blue: #17458f;
+			--sky: #e6efff;
+			--butter: #fff4dc;
+			--ink: #1d1320;
+			--muted: #5e5162;
+			--serif: 'Fraunces', Georgia, serif;
+			--sans: 'Inter', system-ui, sans-serif;
 		}
-		.page-wrap {
-			max-width: 760px;
-			margin: 0 auto;
-			padding: 80px 30px 100px;
-		}
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
-			margin-right: 24px;
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; font-family: var(--sans); color: var(--ink); background: #fff; overflow-x: hidden; }
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+		.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+		h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.3rem); line-height: 1.02; letter-spacing: -0.01em; color: var(--cran-d); }
+		.sub { margin: 12px 0 0; max-width: 580px; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+
+		.back { display: flex; flex-wrap: wrap; gap: 24px; }
+		.back a { font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+		.back a:hover { border-bottom-style: dashed; }
+
+		/* ---------- butterflies ---------- */
+		.bf { display: block; overflow: visible; }
+		.bf .up { fill: var(--a); }
+		.bf .lo { fill: var(--b); }
+		.bf .wl, .bf .wr { transform-box: view-box; transform-origin: 0 0; animation: flap var(--flap, 0.26s) ease-in-out infinite alternate; }
+		@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.28); } }
+		.bf.rest .wl, .bf.rest .wr { --flap: 1.6s; }
+		#sky { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; transition: opacity 0.6s ease; }
+		#sky .fly { position: absolute; left: 0; top: 0; width: 34px; height: 30px; will-change: transform; transition: opacity 0.6s ease; }
+		.perch { position: absolute; z-index: 3; width: 44px; height: 38px; pointer-events: none; }
+		.still .bf .wl, .still .bf .wr, .still .sway { animation-play-state: paused !important; }
+		.flutter-btn {
+			position: fixed;
+			right: 18px;
+			bottom: 18px;
+			z-index: 40;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 9px 14px;
+			border: 0;
+			border-radius: 999px;
+			background: #fff;
+			box-shadow: 0 10px 24px -12px rgba(163, 14, 80, 0.5);
+			font-size: 0.82rem;
 			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
+			cursor: pointer;
 		}
-		h1 { font-size: 2.8em; margin-bottom: 0.2em; }
-		h2 { font-size: 1.9em; margin: 0 0 0.5em; }
-		.page-intro { font-size: 1.2em; font-weight: 400 !important; margin-bottom: 2em; }
-		.highlight-list {
-			list-style: none;
-			padding: 0;
-			margin: 2em 0;
-		}
-		.highlight-list li {
-			padding: 18px 0;
-			border-top: 1px solid rgba(0,0,0,0.15);
-		}
-		.highlight-list li:last-child { border-bottom: 1px solid rgba(0,0,0,0.15); }
-		.highlight-list strong { display: block; font-size: 1.1em; margin-bottom: 4px; }
+		.flutter-btn svg { width: 14px; height: 14px; }
 
-		.section-divider {
-			border: none;
-			border-top: 1px solid rgba(0,0,0,0.15);
-			margin: 3.5em 0;
-		}
-
-		.oldage-section {
+		/* ---------- hero ---------- */
+		.hero {
 			position: relative;
+			overflow: hidden;
+			min-height: 92vh;
+			min-height: 92svh;
+			padding: 34px 0 190px;
+			background:
+				radial-gradient(60% 55% at 80% 10%, rgba(212, 19, 103, 0.14), transparent 70%),
+				radial-gradient(50% 50% at 10% 30%, rgba(247, 168, 27, 0.16), transparent 70%),
+				radial-gradient(60% 50% at 50% 100%, rgba(23, 69, 143, 0.1), transparent 70%),
+				linear-gradient(170deg, var(--blush) 0%, #fff0e4 55%, #fff 100%);
+			cursor: crosshair;
 		}
+		.hero-inner { position: relative; z-index: 2; max-width: 860px; margin: 90px auto 0; text-align: center; }
+		.motto { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.25rem; color: var(--blue); }
+		.motto i { width: 34px; height: 2px; background: var(--gold); }
+		.hero h1 { margin: 12px 0 0; font-family: var(--serif); font-weight: 800; font-size: clamp(3.6rem, 11vw, 8.6rem); line-height: 0.92; letter-spacing: -0.03em; color: var(--cran); }
+		.hero .intro { max-width: 640px; margin: 26px auto 0; font-size: 1.2rem; line-height: 1.75; }
+		.hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); font-size: 0.9rem; font-weight: 600; color: var(--cran-d); }
+		.hint svg { width: 22px; height: 20px; }
+		.meadow { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; z-index: 1; pointer-events: none; }
+		.meadow svg { width: 100%; height: 100%; display: block; overflow: visible; }
+		.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway var(--sd, 4s) ease-in-out infinite alternate; animation-delay: var(--sdel, 0s); }
+		@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 
-		.photo-cluster {
+		/* ---------- chapters + flight path ---------- */
+		.chapters { padding: 90px 0 60px; }
+		.chapters-head { text-align: center; }
+		.chapters-head .sub { margin-left: auto; margin-right: auto; }
+		.journey { position: relative; margin-top: 60px; }
+		.journey svg.path { position: absolute; left: 50%; top: 0; width: 220px; height: 100%; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+		.journey .trail { fill: none; stroke: rgba(212, 19, 103, 0.22); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+		.journey .trail-on { fill: none; stroke: var(--cran); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+		.guide { position: absolute; left: 0; top: 0; z-index: 3; width: 46px; height: 40px; margin: -20px 0 0 -23px; pointer-events: none; }
+		.chapter { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 160px; margin-bottom: 90px; }
+		.chapter:last-child { margin-bottom: 0; }
+		.card {
 			position: relative;
-			margin: 2.5em 0 3.5em;
-			min-height: 380px;
+			padding: 30px 30px 28px;
+			border-radius: 30px;
+			background: #fff;
+			box-shadow: 0 30px 60px -36px rgba(163, 14, 80, 0.45), inset 0 0 0 1px rgba(212, 19, 103, 0.08);
+			opacity: 0;
+			transform: translateY(24px);
+			transition: opacity 0.8s ease, transform 0.8s ease;
 		}
+		.card.on { opacity: 1; transform: none; }
+		.chapter.r .card { grid-column: 2; }
+		.num { position: absolute; top: 26px; right: 28px; font-family: var(--serif); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--blush); }
+		.bloom { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; }
+		.bloom svg { width: 100%; height: 100%; overflow: visible; }
+		.card .org { margin: 14px 0 0; font-family: var(--serif); font-weight: 700; font-size: 1.65rem; line-height: 1.1; }
+		.card .tag { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: var(--tc); color: var(--tt); font-size: 0.82rem; font-weight: 700; }
+		.card p { margin: 14px 0 0; font-size: 1.02rem; line-height: 1.75; color: #3b2f3f; }
+		.stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 18px; padding: 16px 20px; border-radius: 20px; background: var(--butter); }
+		.stat b { font-family: var(--serif); font-weight: 800; font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; color: var(--cran); }
+		.stat span { font-weight: 600; color: var(--muted); }
 
-		.photo-cluster img {
-			display: block;
-			object-fit: cover;
-			box-shadow: 0 18px 40px rgba(0,0,0,0.18);
-			border: 6px solid #fff;
-		}
-
-		.photo-one {
-			width: 62%;
-			height: 320px;
-			transform: rotate(-3deg);
-			position: relative;
-			z-index: 1;
-		}
-
-		.photo-two {
-			width: 48%;
-			height: 260px;
+		/* ---------- old age home ---------- */
+		.visit { overflow-x: clip; padding: 80px 0 90px; background: linear-gradient(180deg, #fff 0%, #fff6ec 40%, #fff 100%); }
+		.visit-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 60px; align-items: center; margin-top: 10px; }
+		.photos { position: relative; height: 540px; }
+		.polaroid {
 			position: absolute;
-			right: 0;
-			top: 140px;
-			transform: rotate(4deg);
-			z-index: 2;
+			margin: 0;
+			padding: 12px 12px 46px;
+			background: #fff;
+			box-shadow: 0 30px 50px -28px rgba(60, 20, 40, 0.55);
+			transition: transform 0.4s ease, z-index 0s;
 		}
+		.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+		.polaroid figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1rem; color: var(--muted); }
+		.polaroid.p1 { left: 0; top: 0; width: 72%; transform: rotate(-4deg); z-index: 1; }
+		.polaroid.p2 { right: 0; bottom: 0; width: 56%; transform: rotate(4deg); z-index: 2; }
+		.polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 5; }
+		.tape { position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: rgba(247, 168, 27, 0.55); clip-path: polygon(0 12%, 4% 0, 96% 0, 100% 14%, 98% 50%, 100% 86%, 96% 100%, 4% 100%, 0 88%, 2% 50%); transform: rotate(-3deg); }
+		.p2 .tape { background: rgba(212, 19, 103, 0.35); transform: rotate(4deg); }
+		.visit-text p { margin: 16px 0 0; font-size: 1.06rem; line-height: 1.8; color: #3b2f3f; }
+		.pull { margin: 26px 0 0; padding: 22px 26px; border-radius: 24px; background: var(--blush); font-family: var(--serif); font-weight: 600; font-style: italic; font-size: 1.35rem; line-height: 1.35; color: var(--cran-d); }
+		.seen { position: relative; margin: 80px auto 0; max-width: 840px; text-align: center; }
+		.seen p { margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+		.seen b { display: block; margin-top: 10px; font-family: var(--serif); font-weight: 800; font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1; color: var(--cran); }
 
-		.photo-caption {
-			font-size: 0.85em;
-			font-style: italic;
-			opacity: 0.65;
-			margin-top: 1em;
-			max-width: 260px;
+		/* ---------- instagram ---------- */
+		.ig { position: relative; overflow: hidden; padding: 90px 0; background: linear-gradient(150deg, var(--cran) 0%, var(--cran-d) 100%); color: #fff; }
+		.ig::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 50% at 90% 20%, rgba(247, 168, 27, 0.35), transparent 70%), radial-gradient(40% 50% at 5% 90%, rgba(23, 69, 143, 0.45), transparent 70%); pointer-events: none; }
+		.ig-grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+		.ig h2 { color: #fff; }
+		.ig .sub { color: rgba(255, 255, 255, 0.85); }
+		.ig-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 22px; border-radius: 999px; background: #fff; color: var(--cran-d); font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
+		.ig-btn:hover { transform: translateY(-2px); }
+		.ig-btn svg { width: 18px; height: 18px; }
+		.ig-frame { position: relative; max-width: 470px; margin: 0 auto; padding: 14px; border-radius: 22px; background: #fff; box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.6); }
+		.ig-frame .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: 100% !important; }
+		.ig-fallback { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 44px 20px; border-radius: 12px; background: var(--blush); color: var(--ink); text-align: center; text-decoration: none; }
+		.ig-fallback .ring { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px var(--cran), 0 0 0 8px var(--gold); font-family: var(--serif); font-weight: 800; color: var(--cran); }
+		.ig-fallback b { font-size: 1.1rem; }
+		.ig-fallback small { color: var(--muted); text-decoration: underline; }
+		.ig .perch { width: 50px; height: 44px; }
+
+		/* ---------- footer ---------- */
+		.foot { padding: 70px 0 100px; text-align: center; }
+		.foot .motto { font-size: 1.5rem; }
+		.foot .back { justify-content: center; margin-top: 26px; color: var(--cran-d); }
+
+		/* ---------- responsive ---------- */
+		@media (max-width: 900px) {
+			.journey svg.path { left: 30px; transform: none; width: 60px; }
+			.chapter, .chapter.r { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 72px; margin-bottom: 50px; }
+			.chapter.r .card { grid-column: 1; }
+			.visit-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+			.photos { height: auto; display: grid; gap: 26px; }
+			.polaroid, .polaroid.p1, .polaroid.p2 { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100%; }
+			.ig-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 		}
-
-		@media (max-width: 640px) {
-			.photo-cluster { min-height: 480px; }
-			.photo-one { width: 85%; height: 220px; }
-			.photo-two { width: 65%; height: 190px; top: 220px; }
+		@media (max-width: 560px) {
+			.wrap { padding: 0 18px; }
+			.hero { padding-bottom: 150px; }
+			.hero-inner { margin-top: 60px; }
+			.hero .intro { font-size: 1.08rem; }
+			.meadow { height: 150px; }
+			.chapter, .chapter.r { padding-left: 52px; }
+			.journey svg.path { left: 14px; width: 44px; }
+			.card { padding: 24px 20px 22px; border-radius: 24px; }
+			.num { font-size: 2rem; top: 20px; right: 20px; }
+			.flutter-btn { padding: 11px; }
+			.flutter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
+			.card { opacity: 1; transform: none; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
-		<a href="index.html" class="back-link">&larr; Back to Home</a>
-		<a href="index.html#interests" class="back-link">&larr; Back to Beyond the Metrics</a>
-		<h1>Volunteering</h1>
-		<p class="page-intro">Showing up for other people is one of the things that grounds me most, and it's shaped nearly every chapter of my journey so far.</p>
-		<p>I first found this through writing. As a content writer and later Head of Content at Youthify, I got to craft stories that made mental health feel a little less lonely for the people reading them, and helping build that kind of safe, supportive space for others became something I couldn't stop chasing.</p>
-		<p>That instinct followed me into my work with the Wadhwani Foundation, where I helped design outreach that connected everyday Filipino mothers with real career upskilling opportunities. There's something quietly powerful about translating a program's benefits into language that actually reaches the people it's meant to help, and watching that reach turn into over 252K real connections.</p>
-		<p>Now, through Data Engineering Pilipinas, I get to pay that forward again, leading community initiatives that make data literacy feel accessible rather than intimidating for learners who are just getting started.</p>
-		<ul class="highlight-list">
-			<li><strong>Mental health advocacy</strong>Writing and editing stories that fostered supportive digital communities at Youthify.</li>
-			<li><strong>Community upskilling</strong>Helping Filipino mothers access career growth opportunities with the Wadhwani Foundation.</li>
-			<li><strong>Data literacy outreach</strong>Leading initiatives that make data skills approachable through Data Engineering Pilipinas.</li>
-		</ul>
 
-		<hr class="section-divider">
+	<div id="sky" aria-hidden="true"></div>
+	<button class="flutter-btn" id="flutterBtn" type="button" aria-pressed="false">
+		<svg viewBox="0 0 14 14" aria-hidden="true" id="flutterIcon"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+		<span id="flutterLabel">Pause butterflies</span>
+	</button>
 
-		<div class="oldage-section">
-			<h2>An afternoon at the old age home</h2>
-			<p>One of the volunteering experiences that stayed with me the most was hosting and spending an afternoon at a local old age home. I helped plan the visit from the ground up, putting together small activities, music, and games that would give the residents something to look forward to and be part of.</p>
 
-			<div class="photo-cluster">
-				<img class="photo-one" src="images/0ff9f7ea-2fb5-4ca3-ad49-e20155e15878.jpg" alt="Hosting an activity at the old age home">
-				<img class="photo-two" src="images/6c95e5fb-b508-45b6-b2cc-ff94e49989eb.jpg" alt="Spending time with residents at the old age home">
+	<!-- ================= HERO ================= -->
+	<header class="hero" id="hero">
+		<div class="wrap">
+			<nav class="back" aria-label="Back" style="color:var(--cran-d)">
+				<a href="index.html">&larr; Back to Home</a>
+				<a href="index.html#interests">&larr; Back to Beyond the Metrics</a>
+			</nav>
+			<div class="hero-inner">
+				<p class="motto"><i></i>Service Above Self<i></i></p>
+				<h1>Volunteering</h1>
+				<!-- ✏️ EDIT: intro -->
+				<p class="intro">Showing up for other people is one of the things that grounds me most, and it's shaped nearly every chapter of my journey so far.</p>
+				<span class="hint"><svg data-bf="#d41367,#f7a81b" aria-hidden="true"></svg>Click anywhere up here to set a butterfly free</span>
+			</div>
+		</div>
+		<div class="meadow" aria-hidden="true"><svg id="meadow" preserveAspectRatio="none"></svg></div>
+	</header>
+
+
+	<main>
+
+		<!-- ================= THREE CHAPTERS ================= -->
+		<section class="chapters">
+			<div class="wrap">
+				<div class="chapters-head">
+					<h2>Three chapters of showing up</h2>
+					<p class="sub">Follow the butterfly. Each stop is a place where helping someone else became part of who I am.</p>
+				</div>
+
+				<div class="journey" id="journey">
+					<svg class="path" id="pathSvg" preserveAspectRatio="none" aria-hidden="true">
+						<path class="trail" id="trail"/>
+						<path class="trail-on" id="trailOn"/>
+					</svg>
+					<svg class="guide bf" id="guide" data-bf="#d41367,#f7a81b" aria-hidden="true"></svg>
+
+					<!-- ✏️ EDIT: chapter 1 -->
+					<div class="chapter">
+						<article class="card" style="--tc:#e6efff; --tt:#17458f">
+							<span class="num">01</span>
+							<span class="bloom"><svg viewBox="-34 -34 68 68" data-flower="#17458f,#9fb9ea"><path d="M-9 -4 C -9 -13, 9 -13, 9 -4 C 9 6, 0 10, 0 10 C 0 10, -9 6, -9 -4 Z" fill="#fff"/></svg></span>
+							<p class="org">Youthify</p>
+							<span class="tag">Mental health advocacy</span>
+							<p>I first found this through writing. As a content writer and later Head of Content at Youthify, I got to craft stories that made mental health feel a little less lonely for the people reading them, and helping build that kind of safe, supportive space for others became something I couldn't stop chasing.</p>
+						</article>
+					</div>
+
+					<!-- ✏️ EDIT: chapter 2 -->
+					<div class="chapter r">
+						<article class="card" style="--tc:#fff1d6; --tt:#a86a00">
+							<span class="num">02</span>
+							<span class="bloom"><svg viewBox="-34 -34 68 68" data-flower="#f7a81b,#ffd98a"><path d="M-10 2 L0 -10 L10 2 M-6 -2 V10 H6 V-2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+							<p class="org">Wadhwani Foundation</p>
+							<span class="tag">Community upskilling</span>
+							<p>I helped design outreach that connected everyday Filipino mothers with real career upskilling opportunities. There's something quietly powerful about translating a program's benefits into language that actually reaches the people it's meant to help.</p>
+							<div class="stat"><b id="counter" data-to="252">252K+</b><span>real connections</span></div>
+						</article>
+					</div>
+
+					<!-- ✏️ EDIT: chapter 3 -->
+					<div class="chapter">
+						<article class="card" style="--tc:#ffe3ef; --tt:#a30e50">
+							<span class="num">03</span>
+							<span class="bloom"><svg viewBox="-34 -34 68 68" data-flower="#d41367,#ff9cc6"><path d="M-9 8 V0 M-3 8 V-6 M3 8 V-2 M9 8 V-10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span>
+							<p class="org">Data Engineering Pilipinas</p>
+							<span class="tag">Data literacy outreach</span>
+							<p>Now I get to pay it forward again, leading community initiatives that make data literacy feel accessible rather than intimidating for learners who are just getting started.</p>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= THE OLD AGE HOME ================= -->
+		<section class="visit" id="visit">
+			<div class="wrap visit-grid">
+				<div class="photos">
+					<figure class="polaroid p1">
+						<span class="tape" aria-hidden="true"></span>
+						<!-- ✏️ EDIT: photos and captions -->
+						<img src="images/0ff9f7ea-2fb5-4ca3-ad49-e20155e15878.jpg" alt="The volunteer team at the old age home, with the supplies they brought">
+						<figcaption>Everything we brought along</figcaption>
+						<svg class="perch bf rest" style="right:-14px; top:-20px" data-bf="#17458f,#7fa6e8" aria-hidden="true"></svg>
+					</figure>
+					<figure class="polaroid p2">
+						<span class="tape" aria-hidden="true"></span>
+						<img src="images/6c95e5fb-b508-45b6-b2cc-ff94e49989eb.jpg" alt="The volunteer team together at the gate of the old age home">
+						<figcaption>At the gate, all smiles</figcaption>
+						<svg class="perch bf rest" style="left:-16px; bottom:30px; transform:rotate(-30deg)" data-bf="#f7a81b,#ffd98a" aria-hidden="true"></svg>
+					</figure>
+				</div>
+
+				<div class="visit-text">
+					<!-- ✏️ EDIT: the old age home story -->
+					<h2>An afternoon at the old age home</h2>
+					<p>One of the volunteering experiences that stayed with me the most was hosting and spending an afternoon at a local old age home. I helped plan the visit from the ground up, putting together small activities, music, and games that would give the residents something to look forward to and be part of.</p>
+					<p>What struck me most was how much the residents simply wanted to be listened to. So much of the visit ended up being conversation: hearing stories from decades I hadn't lived through, swapping jokes, and just sitting with people who lit up at the company.</p>
+					<p class="pull">“Volunteering isn't only about the activities you plan. It's about the presence you bring and how fully you show up for the people in front of you.”</p>
+				</div>
 			</div>
 
-			<p>What struck me most was how much the residents simply wanted to be listened to. So much of the visit ended up being conversation: hearing stories from decades I hadn't lived through, swapping jokes, and just sitting with people who lit up at the company. Hosting the event taught me that volunteering isn't only about the activities you plan, it's about the presence you bring and how fully you show up for the people in front of you.</p>
+			<div class="wrap">
+				<div class="seen">
+					<p>Whether it's through writing, outreach, or simply sitting across from someone and listening, the through line is the same:</p>
+					<b>making people feel seen.</b>
+				</div>
+			</div>
+		</section>
 
-			<p>That afternoon reminded me why I keep coming back to this kind of work. Whether it's through writing, outreach, or simply sitting across from someone and listening, the through line is the same: making people feel seen.</p>
-		</div>
-	</div>
+
+		<!-- ================= @aimrotaract ================= -->
+		<section class="ig">
+			<div class="wrap ig-grid">
+				<div>
+					<p class="motto" style="color:#ffd98a"><i></i>Service Above Self</p>
+					<h2 style="margin-top:12px">@aimrotaract</h2>
+					<p class="sub">AIM Rotaract's service projects, straight from their Instagram.</p>
+					<!-- ✏️ EDIT: Instagram link -->
+					<a class="ig-btn" href="https://www.instagram.com/aimrotaract/" target="_blank" rel="noopener">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+						Visit @aimrotaract
+					</a>
+				</div>
+				<div class="ig-frame">
+					<svg class="perch bf rest" style="right:-18px; top:-22px; transform:rotate(20deg)" data-bf="#f7a81b,#ffd98a" aria-hidden="true"></svg>
+					<!-- Instagram's official profile embed. Shows the account header and latest posts. -->
+					<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/aimrotaract/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+						<a class="ig-fallback" href="https://www.instagram.com/aimrotaract/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener">
+							<span class="ring">AIM</span>
+							<b>@aimrotaract</b>
+							<small>View this profile on Instagram</small>
+						</a>
+					</blockquote>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+
+	<footer class="foot">
+		<p class="motto"><i></i>Service Above Self<i></i></p>
+		<nav class="back" aria-label="Back">
+			<a href="index.html#interests">&larr; Back to Beyond the Metrics</a>
+			<a href="index.html">&larr; Back to Home</a>
+		</nav>
+	</footer>
+
+
+	<script async src="https://www.instagram.com/embed.js"></script>
+	<script>
+	(function () {
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var NS = 'http://www.w3.org/2000/svg';
+		var flying = !reduce;
+
+		/* ---------- butterfly drawing ---------- */
+		var WING = '<path class="up" d="M-1 -2 C -12 -26, -32 -22, -27 -6 C -24 3, -11 4, -1 0 Z"/>' +
+			'<path class="lo" d="M-1 1 C -11 3, -23 9, -19 19 C -14 26, -5 17, -1 4 Z"/>' +
+			'<circle cx="-17" cy="-11" r="3.2" fill="#fff" opacity=".75"/><circle cx="-12" cy="11" r="2" fill="#fff" opacity=".6"/>';
+		function bfMarkup() {
+			return '<g class="wl">' + WING + '</g><g class="wr"><g transform="scale(-1,1)">' + WING + '</g></g>' +
+				'<path d="M0 -11 C 2.4 -3, 2.4 10, 0 17 C -2.4 10, -2.4 -3, 0 -11 Z" fill="#3a1d2c"/>' +
+				'<path d="M0 -11 C -2 -17, -5 -20, -8 -21 M0 -11 C 2 -17, 5 -20, 8 -21" stroke="#3a1d2c" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+		}
+		function paint(svg, a, b) {
+			svg.setAttribute('viewBox', '-30 -26 60 50');
+			svg.classList.add('bf');
+			svg.style.setProperty('--a', a);
+			svg.style.setProperty('--b', b);
+			svg.innerHTML = bfMarkup();
+		}
+		document.querySelectorAll('[data-bf]').forEach(function (s) { var c = s.dataset.bf.split(','); paint(s, c[0], c[1]); });
+
+		/* ---------- little flower badges on the cards ---------- */
+		document.querySelectorAll('[data-flower]').forEach(function (s) {
+			var c = s.dataset.flower.split(','), petals = '';
+			for (var i = 0; i < 6; i++) petals += '<ellipse cx="0" cy="-19" rx="11" ry="15" fill="' + (i % 2 ? c[1] : c[0]) + '" transform="rotate(' + (i * 60) + ')"/>';
+			s.innerHTML = petals + '<circle r="17" fill="' + c[0] + '"/>' + s.innerHTML;
+		});
+
+		/* ---------- meadow of flowers along the bottom of the hero ---------- */
+		var PALETTE = [['#d41367', '#ff9cc6'], ['#f7a81b', '#ffd98a'], ['#17458f', '#9fb9ea'], ['#ff7aa8', '#ffd1e3'], ['#ffffff', '#ffe3ef']];
+		function buildMeadow() {
+			var svg = document.getElementById('meadow');
+			var W = svg.clientWidth || 1200, H = svg.clientHeight || 200;
+			svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+			var html = '<path d="M0 ' + (H - 30) + ' Q ' + W * 0.25 + ' ' + (H - 60) + ' ' + W * 0.5 + ' ' + (H - 34) + ' T ' + W + ' ' + (H - 40) + ' V' + H + ' H0 Z" fill="#cdeccd"/>' +
+				'<path d="M0 ' + (H - 14) + ' Q ' + W * 0.3 + ' ' + (H - 36) + ' ' + W * 0.6 + ' ' + (H - 16) + ' T ' + W + ' ' + (H - 22) + ' V' + H + ' H0 Z" fill="#a9dcae"/>';
+			var n = Math.max(10, Math.floor(W / 46));
+			for (var i = 0; i < n; i++) {
+				var x = (i + 0.5) * W / n + (Math.sin(i * 7.3) * 14);
+				var h = 50 + ((i * 37) % 70);
+				var top = H - 20 - h, col = PALETTE[i % PALETTE.length], r = 9 + (i % 3) * 3;
+				var g = '<g class="sway" style="--sd:' + (3 + (i % 4) * 0.7) + 's; --sdel:-' + ((i * 0.6) % 3).toFixed(1) + 's">';
+				g += '<path d="M' + x + ' ' + (H - 16) + ' Q ' + (x + 6) + ' ' + (top + h / 2) + ' ' + x + ' ' + top + '" stroke="#5aa66a" stroke-width="3" fill="none"/>';
+				g += '<ellipse cx="' + (x + 7) + '" cy="' + (top + h * 0.6) + '" rx="8" ry="4" fill="#6dbb7c" transform="rotate(-30 ' + (x + 7) + ' ' + (top + h * 0.6) + ')"/>';
+				for (var k = 0; k < 5; k++) g += '<ellipse cx="' + x + '" cy="' + (top - r * 0.9) + '" rx="' + (r * 0.62) + '" ry="' + (r * 0.95) + '" fill="' + col[k % 2] + '" transform="rotate(' + (k * 72) + ' ' + x + ' ' + top + ')"/>';
+				g += '<circle cx="' + x + '" cy="' + top + '" r="' + (r * 0.5) + '" fill="#ffd34d"/></g>';
+				html += g;
+			}
+			svg.innerHTML = html;
+		}
+		buildMeadow();
+
+		/* =========================================================
+		   FLYING BUTTERFLIES
+		   ========================================================= */
+		var sky = document.getElementById('sky');
+		var COLORS = [['#d41367', '#ff9cc6'], ['#f7a81b', '#ffd98a'], ['#17458f', '#7fa6e8'], ['#ff7aa8', '#ffd1e3'], ['#a30e50', '#f7a81b'], ['#7a5af8', '#c7b8ff']];
+		var flock = [];
+		function addButterfly(x, y, burst) {
+			if (flock.length >= 14) { var old = flock.shift(); old.el.style.opacity = 0; setTimeout(function () { old.el.remove(); }, 600); }
+			var el = document.createElementNS(NS, 'svg');
+			el.setAttribute('class', 'fly');
+			var c = COLORS[Math.floor(Math.random() * COLORS.length)];
+			paint(el, c[0], c[1]);
+			el.classList.add('fly');
+			sky.appendChild(el);
+			var b = { left: x < window.innerWidth / 2, el: el, x: x, y: y, vx: (Math.random() - 0.5) * 2, vy: burst ? -3 - Math.random() * 2 : 0, tx: 0, ty: 0, t: 0, s: 0.8 + Math.random() * 0.5, rest: 0 };
+			pickTarget(b);
+			flock.push(b);
+		}
+		function pickTarget(b) {
+			var W = window.innerWidth, H = window.innerHeight;
+			// stay in the side margins so they don't sit on top of the text
+			var gutter = Math.max(50, (W - 1160) / 2 + 10);
+			var side = Math.random();
+			if (heroInView && side < 0.35) { b.tx = Math.random() * W; b.ty = 60 + Math.random() * (H * 0.6); return; }
+			b.tx = b.left ? Math.random() * gutter : W - Math.random() * gutter;
+			b.ty = 40 + Math.random() * (H - 80);
+		}
+		var heroInView = true;
+		var W0 = window.innerWidth, H0 = window.innerHeight;
+		var start = W0 < 600 ? 3 : 6;
+		for (var i = 0; i < start; i++) addButterfly(Math.random() * W0, Math.random() * H0, false);
+
+		var last = performance.now();
+		function step(now) {
+			var dt = Math.min(50, now - last) / 16.7;
+			last = now;
+			if (flying && !document.hidden) {
+				flock.forEach(function (b) {
+					b.t += dt;
+					if (b.rest > 0) { b.rest -= dt; b.el.classList.add('rest'); }
+					else {
+						b.el.classList.remove('rest');
+						var dx = b.tx - b.x, dy = b.ty - b.y, d = Math.hypot(dx, dy);
+						if (d < 30) { pickTarget(b); if (Math.random() < 0.25) b.rest = 60 + Math.random() * 90; }
+						b.vx += (dx / (d || 1)) * 0.08 * dt + Math.sin(b.t * 0.21) * 0.06;
+						b.vy += (dy / (d || 1)) * 0.08 * dt + Math.cos(b.t * 0.17) * 0.06;
+						var sp = Math.hypot(b.vx, b.vy), max = 2.2 * b.s;
+						if (sp > max) { b.vx *= max / sp; b.vy *= max / sp; }
+						b.x += b.vx * dt;
+						b.y += b.vy * dt + Math.sin(b.t * 0.5) * 0.6;
+					}
+					var ang = Math.atan2(b.vy, b.vx) * 180 / Math.PI + 90;
+					b.el.style.transform = 'translate(' + (b.x - 17).toFixed(1) + 'px,' + (b.y - 15).toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg) scale(' + b.s.toFixed(2) + ')';
+				});
+			}
+			requestAnimationFrame(step);
+		}
+		if (!reduce) requestAnimationFrame(step);
+		else sky.style.display = 'none';
+		// on phones there are no margins, so the flying ones only stay up in the hero
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (es) {
+				heroInView = es[0].isIntersecting;
+				sky.style.opacity = (!heroInView && window.innerWidth < 900) ? '0' : '1';
+			}, { threshold: 0.05 }).observe(document.getElementById('hero'));
+		}
+
+		// click anywhere in the hero to release one
+		document.getElementById('hero').addEventListener('click', function (e) {
+			if (e.target.closest('a, button')) return;
+			if (reduce) return;
+			if (!flying) toggleFlight();
+			addButterfly(e.clientX, e.clientY, true);
+		});
+
+		// pause / play
+		var fbtn = document.getElementById('flutterBtn'), flabel = document.getElementById('flutterLabel'), ficon = document.getElementById('flutterIcon');
+		function toggleFlight() {
+			flying = !flying;
+			document.documentElement.classList.toggle('still', !flying);
+			fbtn.setAttribute('aria-pressed', !flying);
+			flabel.textContent = flying ? 'Pause butterflies' : 'Play butterflies';
+			ficon.innerHTML = flying ? '<rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/>' : '<path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/>';
+		}
+		fbtn.addEventListener('click', toggleFlight);
+		if (reduce) fbtn.style.display = 'none';
+
+		/* =========================================================
+		   FLIGHT PATH THROUGH THE CHAPTERS
+		   ========================================================= */
+		var journey = document.getElementById('journey'), pathSvg = document.getElementById('pathSvg');
+		var trail = document.getElementById('trail'), trailOn = document.getElementById('trailOn'), guide = document.getElementById('guide');
+		var plen = 0;
+		function narrow() { return window.matchMedia('(max-width: 900px)').matches; }
+		function buildPath() {
+			var H = journey.offsetHeight, w = pathSvg.clientWidth;
+			pathSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + H);
+			var cx = w / 2, amp = narrow() ? w * 0.3 : w * 0.42, seg = 6, d = 'M' + cx + ' 0';
+			for (var i = 1; i <= seg; i++) {
+				var y = H * i / seg, x = cx + (i % 2 ? amp : -amp) * (i === seg ? 0 : 1);
+				var py = H * (i - 0.5) / seg;
+				d += ' Q ' + (cx + (i % 2 ? amp : -amp) * 1.2) + ' ' + py + ' ' + x + ' ' + y;
+			}
+			trail.setAttribute('d', d);
+			trailOn.setAttribute('d', d);
+			plen = trail.getTotalLength();
+			trailOn.style.strokeDasharray = '2 12';
+			trailOn.style.clipPath = '';
+			follow();
+		}
+		function follow() {
+			if (!plen) return;
+			var r = journey.getBoundingClientRect(), vh = window.innerHeight;
+			var p = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
+			var L = p * plen, pt = trail.getPointAtLength(L), ahead = trail.getPointAtLength(Math.min(plen, L + 2));
+			var svgR = pathSvg.getBoundingClientRect(), jr = journey.getBoundingClientRect();
+			var sx = svgR.width / (pathSvg.viewBox.baseVal.width || 1), sy = svgR.height / (pathSvg.viewBox.baseVal.height || 1);
+			var x = svgR.left - jr.left + pt.x * sx, y = svgR.top - jr.top + pt.y * sy;
+			var ang = Math.atan2((ahead.y - pt.y) * sy, (ahead.x - pt.x) * sx) * 180 / Math.PI + 90;
+			guide.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (p > 0.995 ? 0 : ang) + 'deg)';
+			// the travelled part of the trail turns cranberry
+			trailOn.style.clipPath = 'inset(0 0 ' + Math.max(0, (1 - pt.y / (pathSvg.viewBox.baseVal.height || 1)) * 100) + '% 0)';
+		}
+		window.addEventListener('scroll', follow, { passive: true });
+		var rt, lastW = window.innerWidth;
+		window.addEventListener('resize', function () {
+			clearTimeout(rt);
+			rt = setTimeout(function () {
+				if (window.innerWidth !== lastW) { lastW = window.innerWidth; buildMeadow(); }
+				buildPath();
+			}, 150);
+		});
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPath);
+		buildPath();
+
+		/* ---------- cards fade in, counter counts up ---------- */
+		function onView(el, th, cb) {
+			if (!('IntersectionObserver' in window)) { cb(); return; }
+			var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); cb(); } }); }, { threshold: th });
+			io.observe(el);
+		}
+		document.querySelectorAll('.card').forEach(function (c) { onView(c, 0.25, function () { c.classList.add('on'); }); });
+		var counter = document.getElementById('counter');
+		onView(counter, 0.6, function () {
+			if (reduce) return;
+			var to = parseInt(counter.dataset.to, 10), t0 = performance.now(), D = 1600;
+			(function tick(now) {
+				var p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+				counter.textContent = Math.round(to * e) + 'K+';
+				if (p < 1) requestAnimationFrame(tick);
+			})(t0);
+		});
+	})();
+	</script>
+
 </body>
 </html>
