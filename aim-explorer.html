@@ -4,404 +4,506 @@
 	<title>AIM Explorer | Anya Sinha</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
-	<script>document.documentElement.classList.add('js');</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
 	<style>
 		/* =========================================================
-		   BASE
+		   AIM EXPLORER — mission page
+		   All pictures live in:  images/explorer/
+		   (plus the weekly posters, which are already in images/)
 		   ========================================================= */
+
 		:root {
-			--ink: #121212;
-			--muted: #5a5a66;
-			--line: rgba(18, 18, 18, 0.09);
-			--glass: rgba(255, 255, 255, 0.62);
-			--ig-yellow: #f9ce34;
-			--ig-pink: #ee2a7b;
-			--ig-purple: #6228d7;
-			--ig-blue: #0095f6;
-			--ig-gradient: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 50%, #6228d7 100%);
+			--space-0: #0b0823;
+			--space-1: #150f3d;
+			--space-2: #241a62;
+			--sky: #a3bde4;          /* the mascot's watercolour sky */
+			--sky-d: #7f97d0;
+			--visor: #1e0f3a;
+			/* logo colours, sampled from the club logo */
+			--cyan: #09cbeb;
+			--yellow: #ffd915;
+			--purple: #4f239d;
+			--magenta: #d22dc6;
+			--pink: #ff7ab8;
+			--text: #f4f1ff;
+			--muted: #bdb6e6;
+			--line: rgba(255, 255, 255, .14);
+			--display: 'Unbounded', 'Trebuchet MS', sans-serif;
+			--body: 'Figtree', system-ui, sans-serif;
+
+			/* sticker sheet: images/explorer/EXPLORER_Instagram_Format.png */
+			--sheet: url("images/explorer/EXPLORER_Instagram_Format.png");
 		}
 
+		*, *::before, *::after { box-sizing: border-box; }
 		html { scroll-behavior: smooth; }
-
 		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
-			min-height: 100vh;
-		}
-
-		body, .page-wrap, .page-wrap *, .lightbox * { font-family: 'Inter', sans-serif; }
-
-		.page-wrap {
-			max-width: 900px;
-			margin: 0 auto;
-			padding: 64px 28px 120px;
-			color: var(--ink);
-		}
-		.page-wrap p { color: var(--ink); line-height: 1.75; margin: 0 0 1em; }
-		.page-wrap b, .page-wrap strong { color: inherit; }
-		.page-wrap h1, .page-wrap h2 {
-			font-family: 'Cormorant Garamond', serif;
-			font-weight: 700;
-			color: var(--ink);
-			text-transform: none;
-			letter-spacing: -0.01em;
-			line-height: 1.05;
 			margin: 0;
+			color: var(--text);
+			font-family: var(--body);
+			font-size: 1.04rem;
+			line-height: 1.65;
+			overflow-x: clip;
+			background: linear-gradient(180deg,
+				var(--space-0) 0%,
+				var(--space-1) 26%,
+				var(--space-2) 60%,
+				#3a2f86 78%,
+				#6c7fc4 90%,
+				var(--sky) 100%);
+		}
+		img { max-width: 100%; }
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 6px; }
+
+		.sr {
+			position: absolute !important; width: 1px; height: 1px;
+			overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 		}
 
-		/* Neutralise template button/link styles so our components look right */
-		:where(body) button {
-			appearance: none; -webkit-appearance: none;
-			background: none; border: 0; box-shadow: none;
-			height: auto; line-height: 1; padding: 0; margin: 0;
-			letter-spacing: 0; text-transform: none; white-space: normal;
-			font: inherit; color: inherit; cursor: pointer; border-radius: 0;
-		}
-		:where(body) button:hover, :where(body) button:active, :where(body) button:focus { box-shadow: none; }
-		:where(.page-wrap) a { border-bottom: 0; text-decoration: none; }
+		/* starfield sits behind everything */
+		#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+		main, header, footer { position: relative; z-index: 1; }
 
-		.eyebrow {
-			display: inline-block;
-			font-size: 0.72rem;
-			font-weight: 700;
-			letter-spacing: 0.16em;
-			text-transform: uppercase;
+		.wrap { width: min(1200px, 100% - 2.5rem); margin: 0 auto; }
+
+		h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+
+		/* =========================================================
+		   STICKERS — every mascot picture is cut from the one sticker sheet
+		   ========================================================= */
+		.stk {
+			display: block;
+			aspect-ratio: 1;
+			border-radius: 50%;
+			background-image: var(--sheet);
+			background-size: 476.35% auto;
+			background-repeat: no-repeat;
+			clip-path: circle(48.4% at 50% 50%);
+		}
+		/* positions on the sheet (column % row) */
+		.s-scholar  { background-position:  6.418%  4.108%; }
+		.s-devil    { background-position: 35.503%  4.108%; }
+		.s-emo      { background-position: 64.452%  4.108%; }
+		.s-angel    { background-position: 93.402%  4.108%; }
+		.s-teary    { background-position:  6.418% 22.447%; }
+		.s-ghost    { background-position: 35.503% 22.447%; }
+		.s-classic  { background-position: 64.452% 22.447%; }
+		.s-love     { background-position: 93.402% 22.447%; }
+		.s-princess { background-position:  6.418% 40.816%; }
+		.s-ohno     { background-position: 35.503% 40.816%; }
+
+		/* if the sticker sheet hasn't been uploaded yet */
+		.no-sheet .stk {
+			background: radial-gradient(circle at 40% 35%, #c3d3f0, var(--sky-d));
+			clip-path: none;
+			box-shadow: inset 0 0 0 3px rgba(255,255,255,.5);
+		}
+
+		/* =========================================================
+		   BUTTONS / PILLS
+		   ========================================================= */
+		.pill {
+			display: inline-flex; align-items: center; gap: .45em;
+			padding: .55em 1.05em;
+			border-radius: 999px;
+			border: 1px solid var(--line);
+			background: rgba(255,255,255,.07);
+			font-weight: 600; font-size: .88rem;
+			text-decoration: none;
+			-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+			transition: background .2s ease, transform .2s ease;
+		}
+		.pill:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+
+		.btn {
+			display: inline-flex; align-items: center; gap: .6em;
+			padding: .95em 1.5em;
+			border-radius: 999px;
+			border: 0;
+			background: var(--yellow);
+			color: var(--visor);
+			font-family: var(--display);
+			font-weight: 700; font-size: .86rem;
+			text-decoration: none;
+			cursor: pointer;
+			box-shadow: 0 0 0 4px rgba(255, 217, 21, .18), 0 14px 30px -12px rgba(255, 217, 21, .55);
+			transition: transform .2s ease, box-shadow .2s ease;
+		}
+		.btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(255, 217, 21, .22), 0 18px 34px -12px rgba(255, 217, 21, .6); }
+		.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+		.btn.ghost:hover { background: rgba(255,255,255,.08); }
+		.btn svg { width: 1.2em; height: 1.2em; }
+
+		.motion-toggle {
+			position: fixed; left: 1rem; bottom: 1rem; z-index: 50;
+			padding: .55em 1em;
+			border-radius: 999px;
+			border: 1px solid var(--line);
+			background: rgba(11, 8, 35, .72);
+			-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+			font-size: .78rem; font-weight: 600;
+			cursor: pointer;
+			display: inline-flex; align-items: center; gap: .5em;
+		}
+		.motion-toggle .mt-ico { font-size: .7em; letter-spacing: -.1em; }
+
+		/* =========================================================
+		   HERO — the club logo with the crew in orbit
+		   ========================================================= */
+		.hero { min-height: 100vh; padding: 1.4rem 0 3rem; }
+		.toplinks { display: flex; gap: .7rem; flex-wrap: wrap; }
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			grid-template-areas: "copy orbit" "intro orbit";
+			align-items: center;
+			column-gap: 2.5rem;
+			padding-top: clamp(2rem, 6vh, 4rem);
+		}
+		.hero-copy { grid-area: copy; align-self: end; }
+		.hero-intro { grid-area: intro; align-self: start; }
+		.orbit-wrap { grid-area: orbit; }
+
+		.kicker {
+			display: inline-flex; align-items: center; gap: .55em;
+			margin: 0 0 1.1rem;
+			font-weight: 600; font-size: .92rem;
 			color: var(--muted);
-			margin-bottom: 14px;
 		}
+		.kicker::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
 
-		/* =========================================================
-		   TOP LINKS
-		   ========================================================= */
-		.top-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
-		.page-wrap a.back-link {
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			padding: 9px 16px;
-			border-radius: 999px;
-			background: var(--glass);
-			border: 1px solid var(--line);
-			font-weight: 600;
-			font-size: 0.86rem;
-			color: var(--ink);
-			-webkit-backdrop-filter: blur(10px);
-			backdrop-filter: blur(10px);
-			transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+		.hero h1 { font-size: clamp(2.7rem, 7.2vw, 5.7rem); font-weight: 800; line-height: .98; }
+		.hero h1 .l1 { display: block; color: var(--yellow); }
+		.hero h1 .l2 { display: block; white-space: nowrap; }
+		.hero h1 .o {                     /* the mascot is the "o" */
+			display: inline-block;
+			width: .74em; height: .74em;
+			margin: 0 .02em;
+			vertical-align: -.04em;
+			animation: bob 4s ease-in-out infinite;
 		}
-		.page-wrap a.back-link:hover {
-			color: var(--ink);
-			background: #fff;
-			transform: translateY(-1px);
-			box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.25);
-		}
+		.no-sheet .hero h1 .o { border: .1em solid currentColor; background: none; box-shadow: none; }
+		@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-.08em) rotate(6deg); } }
 
-		/* =========================================================
-		   HERO
-		   ========================================================= */
-		.hero { max-width: 700px; margin-bottom: 88px; }
-		.page-wrap .hero h1 { font-size: clamp(3rem, 8vw, 4.6rem); margin-bottom: 22px; }
-		.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+		.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0 0; }
 		.chip {
-			display: inline-flex;
-			align-items: center;
-			gap: 7px;
-			padding: 7px 14px;
+			padding: .45em .95em;
 			border-radius: 999px;
-			font-size: 0.82rem;
-			font-weight: 600;
+			font-size: .86rem; font-weight: 600;
 			border: 1px solid var(--line);
-			background: var(--glass);
-			color: var(--ink);
+			background: rgba(255,255,255,.06);
 		}
-		.chip.solid { background: var(--ink); color: #fff; border-color: var(--ink); }
-		.chip svg { width: 14px; height: 14px; }
-		.page-wrap .page-intro { font-size: 1.14rem; line-height: 1.8; color: #2a2a33; margin: 0; }
+		.chip.lead { background: var(--yellow); color: var(--visor); border-color: var(--yellow); }
+
+		.hero-intro p { margin: 1.6rem 0 1.8rem; max-width: 36em; color: #ded9f7; font-size: 1.08rem; }
+		.hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+		/* orbit system */
+		.orbit {
+			--os: min(560px, 46vw);
+			position: relative;
+			width: var(--os); height: var(--os);
+			margin: 0 auto;
+		}
+		.orbit svg.rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+		.orbit .rings ellipse { fill: none; stroke: rgba(190, 200, 255, .28); stroke-width: 1.2; stroke-dasharray: 3 7; }
+		.core {
+			position: absolute;
+			left: 50%; top: 50%;
+			width: 38%; height: 38%;
+			transform: translate(-50%, -50%);
+			border-radius: 50%;
+			background: #fff;
+			overflow: hidden;
+			z-index: 5;
+			box-shadow:
+				0 0 0 6px rgba(255,255,255,.12),
+				0 0 40px 6px rgba(9, 203, 235, .35),
+				0 0 90px 20px rgba(210, 45, 198, .25);
+		}
+		.core img, .face img.lg { position: absolute; max-width: none; height: auto; display: block; }
+		.core .ph, .face .ph {
+			position: absolute; inset: 0;
+			display: none; align-items: center; justify-content: center; text-align: center;
+			padding: 14%;
+			font-size: .72rem; font-weight: 600; color: #6b6491; line-height: 1.3;
+		}
+		.core.missing .ph, .face.missing .ph { display: flex; }
+
+		.sat {
+			position: absolute; left: 0; top: 0;
+			width: 15%;
+			padding: 0; border: 0; background: none;
+			cursor: pointer;
+			will-change: transform;
+			filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35));
+		}
+		.sat.small { width: 12.5%; }
+		.sat .tag {
+			position: absolute; left: 50%; top: 100%;
+			transform: translate(-50%, 4px);
+			white-space: nowrap;
+			padding: .2em .6em;
+			border-radius: 999px;
+			background: var(--yellow); color: var(--visor);
+			font-family: var(--display); font-size: .62rem; font-weight: 700;
+			opacity: 0; pointer-events: none;
+			transition: opacity .15s ease;
+		}
+		.sat:hover .tag, .sat:focus-visible .tag { opacity: 1; }
+		.orbit-hint { text-align: center; color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
+
+		/* =========================================================
+		   TRAJECTORY — designer to president
+		   ========================================================= */
+		.trajectory { padding: 2rem 0 7rem; }
+		.traj-box { position: relative; width: min(980px, 100%); margin: 0 auto; aspect-ratio: 1000 / 250; }
+		.traj-box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+		.traj-path { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2.5; stroke-dasharray: 2 12; stroke-linecap: round; }
+		.traj-done { fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; }
+		.traj-rider { position: absolute; width: 9%; left: 0; top: 0; transform: translate(-50%, -50%); filter: drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+		.traj-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(980px, 100%); margin: .4rem auto 0; }
+		.traj-labels div:last-child { text-align: right; }
+		.traj-labels small { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; }
+		.traj-labels b { display: block; font-family: var(--display); font-size: clamp(1.05rem, 2.6vw, 1.6rem); margin: .2rem 0 .3rem; }
+		.traj-labels span { color: #d8d2f5; font-size: .95rem; }
 
 		/* =========================================================
 		   SECTION HEADS
 		   ========================================================= */
-		.section { margin-bottom: 110px; scroll-margin-top: 30px; }
-		.section-head { max-width: 620px; margin-bottom: 36px; }
-		.page-wrap .section-head h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); margin-bottom: 12px; }
-		.page-wrap .section-head p { color: var(--muted); margin: 0; }
+		.sec { padding: 6rem 0; scroll-margin-top: 1rem; overflow-x: clip; }
+		.sec-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+		.sec-head .stk { width: clamp(52px, 7vw, 74px); flex-shrink: 0; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+		.sec h2 { font-size: clamp(2rem, 5.4vw, 3.8rem); font-weight: 800; }
+		.sec-lead { max-width: 40em; color: #d8d2f5; margin: 0 0 3rem; font-size: 1.08rem; }
 
 		/* =========================================================
-		   INSTAGRAM SHOWCASE
+		   REBRAND · seasonal logo stage
 		   ========================================================= */
-		.ig-showcase {
-			display: grid;
-			grid-template-columns: auto 1fr;
-			gap: 64px;
-			align-items: center;
-		}
-
-		.phone-stage { position: relative; display: flex; justify-content: center; padding: 20px 10px; }
-		.phone-glow {
-			position: absolute;
-			inset: 8% -6%;
-			background:
-				radial-gradient(circle at 25% 30%, rgba(238, 42, 123, 0.35), transparent 55%),
-				radial-gradient(circle at 75% 65%, rgba(98, 40, 215, 0.32), transparent 55%),
-				radial-gradient(circle at 50% 95%, rgba(249, 206, 52, 0.30), transparent 50%);
-			filter: blur(40px);
-			z-index: 0;
-		}
-		.phone-float { position: relative; z-index: 1; animation: float 7s ease-in-out infinite; }
-		@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-		.phone {
+		.season-stage {
 			position: relative;
-			width: 310px;
-			height: 640px;
-			border-radius: 54px;
-			padding: 11px;
-			background: linear-gradient(150deg, #3b3b41 0%, #121214 38%, #2b2b30 100%);
-			box-shadow:
-				inset 0 0 0 1.5px #5a5a62,
-				inset 0 0 0 7px #0b0b0c,
-				0 45px 80px -25px rgba(98, 40, 215, 0.45),
-				0 25px 45px -25px rgba(238, 42, 123, 0.40);
-		}
-		.phone::before, .phone::after {
-			content: '';
-			position: absolute;
-			background: #2c2c31;
-			border-radius: 3px;
-		}
-		.phone::before { right: -3px; top: 150px; width: 4px; height: 74px; }
-		.phone::after { left: -3px; top: 120px; width: 4px; height: 110px; box-shadow: none; }
-
-		.phone-island {
-			position: absolute;
-			top: 21px; left: 50%;
-			transform: translateX(-50%);
-			width: 92px; height: 27px;
-			background: #000;
-			border-radius: 20px;
-			z-index: 10;
-		}
-
-		.phone-screen {
-			width: 100%;
-			height: 100%;
-			background: #fff;
-			border-radius: 43px;
-			overflow: hidden;
-			display: flex;
-			flex-direction: column;
-			color: #000;
-		}
-
-		/* status bar */
-		.ig-status {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			padding: 15px 26px 0 30px;
-			height: 44px;
-			flex-shrink: 0;
-			font-size: 14px;
-			font-weight: 600;
-		}
-		.ig-status .icons { display: flex; gap: 5px; align-items: center; }
-		.ig-status svg { height: 11px; width: auto; }
-
-		/* app header */
-		.ig-topbar {
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			padding: 6px 14px 8px;
-			flex-shrink: 0;
-		}
-		.ig-topbar .uname { flex: 1; font-weight: 700; font-size: 16px; letter-spacing: -0.2px; }
-		.ig-topbar svg { width: 22px; height: 22px; flex-shrink: 0; }
-
-		.ig-scroll {
-			flex: 1;
-			overflow-y: auto;
-			overflow-x: hidden;
-			scrollbar-width: none;
-			-webkit-overflow-scrolling: touch;
-		}
-		.ig-scroll::-webkit-scrollbar { display: none; }
-
-		.ig-profile-header { display: flex; align-items: center; gap: 16px; padding: 6px 16px 12px; }
-		.ig-avatar {
-			width: 82px; height: 82px;
-			border-radius: 50%;
-			padding: 3px;
-			background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34);
-			flex-shrink: 0;
-		}
-		.ig-avatar-inner {
-			width: 100%; height: 100%;
-			border-radius: 50%;
-			border: 3px solid #fff;
-			display: flex; align-items: center; justify-content: center;
-			overflow: hidden;
-			font-family: 'Cormorant Garamond', serif !important;
-			font-size: 28px;
-			font-weight: 700;
-			color: #1d1d1f;
-			background: linear-gradient(135deg, #f6e7ff, #eaf5ff 60%, #fff7e7);
-		}
-		.ig-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
-
-		.ig-stats { flex: 1; display: flex; justify-content: space-around; }
-		.ig-stat { text-align: center; }
-		.ig-stat b { display: block; font-size: 16px; font-weight: 700; color: #000; }
-		.ig-stat span { font-size: 12.5px; color: #262626; }
-
-		.ig-bio { padding: 0 16px 12px; font-size: 13px; line-height: 1.4; }
-		.ig-bio .name { display: block; font-weight: 700; }
-		.ig-bio .category { display: block; color: #737373; }
-		.ig-bio .tagline { display: block; }
-		.ig-bio .link { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #00376b; }
-		.ig-bio .link svg { width: 13px; height: 13px; }
-
-		.ig-actions {
 			display: grid;
-			grid-template-columns: 1fr 1fr 32px;
-			gap: 6px;
-			padding: 0 16px 14px;
-		}
-		.ig-btn {
-			height: 32px;
-			border-radius: 8px;
-			display: flex; align-items: center; justify-content: center;
-			font-size: 13.5px;
-			font-weight: 600;
-			background: #efefef;
-			color: #000;
-		}
-		.ig-btn.primary { background: var(--ig-blue); color: #fff; }
-		.ig-btn svg { width: 16px; height: 16px; }
-
-		.ig-highlights { display: flex; gap: 14px; padding: 2px 16px 16px; overflow: hidden; }
-		.ig-hl { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
-		.ig-hl-ring { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid #dbdbdb; padding: 3px; }
-		.ig-hl-inner {
-			width: 100%; height: 100%;
-			border-radius: 50%;
-			display: flex; align-items: center; justify-content: center;
-			font-size: 22px;
-			background: linear-gradient(135deg, #fdf0ff, #eef6ff);
-		}
-		.ig-hl span { font-size: 11.5px; color: #000; }
-
-		.ig-tabs { display: flex; border-top: 1px solid #efefef; }
-		.ig-tab {
-			flex: 1;
-			display: flex; justify-content: center;
-			padding: 10px 0 9px;
-			color: #a8a8a8;
-			border-bottom: 1.5px solid transparent;
-		}
-		.ig-tab.active { color: #000; border-bottom-color: #000; }
-		.ig-tab svg { width: 22px; height: 22px; }
-
-		.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-		.ig-post {
-			position: relative;
-			aspect-ratio: 3 / 4;
-			overflow: hidden;
-			display: flex; align-items: center; justify-content: center;
-			padding: 6px;
-			text-align: center;
-			font-size: 11px;
-			font-weight: 700;
-			line-height: 1.25;
-			color: #fff;
-			text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-		}
-		.ig-post img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-		.ig-post:nth-child(9n+1) { background: linear-gradient(135deg, #ee2a7b, #6228d7); }
-		.ig-post:nth-child(9n+2) { background: linear-gradient(135deg, #f9ce34, #ee2a7b); }
-		.ig-post:nth-child(9n+3) { background: linear-gradient(135deg, #6228d7, #4d9fec); }
-		.ig-post:nth-child(9n+4) { background: linear-gradient(135deg, #4d9fec, #43d5c7); }
-		.ig-post:nth-child(9n+5) { background: linear-gradient(135deg, #f9ce34, #43d5c7); }
-		.ig-post:nth-child(9n+6) { background: linear-gradient(135deg, #ee2a7b, #f9ce34); }
-		.ig-post:nth-child(9n+7) { background: linear-gradient(135deg, #6228d7, #ee2a7b); }
-		.ig-post:nth-child(9n+8) { background: linear-gradient(135deg, #43d5c7, #6228d7); }
-		.ig-post:nth-child(9n+9) { background: linear-gradient(135deg, #4d9fec, #f9ce34); }
-		.ig-post .pin {
-			position: absolute; top: 6px; right: 6px;
-			width: 14px; height: 14px;
-			color: #fff;
-			filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
-			z-index: 2;
-		}
-
-		.ig-bottomnav {
-			flex-shrink: 0;
-			border-top: 1px solid #efefef;
-			background: #fff;
-			padding: 9px 22px 6px;
-		}
-		.ig-bottomnav .row { display: flex; justify-content: space-between; align-items: center; }
-		.ig-bottomnav svg { width: 23px; height: 23px; }
-		.ig-bottomnav .me {
-			width: 24px; height: 24px; border-radius: 50%;
-			border: 1.5px solid #000;
-			background: linear-gradient(135deg, #f6e7ff, #eaf5ff);
-		}
-		.home-indicator { width: 112px; height: 5px; border-radius: 3px; background: #000; margin: 10px auto 2px; }
-
-		/* copy beside the phone */
-		.page-wrap .ig-copy h2 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: 14px; word-break: break-word; }
-		.ig-handle {
-			background: var(--ig-gradient);
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-		.page-wrap .ig-copy p { color: var(--muted); }
-		.ig-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
-		.ig-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-
-		.page-wrap a.open-ig-btn {
-			display: inline-flex;
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 			align-items: center;
-			gap: 10px;
-			padding: 14px 26px;
-			border-radius: 999px;
-			background: linear-gradient(90deg, #f9ce34, #ee2a7b 45%, #6228d7);
-			background-size: 160% 100%;
-			background-position: 0% 0;
-			color: #fff;
-			font-weight: 700;
-			box-shadow: 0 12px 26px -10px rgba(140, 60, 180, 0.6);
-			transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.5s ease;
+			gap: 3rem;
+			padding: clamp(2rem, 5vw, 4rem);
+			border-radius: 36px;
+			overflow: hidden;
+			isolation: isolate;
+			background: rgba(8, 5, 28, .55);
+			box-shadow: inset 0 0 0 1px var(--line);
 		}
-		.page-wrap a.open-ig-btn:hover {
-			color: #fff;
-			transform: translateY(-2px);
-			background-position: 100% 0;
-			box-shadow: 0 16px 30px -10px rgba(140, 60, 180, 0.7);
-		}
-		.open-ig-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+		.season-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+		.blob { position: absolute; border-radius: 50%; filter: blur(60px); z-index: -2; transition: background-color 1s ease, transform 1.2s ease; }
+		.blob.b1 { width: 55%; aspect-ratio: 1; left: -6%; top: -10%; background-color: rgba(9, 203, 235, .38); }
+		.blob.b2 { width: 45%; aspect-ratio: 1; left: 22%; bottom: -25%; background-color: rgba(210, 45, 198, .34); }
+		.blob.b3 { width: 40%; aspect-ratio: 1; right: -8%; top: 10%; background-color: rgba(255, 217, 21, .22); }
+		.season-stage[data-season="halloween"] .b1 { background-color: rgba(255, 128, 30, .55); transform: scale(1.1); }
+		.season-stage[data-season="halloween"] .b2 { background-color: rgba(120, 60, 200, .45); }
+		.season-stage[data-season="halloween"] .b3 { background-color: rgba(110, 215, 90, .28); }
+		.season-stage[data-season="christmas"] .b1 { background-color: rgba(225, 40, 50, .45); }
+		.season-stage[data-season="christmas"] .b2 { background-color: rgba(20, 165, 80, .42); }
+		.season-stage[data-season="christmas"] .b3 { background-color: rgba(130, 180, 240, .3); }
 
-		.page-wrap a.text-link {
-			font-weight: 600;
-			color: var(--ink);
-			border-bottom: 1.5px solid currentColor;
-			padding-bottom: 2px;
+		.patch {
+			--ring: var(--purple);
+			--ringText: var(--yellow);
+			position: relative;
+			width: min(400px, 74vw);
+			aspect-ratio: 1;
+			margin: 0 auto;
 		}
-		.page-wrap a.text-link:hover { color: var(--ig-purple); }
+		.season-stage[data-season="halloween"] .patch { --ring: #ff7a1a; --ringText: #1b0d24; }
+		.season-stage[data-season="christmas"] .patch { --ring: #d6262f; --ringText: #fff; }
+		.patch .ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 40s linear infinite; }
+		.patch .ring circle.band { fill: var(--ring); transition: fill .6s ease; }
+		.patch .ring circle.stitch { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1; stroke-dasharray: 3 3; }
+		.patch .ring text { font-family: var(--display); font-weight: 700; font-size: 13px; fill: var(--ringText); transition: fill .6s ease; }
+		@keyframes spin { to { transform: rotate(360deg); } }
+		.face {
+			position: absolute; inset: 15%;
+			border-radius: 50%;
+			background: #fff;
+			overflow: hidden;
+			box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(0,0,0,.08), 0 20px 50px -10px rgba(0,0,0,.5);
+		}
+		.face::after {      /* stitching */
+			content: ""; position: absolute; inset: 4%;
+			border-radius: 50%;
+			border: 2px dashed rgba(79, 35, 157, .22);
+			pointer-events: none;
+		}
+		.face img.lg { opacity: 0; transition: opacity .01s; }
+		.face img.lg.on { opacity: 1; }
+
+		.season-panel h3 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .8rem; }
+		.season-panel p { color: #ddd8f6; margin: 0 0 1.6rem; }
+		.seasons { display: flex; gap: 1rem; flex-wrap: wrap; }
+		.season-btn {
+			display: flex; flex-direction: column; align-items: center; gap: .55rem;
+			padding: 0; border: 0; background: none; cursor: pointer;
+			font-weight: 600; font-size: .9rem;
+		}
+		.season-btn .mini {
+			position: relative;
+			width: 88px; height: 88px;
+			border-radius: 50%;
+			background: #fff;
+			overflow: hidden;
+			box-shadow: 0 0 0 3px rgba(255,255,255,.18);
+			transition: transform .2s ease, box-shadow .2s ease;
+		}
+		.season-btn .mini img { position: absolute; max-width: none; }
+		.season-btn:hover .mini { transform: translateY(-3px); }
+		.season-btn[aria-pressed="true"] .mini { box-shadow: 0 0 0 4px var(--yellow), 0 0 24px rgba(255,217,21,.45); }
+		.season-btn[aria-pressed="true"] span { color: var(--yellow); }
 
 		/* =========================================================
-		   WEEKLY CAROUSEL
+		   REBRAND · palette
+		   ========================================================= */
+		.sub { margin-top: 6rem; }
+		.sub h3 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .5rem; }
+		.sub > p { color: #d8d2f5; margin: 0 0 2rem; max-width: 36em; }
+
+		.palette { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(1rem, 3vw, 2.4rem); }
+		.swatch {
+			display: flex; flex-direction: column; align-items: center; gap: .7rem;
+			padding: 0; border: 0; background: none; cursor: copy;
+		}
+		.swatch .dot {
+			width: var(--d, 120px); aspect-ratio: 1; border-radius: 50%;
+			background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), rgba(255,255,255,0) 42%), var(--c);
+			box-shadow: 0 18px 40px -14px var(--c), inset 0 -10px 24px rgba(0,0,0,.18);
+			transition: transform .25s cubic-bezier(.3,1.6,.5,1);
+		}
+		.swatch:hover .dot { transform: translateY(-6px) scale(1.04); }
+		.swatch b { font-family: var(--display); font-size: .85rem; }
+		.swatch small { color: var(--muted); font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+
+		.toast {
+			position: fixed; left: 50%; bottom: 1.4rem; z-index: 60;
+			transform: translate(-50%, 120%);
+			opacity: 0; visibility: hidden;
+			padding: .6em 1.1em; border-radius: 999px;
+			background: var(--yellow); color: var(--visor);
+			font-weight: 700; font-size: .9rem;
+			transition: transform .3s ease, opacity .3s ease, visibility .3s;
+		}
+		.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+
+		/* =========================================================
+		   REBRAND · mascot wardrobe
+		   ========================================================= */
+		.wardrobe { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+
+		.porthole {
+			position: relative;
+			width: min(400px, 80vw);
+			aspect-ratio: 1;
+			margin: 0 auto;
+			border-radius: 50%;
+			background: conic-gradient(from 200deg, #6a54c8, #2c1f70, #8c7ae0, #2c1f70, #6a54c8);
+			box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.25);
+		}
+		.porthole .rivet {
+			position: absolute; width: 3.2%; aspect-ratio: 1; border-radius: 50%;
+			background: radial-gradient(circle at 35% 30%, #fff, #a59ad8 60%, #4b3c9a);
+			transform: translate(-50%, -50%);
+		}
+		.porthole .glass {
+			position: absolute; inset: 9%;
+			border-radius: 50%;
+			overflow: hidden;
+			background:
+				radial-gradient(1.5px 1.5px at 20% 30%, #fff 50%, transparent 51%),
+				radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 51%),
+				radial-gradient(1.5px 1.5px at 80% 70%, #fff 50%, transparent 51%),
+				radial-gradient(1px 1px at 35% 80%, #fff 50%, transparent 51%),
+				radial-gradient(1px 1px at 55% 55%, #fff 50%, transparent 51%),
+				radial-gradient(circle at 50% 120%, #3b2b8f, var(--space-0) 70%);
+			box-shadow: inset 0 0 0 6px rgba(0,0,0,.35), inset 0 20px 40px rgba(0,0,0,.5);
+		}
+		.porthole .glass::after {   /* glass glare */
+			content: ""; position: absolute; inset: 0; border-radius: 50%;
+			background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,255,255,.08) 100%);
+			pointer-events: none;
+		}
+		.porthole .who { position: absolute; left: 16%; top: 14%; width: 68%; animation: drift 6s ease-in-out infinite; }
+		@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(2%, -4%) rotate(4deg); } }
+		.nametag {
+			display: table; margin: 1.3rem auto 0;
+			padding: .5em 1.2em; border-radius: 999px;
+			background: var(--yellow); color: var(--visor);
+			font-family: var(--display); font-weight: 700; font-size: .95rem;
+		}
+
+		.closet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem .9rem; }
+		.suit {
+			display: flex; flex-direction: column; align-items: center; gap: .45rem;
+			padding: 0; border: 0; background: none; cursor: pointer;
+			font-size: .78rem; font-weight: 600; color: var(--muted);
+		}
+		.suit .stk { width: 100%; max-width: 92px; transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .2s ease; }
+		.suit:hover .stk { transform: translateY(-4px) rotate(-6deg); }
+		.suit[aria-pressed="true"] .stk { box-shadow: 0 0 0 4px var(--yellow); }
+		.suit[aria-pressed="true"] { color: var(--yellow); }
+		.closet-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+		.closet-foot p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+		/* =========================================================
+		   FROM THE FEED · fanned Instagram posts
+		   ========================================================= */
+		.fan {
+			--cw: clamp(150px, 20vw, 250px);
+			position: relative;
+			height: calc(var(--cw) * 1.7 + 60px);
+			margin: 0 auto;
+		}
+		.post {
+			position: absolute;
+			left: 50%; top: 20px;
+			width: var(--cw);
+			aspect-ratio: 300 / 510;
+			padding: 0; border: 0;
+			border-radius: 14px;
+			overflow: hidden;
+			background: #fff;
+			cursor: zoom-in;
+			box-shadow: 0 30px 50px -20px rgba(0,0,0,.6);
+			transform: translateX(-50%) rotate(0deg);
+			transform-origin: 50% 120%;
+			transition: transform .7s cubic-bezier(.2,.9,.25,1), box-shadow .3s ease;
+		}
+		.post img { display: block; width: 100%; height: 100%; object-fit: cover; }
+		.post.missing { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+		.post.missing img { display: none; }
+		.post.missing::after {
+			content: attr(data-missing);
+			position: absolute; inset: 0;
+			display: flex; align-items: center; justify-content: center; text-align: center;
+			padding: 1rem; font-size: .8rem; color: var(--muted);
+		}
+		.fan.dealt .post { transform: translateX(calc(-50% + var(--x) * var(--k, 1))) rotate(var(--r)); }
+		.fan.dealt .post:hover, .fan.dealt .post:focus-visible {
+			transform: translateX(calc(-50% + var(--x) * var(--k, 1))) translateY(-26px) rotate(0deg) scale(1.04);
+			z-index: 10;
+			box-shadow: 0 40px 60px -18px rgba(0,0,0,.7), 0 0 0 4px var(--yellow);
+		}
+		.fan-hint { text-align: center; color: var(--muted); font-size: .88rem; margin: 1rem 0 0; }
+
+		/* =========================================================
+		   WEEKLY carousel (posters already live in images/)
 		   ========================================================= */
 		.wk-carousel { position: relative; }
-
 		.wk-track {
-			--slide-w: min(400px, 74vw);
-			position: relative;
-			display: flex;
-			gap: 22px;
+			--slide-w: min(380px, 72vw);
+			display: flex; gap: 22px;
 			overflow-x: auto;
 			scroll-snap-type: x mandatory;
 			padding: 12px calc((100% - var(--slide-w)) / 2) 26px;
@@ -409,552 +511,841 @@
 			outline: none;
 		}
 		.wk-track::-webkit-scrollbar { display: none; }
-
-		.wk-slide {
-			flex: 0 0 var(--slide-w);
-			scroll-snap-align: center;
-			margin: 0;
-			transition: transform 0.45s ease, opacity 0.45s ease;
-		}
-		.js .wk-slide { transform: scale(0.9); opacity: 0.5; }
-		.js .wk-slide.is-active { transform: none; opacity: 1; }
-
+		.wk-slide { flex: 0 0 var(--slide-w); scroll-snap-align: center; margin: 0; transition: transform .45s ease, opacity .45s ease; transform: scale(.88); opacity: .45; }
+		.wk-slide.is-active { transform: none; opacity: 1; }
 		.wk-frame {
 			position: relative;
 			aspect-ratio: 4 / 5;
-			border-radius: 22px;
+			border-radius: 26px;
 			overflow: hidden;
-			background: linear-gradient(135deg, #f4ecff, #eaf4ff);
-			box-shadow: 0 24px 50px -24px rgba(60, 30, 120, 0.45), 0 0 0 1px rgba(0,0,0,0.05);
+			background: rgba(255,255,255,.06);
 			cursor: zoom-in;
+			box-shadow: 0 0 0 1px var(--line), 0 30px 60px -26px rgba(0,0,0,.7);
 		}
 		.wk-frame::before {
-			content: '';
-			position: absolute;
-			inset: -30px;
-			background-image: var(--bg, none);
-			background-size: cover;
-			background-position: center;
-			filter: blur(28px) saturate(1.2);
-			opacity: 0.55;
+			content: ""; position: absolute; inset: -30px;
+			background-image: var(--bg, none); background-size: cover; background-position: center;
+			filter: blur(28px) saturate(1.2); opacity: .55;
 		}
-		.wk-frame img {
-			position: relative;
-			display: block;
-			width: 100%;
-			height: 100%;
-			object-fit: contain;
-		}
+		.wk-frame img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
 		.wk-frame.is-missing { cursor: default; }
 		.wk-frame.is-missing img { display: none; }
 		.wk-frame.is-missing::after {
 			content: attr(data-missing);
-			position: absolute;
-			inset: 0;
-			display: flex; align-items: center; justify-content: center;
-			padding: 30px;
-			text-align: center;
-			font-size: 0.9rem;
-			color: var(--muted);
-			border: 2px dashed rgba(0,0,0,0.15);
-			border-radius: 22px;
+			position: absolute; inset: 0;
+			display: flex; align-items: center; justify-content: center; text-align: center;
+			padding: 30px; font-size: .9rem; color: var(--muted);
+			border: 2px dashed rgba(255,255,255,.2); border-radius: 26px;
 		}
-
-		.wk-slide figcaption {
-			margin-top: 16px;
-			text-align: center;
-			font-weight: 700;
-			font-size: 0.92rem;
-			letter-spacing: 0.02em;
-			color: var(--ink);
-		}
-
+		.wk-slide figcaption { margin-top: 1rem; text-align: center; font-family: var(--display); font-weight: 700; font-size: .9rem; }
 		.wk-arrow {
-			position: absolute;
-			top: calc(50% - 40px);
-			z-index: 3;
-			width: 46px; height: 46px;
-			border-radius: 50%;
+			position: absolute; top: calc(50% - 40px); z-index: 3;
+			width: 50px; height: 50px; border-radius: 50%;
 			display: flex; align-items: center; justify-content: center;
-			background: rgba(255, 255, 255, 0.9);
-			color: var(--ink);
-			box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0,0,0,0.06);
-			-webkit-backdrop-filter: blur(8px);
-			backdrop-filter: blur(8px);
-			transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+			border: 0; cursor: pointer;
+			background: var(--yellow); color: var(--visor);
+			box-shadow: 0 10px 24px -8px rgba(0,0,0,.5);
+			transition: transform .2s ease, opacity .2s ease;
 		}
-		.wk-arrow:hover { background: #fff; transform: scale(1.06); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0,0,0,0.06); }
+		.wk-arrow:hover { transform: scale(1.07); }
 		.wk-arrow:disabled { opacity: 0; pointer-events: none; }
-		.wk-arrow svg { width: 20px; height: 20px; }
-		.wk-prev { left: 4px; }
-		.wk-next { right: 4px; }
-
+		.wk-arrow svg { width: 22px; height: 22px; }
+		.wk-prev { left: 4px; } .wk-next { right: 4px; }
 		.wk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
-		.wk-dot {
-			width: 9px; height: 9px;
-			border-radius: 999px;
-			background: rgba(0, 0, 0, 0.18);
-			transition: width 0.3s ease, background 0.3s ease;
-		}
-		.wk-dot:hover { background: rgba(0, 0, 0, 0.35); }
-		.wk-dot.is-active, .wk-dot.is-active:hover { width: 28px; background: var(--ig-gradient); }
+		.wk-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.3); cursor: pointer; transition: width .3s ease, background .3s ease; }
+		.wk-dot.is-active { width: 30px; background: var(--yellow); }
+		.wk-hint { text-align: center; color: var(--muted); font-size: .88rem; margin: 1rem 0 0; }
 
-		.page-wrap .wk-hint { text-align: center; font-size: 0.82rem; color: var(--muted); margin: 16px 0 0; }
+		/* =========================================================
+		   LANDING · Instagram CTA in the mascot's sky
+		   ========================================================= */
+		.landing { padding: 7rem 0 4rem; color: var(--visor); }
+		.landing-card {
+			position: relative;
+			display: grid;
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+			align-items: center;
+			gap: 2rem;
+			padding: clamp(2rem, 5vw, 3.6rem);
+			border-radius: 40px;
+			background:
+				radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 50%),
+				radial-gradient(circle at 85% 80%, rgba(127,151,208,.6), transparent 55%),
+				#c3d3f0;
+			box-shadow: 0 40px 80px -40px rgba(20, 10, 60, .6);
+		}
+		.landing small { display: block; font-weight: 700; color: var(--purple); margin-bottom: .6rem; }
+		.landing h2 { font-size: clamp(1rem, 4.5vw, 2.8rem); font-weight: 800; overflow-wrap: anywhere; color: var(--visor); }
+		.landing p { margin: 1rem 0 1.8rem; color: #2e2560; max-width: 32em; }
+		.landing .btn { background: var(--visor); color: #fff; box-shadow: 0 14px 30px -12px rgba(30, 15, 58, .6); }
+		.landing .btn.ghost { background: transparent; color: var(--visor); box-shadow: inset 0 0 0 2px rgba(30,15,58,.35); }
+		.landing-crew { position: relative; height: 100%; min-height: 220px; }
+		.landing-crew .stk { position: absolute; filter: drop-shadow(0 14px 18px rgba(30,15,58,.35)); }
+		.landing-crew .c1 { width: 62%; right: 6%; top: 2%; animation: drift 6s ease-in-out infinite; }
+		.landing-crew .c2 { width: 40%; left: 2%; bottom: 0; animation: drift 7s ease-in-out infinite reverse; }
+
+		.page-end { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; padding: 3rem 0 4.5rem; }
+		.page-end .pill { color: var(--visor); border-color: rgba(30,15,58,.2); background: rgba(255,255,255,.4); }
 
 		/* =========================================================
 		   LIGHTBOX
 		   ========================================================= */
 		.lightbox {
-			position: fixed;
-			inset: 0;
-			z-index: 1000;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			gap: 16px;
+			position: fixed; inset: 0; z-index: 1000;
+			display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
 			padding: 60px 70px;
-			background: rgba(14, 10, 24, 0.88);
-			-webkit-backdrop-filter: blur(6px);
-			backdrop-filter: blur(6px);
-			opacity: 0;
-			visibility: hidden;
-			transition: opacity 0.25s ease, visibility 0.25s ease;
+			background: rgba(8, 5, 24, .9);
+			-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+			opacity: 0; visibility: hidden;
+			transition: opacity .25s ease, visibility .25s ease;
 		}
 		.lightbox.is-open { opacity: 1; visibility: visible; }
-		.lb-img {
-			max-width: 100%;
-			max-height: calc(100vh - 150px);
-			border-radius: 14px;
-			box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-			transform: scale(0.96);
-			transition: transform 0.25s ease;
-		}
-		.lightbox.is-open .lb-img { transform: none; }
-		.lb-caption { color: #fff; font-weight: 600; font-size: 0.95rem; margin: 0; }
-		.lb-close, .lb-nav {
-			position: absolute;
-			width: 46px; height: 46px;
-			border-radius: 50%;
+		.lb-img { max-width: 100%; max-height: calc(100vh - 150px); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+		.lb-caption { color: #fff; font-weight: 600; margin: 0; text-align: center; }
+		.lb-btn {
+			position: absolute; width: 48px; height: 48px; border-radius: 50%;
 			display: flex; align-items: center; justify-content: center;
-			background: rgba(255, 255, 255, 0.12);
-			color: #fff;
-			transition: background 0.2s ease;
+			border: 0; cursor: pointer;
+			background: rgba(255,255,255,.14); color: #fff;
 		}
-		.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, 0.25); color: #fff; }
-		.lb-close svg, .lb-nav svg { width: 22px; height: 22px; }
+		.lb-btn:hover { background: rgba(255,255,255,.26); }
+		.lb-btn svg { width: 22px; height: 22px; }
 		.lb-close { top: 18px; right: 18px; }
 		.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
 		.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
-
-		/* =========================================================
-		   FOOTER + REVEAL
-		   ========================================================= */
-		.page-end { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 30px; border-top: 1px solid var(--line); }
-
-		.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
-		.js .reveal.is-visible { opacity: 1; transform: none; }
+		.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
 
 		/* =========================================================
 		   RESPONSIVE
 		   ========================================================= */
-		@media (max-width: 820px) {
-			.ig-showcase { grid-template-columns: 1fr; gap: 40px; }
-			.ig-copy { text-align: center; }
-			.ig-tags, .ig-cta-row { justify-content: center; }
-			.hero { margin-bottom: 70px; }
+		@media (max-width: 900px) {
+			.hero { min-height: 0; }
+			.hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "orbit" "intro"; row-gap: 1.5rem; }
+			.orbit { --os: min(500px, 88vw); }
+			.season-stage { grid-template-columns: 1fr; text-align: center; }
+			.seasons { justify-content: center; }
+			.wardrobe { grid-template-columns: 1fr; }
+			.landing-card { grid-template-columns: 1fr; }
+			.landing-crew { min-height: 200px; max-width: 320px; width: 100%; margin: 0 auto; }
 		}
 		@media (max-width: 560px) {
-			.page-wrap { padding: 40px 20px 90px; }
-			.top-links { margin-bottom: 40px; }
-			.wk-arrow { width: 38px; height: 38px; }
+			body { font-size: 1rem; }
+			.sec { padding: 4.5rem 0; }
+			.closet { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem .5rem; }
+			.suit { font-size: .66rem; }
+			.season-btn .mini { width: 74px; height: 74px; }
+			.fan { --cw: 128px; --k: .5; }
+			.traj-labels span { font-size: .82rem; }
+			.wk-arrow { width: 40px; height: 40px; }
 			.lightbox { padding: 70px 16px; }
 			.lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
-			.lb-prev { left: calc(50% - 56px); }
-			.lb-next { right: calc(50% - 56px); }
+			.lb-prev { left: calc(50% - 58px); }
+			.lb-next { right: calc(50% - 58px); }
+			.motion-toggle { width: 40px; height: 40px; padding: 0; justify-content: center; }
+			.motion-toggle .mt-txt { display: none; }
+			.motion-toggle .mt-ico { font-size: .8rem; }
+			.palette { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; justify-items: center; }
 		}
-		@media (max-width: 360px) {
-			.phone { width: 290px; height: 600px; }
-		}
+
+		/* motion paused (button) or reduced by the visitor's settings */
+		.paused .hero h1 .o, .paused .patch .ring, .paused .porthole .who, .paused .landing-crew .stk { animation-play-state: paused; }
 		@media (prefers-reduced-motion: reduce) {
 			html { scroll-behavior: auto; }
-			.phone-float { animation: none; }
-			.js .reveal { opacity: 1; transform: none; transition: none; }
-			.wk-slide, .lb-img { transition: none; }
+			.hero h1 .o, .patch .ring, .porthole .who, .landing-crew .stk { animation: none; }
+			.post, .wk-slide { transition: none; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
+	<canvas id="stars" aria-hidden="true"></canvas>
+	<button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause motion"><span class="mt-ico" aria-hidden="true">❚❚</span><span class="mt-txt">Pause motion</span></button>
 
-		<!-- ================= TOP LINKS ================= -->
-		<nav class="top-links">
-			<a href="index.html" class="back-link">&larr; Home</a>
-			<a href="index.html#experience" class="back-link">&larr; Experience</a>
-		</nav>
+	<!-- ================= HERO ================= -->
+	<header class="hero">
+		<div class="wrap">
+			<nav class="toplinks" aria-label="Back">
+				<a class="pill" href="index.html">&larr; Home</a>
+				<a class="pill" href="index.html#experience">&larr; Experience</a>
+			</nav>
 
-		<!-- ================= HERO ================= -->
-		<div class="hero reveal">
-			<span class="eyebrow">Experience &middot; Student Organization</span>
-			<h1>AIM Explorer</h1>
-			<div class="hero-meta">
-				<span class="chip solid">President</span>
-				<span class="chip">Former Graphic Designer</span>
-				<span class="chip">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-					Jan 2025 &ndash; Present
-				</span>
+			<div class="hero-grid">
+				<div class="hero-copy">
+					<p class="kicker">Student organization</p>
+					<h1 aria-label="AIM Explorer">
+						<span class="l1" aria-hidden="true">AIM</span>
+						<span class="l2" aria-hidden="true">Expl<span class="o stk s-classic"></span>rer</span>
+					</h1>
+					<div class="chips">
+						<span class="chip lead">President</span>
+						<span class="chip">Former Graphic Designer</span>
+						<span class="chip">Jan 2025 &ndash; Present</span>
+					</div>
+				</div>
+
+				<div class="orbit-wrap">
+					<div class="orbit" id="orbit">
+						<svg class="rings" viewBox="0 0 100 100" aria-hidden="true">
+							<ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(-14 50 50)"/>
+							<ellipse cx="50" cy="50" rx="35" ry="11" transform="rotate(16 50 50)"/>
+						</svg>
+						<div class="core" id="core">
+							<!-- ✏️ the club logo -->
+							<img src="images/explorer/club_logo.png" alt="AIM Explorer logo" style="width:197%; left:-53.4%; top:-2.7%">
+							<span class="ph">Upload images/explorer/club_logo.png</span>
+						</div>
+						<!-- the crew: filled in by the script below -->
+					</div>
+					<p class="orbit-hint">Tap anyone in orbit to suit them up.</p>
+				</div>
+
+				<div class="hero-intro">
+					<!-- ✏️ EDIT: your intro paragraph -->
+					<p>Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM.</p>
+					<div class="hero-cta">
+						<a class="btn" href="#rebrand">See the rebrand</a>
+						<a class="btn ghost" href="https://www.instagram.com/aimexplorerofficial/" target="_blank" rel="noopener noreferrer">@aimexplorerofficial</a>
+					</div>
+				</div>
 			</div>
-			<!-- ✏️ EDIT: your intro paragraph -->
-			<p class="page-intro">Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM.</p>
 		</div>
+	</header>
 
-		<!-- ================= 01 · INSTAGRAM ================= -->
-		<div class="section" id="instagram">
-			<div class="ig-showcase">
+	<main>
+		<!-- ================= TRAJECTORY ================= -->
+		<section class="trajectory" aria-label="From designer to president">
+			<div class="wrap">
+				<div class="traj-box" id="traj">
+					<svg viewBox="0 0 1000 250" aria-hidden="true">
+						<path id="trajPath" class="traj-path" d="M70,200 C320,10 680,10 930,200"/>
+						<path id="trajDone" class="traj-done" d="M70,200 C320,10 680,10 930,200"/>
+						<circle cx="70" cy="200" r="34" fill="#4f239d"/>
+						<circle cx="70" cy="200" r="34" fill="none" stroke="#09cbeb" stroke-width="3"/>
+						<circle cx="930" cy="200" r="40" fill="#ffd915"/>
+						<circle cx="930" cy="200" r="52" fill="none" stroke="rgba(255,217,21,.35)" stroke-width="2"/>
+					</svg>
+					<span class="traj-rider stk s-classic" id="trajRider"></span>
+				</div>
+				<!-- ✏️ EDIT: the two stops (taken from your intro) -->
+				<div class="traj-labels">
+					<div><small>Then</small><b>Graphic Designer</b><span>Rebranding campaigns and visual identities</span></div>
+					<div><small>Now</small><b>President</b><span>Leading the core team</span></div>
+				</div>
+			</div>
+		</section>
 
-				<div class="phone-stage reveal">
-					<div class="phone-glow"></div>
-					<div class="phone-float">
-						<div class="phone">
-							<div class="phone-island"></div>
-							<div class="phone-screen">
+		<!-- ================= THE EXPLORER REBRAND ================= -->
+		<section class="sec" id="rebrand">
+			<div class="wrap">
+				<div class="sec-head"><span class="stk s-angel" aria-hidden="true"></span><h2>The Explorer Rebrand</h2></div>
+				<!-- ✏️ EDIT: one or two lines about the rebrand -->
+				<p class="sec-lead">A logo that changes with the seasons, a palette pulled straight from it, and an astronaut with a mood for every occasion.</p>
 
-								<div class="ig-status">
-									<span>9:41</span>
-									<span class="icons">
-										<svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-										<svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.1.4 2.4 1.5.5 3.4l1.3 1.3A8.8 8.8 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.6 1.5l1.3-1.3A6.9 6.9 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-1 2.2-1.5 3.6-1.5zM8 9.4a1.3 1.3 0 0 1 1.1.6L8 11.6 6.9 10A1.3 1.3 0 0 1 8 9.4z"/></svg>
-										<svg viewBox="0 0 27 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.5"/></svg>
-									</span>
-								</div>
+				<!-- seasonal logo stage -->
+				<div class="season-stage" id="seasonStage" data-season="original">
+					<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+					<canvas id="seasonFx" aria-hidden="true"></canvas>
 
-								<div class="ig-topbar">
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-									<span class="uname">aimexplorerofficial</span>
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
-									<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
-								</div>
+					<div class="patch">
+						<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+							<defs><path id="ringPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+							<circle class="band" cx="100" cy="100" r="99"/>
+							<circle class="stitch" cx="100" cy="100" r="95"/>
+							<text><textPath href="#ringPath" textLength="498" lengthAdjust="spacing">AIM EXPLORER ✦ AIM EXPLORER ✦ AIM EXPLORER ✦</textPath></text>
+						</svg>
+						<div class="face" id="face">
+							<img class="lg on" data-season="original" src="images/explorer/club_logo.png" alt="AIM Explorer logo" style="width:205%; left:-57.6%; top:-4.9%">
+							<img class="lg" data-season="halloween" src="images/explorer/halloween_logo.png" alt="AIM Explorer Halloween logo" style="width:92.3%; left:3.2%; top:7.7%">
+							<img class="lg" data-season="christmas" src="images/explorer/christmas_logo.png" alt="AIM Explorer Christmas logo" style="width:94%; left:6.1%; top:-14.5%">
+							<span class="ph" id="facePh">Upload images/explorer/club_logo.png</span>
+						</div>
+					</div>
 
-								<div class="ig-scroll">
-									<div class="ig-profile-header">
-										<div class="ig-avatar">
-											<!-- ✏️ EDIT: to use a logo instead of "AE", replace AE with:
-											     <img src="images/YOUR-LOGO.png" alt="AIM Explorer logo"> -->
-											<div class="ig-avatar-inner">AE</div>
-										</div>
-										<!-- ✏️ EDIT: keep these numbers matching the real account -->
-										<div class="ig-stats">
-											<div class="ig-stat"><b>120+</b><span>posts</span></div>
-											<div class="ig-stat"><b>1.5K</b><span>followers</span></div>
-											<div class="ig-stat"><b>300</b><span>following</span></div>
-										</div>
-									</div>
-
-									<div class="ig-bio">
-										<span class="name">AIM Explorer</span>
-										<span class="category">Community</span>
-										<span class="tagline">Marketing community celebrating undergraduate life ✨📸</span>
-										<span class="link">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-											linktr.ee/aimexplorer
-										</span>
-									</div>
-
-									<div class="ig-actions">
-										<div class="ig-btn primary">Follow</div>
-										<div class="ig-btn">Message</div>
-										<div class="ig-btn">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.8-3.6 3.6-5.5 7-5.5s5 1 6 2.5M19 8v6M16 11h6"/></svg>
-										</div>
-									</div>
-
-									<div class="ig-highlights">
-										<div class="ig-hl"><div class="ig-hl-ring"><div class="ig-hl-inner">📅</div></div><span>Weekly</span></div>
-										<div class="ig-hl"><div class="ig-hl-ring"><div class="ig-hl-inner">🎉</div></div><span>Events</span></div>
-										<div class="ig-hl"><div class="ig-hl-ring"><div class="ig-hl-inner">🎨</div></div><span>Design</span></div>
-										<div class="ig-hl"><div class="ig-hl-ring"><div class="ig-hl-inner">💜</div></div><span>Team</span></div>
-									</div>
-
-									<div class="ig-tabs">
-										<div class="ig-tab active">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
-										</div>
-										<div class="ig-tab">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor"/></svg>
-										</div>
-										<div class="ig-tab">
-											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 21c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/></svg>
-										</div>
-									</div>
-
-									<!-- ✏️ EDIT: the first three tiles show your weekly posters; the rest are labelled colour tiles -->
-									<div class="ig-grid">
-										<div class="ig-post">
-											<svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 1 5-2 1-4-4-5 5-1-1 5-5-4-4 1-2 5 1 4-4z"/></svg>
-											<img src="images/weekly1.png" alt="Weekly calendar post">
-										</div>
-										<div class="ig-post"><img src="images/weekly2.png" alt="Weekly calendar post"></div>
-										<div class="ig-post"><img src="images/weekly3.png" alt="Weekly calendar post"></div>
-										<div class="ig-post"><span>Rebrand Launch</span></div>
-										<div class="ig-post"><span>Campus Life</span></div>
-										<div class="ig-post"><span>Team Spotlight</span></div>
-										<div class="ig-post"><span>Design Drop</span></div>
-										<div class="ig-post"><span>Event Recap</span></div>
-										<div class="ig-post"><span>Behind the Scenes</span></div>
-										<div class="ig-post"><span>Student Story</span></div>
-										<div class="ig-post"><span>Visual Identity</span></div>
-										<div class="ig-post"><span>Community Love</span></div>
-									</div>
-								</div>
-
-								<div class="ig-bottomnav">
-									<div class="row">
-										<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V21h-6.5v-6h-5v6H3z"/></svg>
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor"/></svg>
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3L9.5 12.5M22 3l-7 18-3.5-8.5L3 9z"/></svg>
-										<div class="me"></div>
-									</div>
-									<div class="home-indicator"></div>
-								</div>
-
-							</div>
+					<div class="season-panel">
+						<h3>One logo, three seasons</h3>
+						<!-- ✏️ EDIT -->
+						<p>I made Halloween and Christmas editions of the logo. Pick a season.</p>
+						<div class="seasons" role="group" aria-label="Logo season">
+							<button class="season-btn" type="button" data-season="original" aria-pressed="true">
+								<span class="mini"><img src="images/explorer/club_logo.png" alt="" style="width:205%; left:-57.6%; top:-4.9%"></span>
+								<span>Original</span>
+							</button>
+							<button class="season-btn" type="button" data-season="halloween" aria-pressed="false">
+								<span class="mini"><img src="images/explorer/halloween_logo.png" alt="" style="width:92.3%; left:3.2%; top:7.7%"></span>
+								<span>Halloween</span>
+							</button>
+							<button class="season-btn" type="button" data-season="christmas" aria-pressed="false">
+								<span class="mini"><img src="images/explorer/christmas_logo.png" alt="" style="width:94%; left:6.1%; top:-14.5%"></span>
+								<span>Christmas</span>
+							</button>
 						</div>
 					</div>
 				</div>
 
-				<div class="ig-copy reveal">
-					<span class="eyebrow">01 &middot; Find us on Instagram</span>
-					<h2><span class="ig-handle">@aimexplorerofficial</span></h2>
-					<!-- ✏️ EDIT: short description of the account -->
-					<p>Where our rebrand, event recaps, student stories and the weekly calendar all live. Everything you see on the feed went through our design and content team.</p>
-					<div class="ig-tags">
-						<span class="chip">Rebrand</span>
-						<span class="chip">Event recaps</span>
-						<span class="chip">Student stories</span>
-						<span class="chip">Weekly calendar</span>
-					</div>
-					<div class="ig-cta-row">
-						<a class="open-ig-btn" href="https://www.instagram.com/aimexplorerofficial/" target="_blank" rel="noopener noreferrer">
-							<svg viewBox="0 0 24 24" fill="none">
-								<rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="2"/>
-								<circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="2"/>
-								<circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
-							</svg>
-							Open on Instagram
-						</a>
-						<a class="text-link" href="#weekly">See the weekly calendar &darr;</a>
+				<!-- palette -->
+				<div class="sub">
+					<h3>The colours</h3>
+					<p>Sampled from the logo. Tap a colour to copy its code.</p>
+					<!-- ✏️ EDIT: colour names / codes -->
+					<div class="palette">
+						<button class="swatch" type="button" data-hex="#09CBEB" style="--c:#09cbeb; --d:clamp(92px, 13vw, 150px)"><span class="dot"></span><b>Play cyan</b><small>#09CBEB</small></button>
+						<button class="swatch" type="button" data-hex="#FFD915" style="--c:#ffd915; --d:clamp(80px, 11vw, 128px)"><span class="dot"></span><b>Sun yellow</b><small>#FFD915</small></button>
+						<button class="swatch" type="button" data-hex="#4F239D" style="--c:#4f239d; --d:clamp(86px, 12vw, 138px)"><span class="dot"></span><b>Deep purple</b><small>#4F239D</small></button>
+						<button class="swatch" type="button" data-hex="#D22DC6" style="--c:#d22dc6; --d:clamp(96px, 14vw, 158px)"><span class="dot"></span><b>Heart magenta</b><small>#D22DC6</small></button>
 					</div>
 				</div>
 
+				<!-- mascot -->
+				<div class="sub" id="mascot">
+					<div class="wardrobe">
+						<div>
+							<div class="porthole" id="porthole">
+								<div class="glass"><span class="who stk s-classic" id="who"></span></div>
+							</div>
+							<span class="nametag" id="nametag" aria-live="polite">Classic</span>
+						</div>
+						<div>
+							<!-- ✏️ EDIT: add the mascot's name if it has one -->
+							<h3>Meet the mascot</h3>
+							<p style="color:#d8d2f5; margin:0 0 2rem;">One astronaut, ten moods. Pick an outfit.</p>
+							<div class="closet" id="closet"></div>
+							<div class="closet-foot">
+								<button class="btn ghost" type="button" id="sheetBtn">See the full sticker sheet</button>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
-		</div>
+		</section>
 
-		<!-- ================= 02 · WEEKLY ================= -->
-		<div class="section" id="weekly">
-			<div class="section-head reveal">
-				<span class="eyebrow">02 &middot; On the calendar</span>
-				<h2>Weekly</h2>
+		<!-- ================= FROM THE FEED ================= -->
+		<section class="sec" id="feed">
+			<div class="wrap">
+				<div class="sec-head"><span class="stk s-ohno" aria-hidden="true"></span><h2>Straight from the feed</h2></div>
+				<p class="sec-lead">Five posts starring the mascot. Tap one to see it full size.</p>
+				<!-- ✏️ EDIT: one <button class="post"> per post -->
+				<div class="fan" id="fan">
+					<button class="post" type="button" style="--x:-160%; --r:-14deg"><img src="images/explorer/1.png" alt="Instagram post: the angel astronaut, 'Angel of your dreams!'"></button>
+					<button class="post" type="button" style="--x:-80%; --r:-7deg"><img src="images/explorer/2.png" alt="Instagram post: the astronaut saying OH NO, 'OMG I didn't study!!!!!! I'm cooked!'"></button>
+					<button class="post" type="button" style="--x:0%; --r:0deg"><img src="images/explorer/3.png" alt="Instagram post: the ghost astronaut, 'Boo!!!!'"></button>
+					<button class="post" type="button" style="--x:80%; --r:7deg"><img src="images/explorer/4.png" alt="Instagram post: the princess astronaut, 'To be a princess is to know which club to choose!'"></button>
+					<button class="post" type="button" style="--x:160%; --r:14deg"><img src="images/explorer/5.png" alt="Instagram post: the love-struck astronaut, 'What's the verdict: Cat?'"></button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= WEEKLY ================= -->
+		<section class="sec" id="weekly">
+			<div class="wrap">
+				<div class="sec-head"><span class="stk s-scholar" aria-hidden="true"></span><h2>Weekly</h2></div>
 				<!-- ✏️ EDIT: description of the weekly announcements -->
-				<p>Our weekly calendar announcements, showing what's on at AIM each week. Swipe or use the arrows, and tap a poster to see it full size.</p>
-			</div>
+				<p class="sec-lead">Our weekly calendar announcements, showing what's on at AIM each week. Swipe or use the arrows, and tap a poster to see it full size.</p>
 
-			<div class="wk-carousel reveal">
-				<button class="wk-arrow wk-prev" type="button" aria-label="Previous week">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-				</button>
-
-				<div class="wk-track" tabindex="0" aria-label="Weekly calendar announcements">
-					<!-- ✏️ EDIT: one <figure> block per poster.
-					     To add a week: copy a whole <figure>...</figure> block, change the image file name and the caption. -->
-					<figure class="wk-slide">
-						<div class="wk-frame"><img src="images/weekly1.png" alt="AIM Explorer weekly calendar announcement, week 1"></div>
-						<figcaption>Week 1</figcaption>
-					</figure>
-					<figure class="wk-slide">
-						<div class="wk-frame"><img src="images/weekly2.png" alt="AIM Explorer weekly calendar announcement, week 2"></div>
-						<figcaption>Week 2</figcaption>
-					</figure>
-					<figure class="wk-slide">
-						<div class="wk-frame"><img src="images/weekly3.png" alt="AIM Explorer weekly calendar announcement, week 3"></div>
-						<figcaption>Week 3</figcaption>
-					</figure>
+				<div class="wk-carousel">
+					<button class="wk-arrow wk-prev" type="button" aria-label="Previous week">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+					</button>
+					<div class="wk-track" tabindex="0" aria-label="Weekly calendar announcements">
+						<!-- ✏️ EDIT: one <figure> block per poster. To add a week: copy a whole <figure>...</figure> block, change the image file name and the caption. -->
+						<figure class="wk-slide">
+							<div class="wk-frame"><img src="images/weekly1.png" alt="AIM Explorer weekly calendar announcement, week 1"></div>
+							<figcaption>Week 1</figcaption>
+						</figure>
+						<figure class="wk-slide">
+							<div class="wk-frame"><img src="images/weekly2.png" alt="AIM Explorer weekly calendar announcement, week 2"></div>
+							<figcaption>Week 2</figcaption>
+						</figure>
+						<figure class="wk-slide">
+							<div class="wk-frame"><img src="images/weekly3.png" alt="AIM Explorer weekly calendar announcement, week 3"></div>
+							<figcaption>Week 3</figcaption>
+						</figure>
+					</div>
+					<button class="wk-arrow wk-next" type="button" aria-label="Next week">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+					</button>
 				</div>
-
-				<button class="wk-arrow wk-next" type="button" aria-label="Next week">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-				</button>
+				<div class="wk-dots" aria-label="Choose a week"></div>
+				<p class="wk-hint">Tap a poster to open it full size.</p>
 			</div>
+		</section>
 
-			<div class="wk-dots" role="tablist" aria-label="Choose a week"></div>
-			<p class="wk-hint">Tap a poster to open it full size.</p>
-		</div>
+		<!-- ================= LANDING · INSTAGRAM ================= -->
+		<section class="landing">
+			<div class="wrap">
+				<div class="landing-card">
+					<div>
+						<small>Find us on Instagram</small>
+						<h2>@aimexplorerofficial</h2>
+						<!-- ✏️ EDIT: short description of the account -->
+						<p>Where our rebrand, event recaps, student stories and the weekly calendar all live. Everything you see on the feed went through our design and content team.</p>
+						<div class="hero-cta">
+							<a class="btn" href="https://www.instagram.com/aimexplorerofficial/" target="_blank" rel="noopener noreferrer">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+								Open on Instagram
+							</a>
+						</div>
+					</div>
+					<div class="landing-crew" aria-hidden="true">
+						<span class="stk s-love c1"></span>
+						<span class="stk s-princess c2"></span>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
 
-		<!-- ================= FOOTER LINKS ================= -->
-		<div class="page-end">
-			<a href="index.html#experience" class="back-link">&larr; Back to Experience</a>
-			<a href="#" class="back-link">Back to top &uarr;</a>
-		</div>
-	</div>
+	<footer class="wrap page-end">
+		<a class="pill" href="index.html#experience">&larr; Back to Experience</a>
+		<a class="pill" href="#">Back to top &uarr;</a>
+	</footer>
 
-	<!-- ================= LIGHTBOX (full-size poster viewer) ================= -->
-	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Weekly poster viewer" aria-hidden="true">
-		<button class="lb-close" type="button" aria-label="Close">
+	<div class="toast" id="toast" role="status"></div>
+
+	<!-- ================= LIGHTBOX ================= -->
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+		<button class="lb-btn lb-close" type="button" aria-label="Close">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
 		</button>
-		<button class="lb-nav lb-prev" type="button" aria-label="Previous poster">
+		<button class="lb-btn lb-prev" type="button" aria-label="Previous">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
 		</button>
 		<img class="lb-img" src="" alt="">
 		<p class="lb-caption"></p>
-		<button class="lb-nav lb-next" type="button" aria-label="Next poster">
+		<button class="lb-btn lb-next" type="button" aria-label="Next">
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
 		</button>
 	</div>
 
 	<script>
-	(function () {
-		/* ---------- fade-in on scroll ---------- */
-		var reveals = document.querySelectorAll('.reveal');
-		if ('IntersectionObserver' in window) {
-			var io = new IntersectionObserver(function (entries) {
-				entries.forEach(function (e) {
-					if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-				});
-			}, { threshold: 0.12 });
-			reveals.forEach(function (el) { io.observe(el); });
-		} else {
-			reveals.forEach(function (el) { el.classList.add('is-visible'); });
+	(() => {
+		/* =========================================================
+		   ✏️ EDIT: the mascot's outfits (names shown on the page)
+		   key = which sticker on the sheet, name = label
+		   ========================================================= */
+		const CREW = [
+			{ key: 'classic',  name: 'Classic' },
+			{ key: 'ohno',     name: 'Oh no!' },
+			{ key: 'love',     name: 'Love-struck' },
+			{ key: 'princess', name: 'Princess' },
+			{ key: 'angel',    name: 'Angel' },
+			{ key: 'devil',    name: 'Devil' },
+			{ key: 'ghost',    name: 'Ghost' },
+			{ key: 'teary',    name: 'Teary' },
+			{ key: 'scholar',  name: 'Scholar' },
+			{ key: 'emo',      name: 'Emo' }
+		];
+		const SHEET = 'images/explorer/EXPLORER_Instagram_Format.png';
+
+		const $ = (s, r = document) => r.querySelector(s);
+		const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let paused = reduce;
+
+		/* ---------- sticker sheet check ---------- */
+		const probe = new Image();
+		probe.onerror = () => document.documentElement.classList.add('no-sheet');
+		probe.src = SHEET;
+
+		/* ---------- missing logo placeholders ---------- */
+		function watchImg(img, onMissing) {
+			const bad = () => onMissing();
+			if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) bad();
+			img.addEventListener('error', bad);
+		}
+		watchImg($('#core img'), () => $('#core').classList.add('missing'));
+		$$('#face img.lg').forEach(img => watchImg(img, () => {
+			img.dataset.missing = '1';
+			if (img.classList.contains('on')) showFacePh(img);
+		}));
+		function showFacePh(img) {
+			const face = $('#face');
+			face.classList.toggle('missing', !!img.dataset.missing);
+			$('#facePh').textContent = 'Upload ' + img.getAttribute('src');
 		}
 
-		/* ---------- Instagram grid: fall back to colour tile if an image is missing ---------- */
-		document.querySelectorAll('.ig-post img').forEach(function (img) {
-			function hide() { img.style.display = 'none'; }
-			if (img.complete && img.naturalWidth === 0) hide();
-			img.addEventListener('error', hide);
-		});
+		/* ---------- motion toggle ---------- */
+		const mBtn = $('#motionToggle');
+		function setPaused(p) {
+			paused = p;
+			document.documentElement.classList.toggle('paused', p);
+			$('.mt-txt', mBtn).textContent = p ? 'Play motion' : 'Pause motion';
+			$('.mt-ico', mBtn).textContent = p ? '▶' : '❚❚';
+			mBtn.setAttribute('aria-label', p ? 'Play motion' : 'Pause motion');
+			mBtn.setAttribute('aria-pressed', p);
+		}
+		if (reduce) setPaused(true);
+		mBtn.addEventListener('click', () => setPaused(!paused));
 
-		/* ---------- weekly carousel ---------- */
-		var track = document.querySelector('.wk-track');
-		var slides = Array.prototype.slice.call(track.querySelectorAll('.wk-slide'));
-		var dotsWrap = document.querySelector('.wk-dots');
-		var prevBtn = document.querySelector('.wk-prev');
-		var nextBtn = document.querySelector('.wk-next');
-		var current = 0;
-
-		slides.forEach(function (slide, i) {
-			var frame = slide.querySelector('.wk-frame');
-			var img = slide.querySelector('img');
-			var file = img.getAttribute('src');
-			frame.setAttribute('data-missing', 'Image not found: upload ' + file + ' to your GitHub repo');
-
-			function setBg() {
-				frame.classList.remove('is-missing');
-				frame.style.setProperty('--bg', 'url("' + (img.currentSrc || img.src) + '")');
+		/* =========================================================
+		   STARFIELD
+		   ========================================================= */
+		const sc = $('#stars'), sx = sc.getContext('2d');
+		let stars = [], shoot = null, nextShoot = 0, SW = 0, SH = 0, DPR = 1;
+		function sizeStars() {
+			DPR = Math.min(2, window.devicePixelRatio || 1);
+			SW = innerWidth; SH = innerHeight;
+			sc.width = SW * DPR; sc.height = SH * DPR;
+			sx.setTransform(DPR, 0, 0, DPR, 0, 0);
+			const n = Math.min(240, Math.round(SW * SH / 5200));
+			stars = Array.from({ length: n }, () => ({
+				x: Math.random() * SW, y: Math.random() * SH,
+				r: Math.random() < .12 ? 1.4 + Math.random() : .4 + Math.random() * .8,
+				p: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.5,
+				c: Math.random() < .15 ? (Math.random() < .5 ? '#ffd915' : '#09cbeb') : '#ffffff'
+			}));
+		}
+		function drawStars(t) {
+			sx.clearRect(0, 0, SW, SH);
+			for (const st of stars) {
+				const a = paused ? .7 : .35 + .65 * (.5 + .5 * Math.sin(st.p + t * .001 * st.s));
+				sx.globalAlpha = a;
+				sx.fillStyle = st.c;
+				sx.beginPath(); sx.arc(st.x, st.y, st.r, 0, Math.PI * 2); sx.fill();
 			}
-			function missing() { frame.classList.add('is-missing'); }
-			if (img.complete) { img.naturalWidth ? setBg() : missing(); }
-			img.addEventListener('load', setBg);
-			img.addEventListener('error', missing);
+			if (!paused) {
+				if (!shoot && t > nextShoot) {
+					shoot = { x: Math.random() * SW * .7 + SW * .2, y: Math.random() * SH * .4, l: 0 };
+					nextShoot = t + 5000 + Math.random() * 5000;
+				}
+				if (shoot) {
+					shoot.l += 14;
+					const len = 120, x2 = shoot.x - shoot.l, y2 = shoot.y + shoot.l * .45;
+					const g = sx.createLinearGradient(x2, y2, x2 + len, y2 - len * .45);
+					g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+					sx.globalAlpha = 1; sx.strokeStyle = g; sx.lineWidth = 1.6;
+					sx.beginPath(); sx.moveTo(x2, y2); sx.lineTo(x2 + len, y2 - len * .45); sx.stroke();
+					if (shoot.l > SW * .6) shoot = null;
+				}
+			}
+			sx.globalAlpha = 1;
+		}
+		function starFade() {
+			const max = document.documentElement.scrollHeight - innerHeight;
+			const p = max > 0 ? scrollY / max : 0;
+			sc.style.opacity = Math.max(0, Math.min(1, (0.92 - p) / 0.25)).toFixed(3);
+		}
+		sizeStars(); starFade();
+		addEventListener('scroll', starFade, { passive: true });
 
-			var dot = document.createElement('button');
-			dot.type = 'button';
-			dot.className = 'wk-dot';
-			dot.setAttribute('role', 'tab');
-			dot.setAttribute('aria-label', 'Go to ' + (slide.querySelector('figcaption') ? slide.querySelector('figcaption').textContent : 'week ' + (i + 1)));
-			dot.addEventListener('click', function () { goTo(i); });
-			dotsWrap.appendChild(dot);
-
-			frame.addEventListener('click', function () {
-				if (frame.classList.contains('is-missing')) return;
-				if (i !== current) { goTo(i); } else { openLb(i); }
-			});
+		/* =========================================================
+		   ORBIT
+		   ========================================================= */
+		const orbit = $('#orbit');
+		const RINGS = [
+			{ rx: .46, ry: .17, tilt: -14 * Math.PI / 180, speed: .00011, size: '' },
+			{ rx: .35, ry: .11, tilt: 16 * Math.PI / 180, speed: -.00016, size: 'small' }
+		];
+		const sats = CREW.map((c, i) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'sat ' + (i < 5 ? '' : 'small');
+			b.setAttribute('aria-label', 'Suit up as ' + c.name);
+			b.innerHTML = `<span class="stk s-${c.key}"></span><span class="tag">${c.name}</span>`;
+			b.addEventListener('click', () => { pick(c.key); $('#mascot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+			b.addEventListener('pointerenter', () => hoverSat = true);
+			b.addEventListener('pointerleave', () => hoverSat = false);
+			orbit.appendChild(b);
+			return { el: b, ring: RINGS[i < 5 ? 0 : 1], phase: (i % 5) / 5 * Math.PI * 2 + (i < 5 ? 0 : .6) };
 		});
-		var dots = Array.prototype.slice.call(dotsWrap.children);
-
-		function goTo(i) {
-			i = Math.max(0, Math.min(slides.length - 1, i));
-			var s = slides[i];
-			track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth' });
+		let hoverSat = false, orbitT = 0, lastT = 0, orbitVisible = true;
+		function placeSats(dt) {
+			const W = orbit.clientWidth;
+			if (!paused && !hoverSat) orbitT += dt;
+			for (const s of sats) {
+				const R = s.ring;
+				const th = s.phase + orbitT * R.speed * 6;
+				const ex = Math.cos(th) * R.rx * W, ey = Math.sin(th) * R.ry * W;
+				const x = W / 2 + ex * Math.cos(R.tilt) - ey * Math.sin(R.tilt);
+				const y = W / 2 + ex * Math.sin(R.tilt) + ey * Math.cos(R.tilt);
+				const depth = Math.sin(th);                 // + = in front of the logo
+				const sc2 = .78 + .3 * (depth + 1) / 2;
+				const w = s.el.offsetWidth;
+				s.el.style.transform = `translate(${(x - w / 2).toFixed(1)}px, ${(y - w / 2).toFixed(1)}px) scale(${sc2.toFixed(3)})`;
+				s.el.style.zIndex = depth > 0 ? 10 : 2;
+				s.el.style.opacity = depth > 0 ? 1 : .82;
+			}
 		}
 
-		function update() {
-			var center = track.scrollLeft + track.clientWidth / 2;
-			var best = 0, bestD = Infinity;
-			slides.forEach(function (s, i) {
-				var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
-				if (d < bestD) { bestD = d; best = i; }
-			});
-			current = best;
-			slides.forEach(function (s, i) { s.classList.toggle('is-active', i === best); });
-			dots.forEach(function (d, i) {
-				d.classList.toggle('is-active', i === best);
-				d.setAttribute('aria-selected', i === best ? 'true' : 'false');
-			});
-			prevBtn.disabled = best === 0;
-			nextBtn.disabled = best === slides.length - 1;
+		/* =========================================================
+		   TRAJECTORY (moves with scroll)
+		   ========================================================= */
+		const trajBox = $('#traj'), trajPath = $('#trajPath'), trajDone = $('#trajDone'), rider = $('#trajRider');
+		const tLen = trajPath.getTotalLength();
+		trajDone.style.strokeDasharray = tLen;
+		function placeRider() {
+			const r = trajBox.getBoundingClientRect();
+			let p = (innerHeight * .85 - r.top) / (innerHeight * .6);
+			p = reduce ? 1 : Math.max(0, Math.min(1, p));
+			const pt = trajPath.getPointAtLength(p * tLen);
+			rider.style.left = (pt.x / 10) + '%';
+			rider.style.top = (pt.y / 2.5) + '%';
+			trajDone.style.strokeDashoffset = tLen * (1 - p);
 		}
+		placeRider();
+		addEventListener('scroll', placeRider, { passive: true });
 
-		var raf;
-		track.addEventListener('scroll', function () {
-			cancelAnimationFrame(raf);
-			raf = requestAnimationFrame(update);
-		}, { passive: true });
-		window.addEventListener('resize', function () { update(); goTo(current); });
-		prevBtn.addEventListener('click', function () { goTo(current - 1); });
-		nextBtn.addEventListener('click', function () { goTo(current + 1); });
-		track.addEventListener('keydown', function (e) {
-			if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
-			if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
-			if (e.key === 'Enter') { openLb(current); }
+		/* =========================================================
+		   SEASONS
+		   ========================================================= */
+		const stage = $('#seasonStage'), face = $('#face');
+		let season = 'original';
+		function setSeason(s) {
+			if (s === season) return;
+			season = s;
+			stage.dataset.season = s;
+			$$('.season-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.season === s));
+			const swap = () => {
+				$$('img.lg', face).forEach(img => img.classList.toggle('on', img.dataset.season === s));
+				showFacePh($(`img.lg[data-season="${s}"]`, face));
+			};
+			if (reduce || !face.animate) { swap(); resetFx(); return; }
+			face.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 170, easing: 'ease-in' }).onfinish = () => {
+				swap();
+				face.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: 260, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+			};
+			resetFx();
+		}
+		$$('.season-btn').forEach(b => b.addEventListener('click', () => setSeason(b.dataset.season)));
+
+		/* particles: confetti dots / bats / snow */
+		const fc = $('#seasonFx'), fx = fc.getContext('2d');
+		let FW = 0, FH = 0, parts = [], stageVisible = false;
+		function sizeFx() {
+			const r = stage.getBoundingClientRect();
+			FW = r.width; FH = r.height;
+			fc.width = FW * DPR; fc.height = FH * DPR;
+			fx.setTransform(DPR, 0, 0, DPR, 0, 0);
+		}
+		function makePart(fresh) {
+			if (season === 'halloween') return { x: fresh ? Math.random() * FW : -30, y: FH * (.08 + Math.random() * .6), s: .9 + Math.random() * 1.3, v: .5 + Math.random() * .8, f: Math.random() * 6, a: Math.random() * 6 };
+			if (season === 'christmas') return { x: Math.random() * FW, y: fresh ? Math.random() * FH : -8, r: .8 + Math.random() * 2.4, v: .35 + Math.random() * .8, a: Math.random() * 6 };
+			const cols = ['#09cbeb', '#ffd915', '#d22dc6', '#7b5cd6'];
+			return { x: Math.random() * FW, y: fresh ? Math.random() * FH : FH + 10, r: 2 + Math.random() * 5, v: .15 + Math.random() * .35, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] };
+		}
+		function resetFx() {
+			const n = season === 'halloween' ? 9 : season === 'christmas' ? 90 : 26;
+			parts = Array.from({ length: n }, () => makePart(true));
+		}
+		function bat(x, y, s, flap) {
+			fx.save(); fx.translate(x, y); fx.scale(s, s);
+			fx.fillStyle = '#120a1e'; fx.strokeStyle = 'rgba(255, 150, 60, .6)'; fx.lineWidth = .6;
+			for (const d of [-1, 1]) {
+				fx.beginPath();
+				fx.moveTo(d * 1.4, -1);
+				fx.quadraticCurveTo(d * 6, -6 * flap - 1, d * 12, -3 * flap);
+				fx.quadraticCurveTo(d * 10.5, 0, d * 9, 1);
+				fx.quadraticCurveTo(d * 7.5, -.2, d * 6.4, 1.6);
+				fx.quadraticCurveTo(d * 5, .3, d * 3.6, 2.2);
+				fx.quadraticCurveTo(d * 2.4, .8, d * 1.2, 1.6);
+				fx.closePath(); fx.fill(); fx.stroke();
+			}
+			fx.beginPath(); fx.ellipse(0, .4, 1.8, 2.6, 0, 0, Math.PI * 2); fx.fill(); fx.stroke();
+			fx.beginPath(); fx.moveTo(-1.3, -1.6); fx.lineTo(-1, -3.4); fx.lineTo(-.3, -2); fx.moveTo(1.3, -1.6); fx.lineTo(1, -3.4); fx.lineTo(.3, -2); fx.fill();
+			fx.restore();
+		}
+		function drawFx(dt) {
+			fx.clearRect(0, 0, FW, FH);
+			const k = paused ? 0 : dt / 16;
+			for (let i = 0; i < parts.length; i++) {
+				const p = parts[i];
+				if (season === 'halloween') {
+					p.x += p.v * 1.4 * k; p.a += .05 * k; p.f += .28 * k;
+					bat(p.x, p.y + Math.sin(p.a) * 10, p.s * 1.6, Math.sin(p.f));
+					if (p.x > FW + 40) parts[i] = makePart(false);
+				} else if (season === 'christmas') {
+					p.y += p.v * k; p.a += .02 * k;
+					fx.globalAlpha = .85; fx.fillStyle = '#fff';
+					fx.beginPath(); fx.arc(p.x + Math.sin(p.a) * 8, p.y, p.r, 0, Math.PI * 2); fx.fill();
+					if (p.y > FH + 10) parts[i] = makePart(false);
+				} else {
+					p.y -= p.v * k; p.a += .015 * k;
+					fx.globalAlpha = .75; fx.fillStyle = p.c;
+					fx.beginPath(); fx.arc(p.x + Math.sin(p.a) * 12, p.y, p.r, 0, Math.PI * 2); fx.fill();
+					if (p.y < -12) parts[i] = makePart(false);
+				}
+			}
+			fx.globalAlpha = 1;
+		}
+		sizeFx(); resetFx();
+
+		/* =========================================================
+		   PALETTE: copy hex
+		   ========================================================= */
+		const toast = $('#toast'); let toastT = 0;
+		function say(msg) {
+			toast.textContent = msg; toast.classList.add('show');
+			clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1600);
+		}
+		$$('.swatch').forEach(b => b.addEventListener('click', () => {
+			const hex = b.dataset.hex;
+			const done = () => say('Copied ' + hex);
+			if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, () => say(hex));
+			else say(hex);
+		}));
+
+		/* =========================================================
+		   MASCOT WARDROBE
+		   ========================================================= */
+		const closet = $('#closet'), who = $('#who'), nametag = $('#nametag');
+		CREW.forEach(c => {
+			const b = document.createElement('button');
+			b.type = 'button'; b.className = 'suit'; b.dataset.key = c.key;
+			b.setAttribute('aria-pressed', c.key === 'classic');
+			b.innerHTML = `<span class="stk s-${c.key}"></span><span>${c.name}</span>`;
+			b.addEventListener('click', () => pick(c.key));
+			closet.appendChild(b);
 		});
-		update();
-
-		/* ---------- lightbox ---------- */
-		var lb = document.getElementById('lightbox');
-		var lbImg = lb.querySelector('.lb-img');
-		var lbCap = lb.querySelector('.lb-caption');
-		var lbIndex = 0, lastFocus = null;
-
-		function renderLb() {
-			var img = slides[lbIndex].querySelector('img');
-			var cap = slides[lbIndex].querySelector('figcaption');
-			lbImg.src = img.src;
-			lbImg.alt = img.alt;
-			lbCap.textContent = cap ? cap.textContent : '';
+		// rivets around the porthole
+		for (let i = 0; i < 16; i++) {
+			const a = i / 16 * Math.PI * 2, r = $('#porthole');
+			const d = document.createElement('i'); d.className = 'rivet';
+			d.style.left = (50 + Math.cos(a) * 45.5) + '%'; d.style.top = (50 + Math.sin(a) * 45.5) + '%';
+			r.appendChild(d);
 		}
-		function openLb(i) {
-			if (slides[i].querySelector('.wk-frame').classList.contains('is-missing')) return;
-			lbIndex = i;
+		let current = 'classic';
+		function pick(key) {
+			if (key === current) return;
+			current = key;
+			const c = CREW.find(x => x.key === key);
+			$$('.suit', closet).forEach(b => b.setAttribute('aria-pressed', b.dataset.key === key));
+			nametag.textContent = c.name;
+			const swap = () => { who.className = 'who stk s-' + key; };
+			if (reduce || !who.animate) return swap();
+			who.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: 'translate(60%, -50%) rotate(40deg) scale(.6)', opacity: 0 }], { duration: 260, easing: 'ease-in' }).onfinish = () => {
+				swap();
+				who.animate([{ transform: 'translate(-60%, 50%) rotate(-40deg) scale(.6)', opacity: 0 }, { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+			};
+		}
+
+		/* =========================================================
+		   LIGHTBOX (sticker sheet, posts, weekly posters)
+		   ========================================================= */
+		const lb = $('#lightbox'), lbImg = $('.lb-img', lb), lbCap = $('.lb-caption', lb);
+		let lbItems = [], lbI = 0, lastFocus = null, onStep = null;
+		function renderLb() { const it = lbItems[lbI]; lbImg.src = it.src; lbImg.alt = it.alt || ''; lbCap.textContent = it.cap || ''; }
+		function openLb(items, i, stepCb) {
+			lbItems = items; lbI = i; onStep = stepCb || null;
+			lb.classList.toggle('single', items.length < 2);
 			renderLb();
 			lastFocus = document.activeElement;
-			lb.classList.add('is-open');
-			lb.setAttribute('aria-hidden', 'false');
+			lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
 			document.body.style.overflow = 'hidden';
-			lb.querySelector('.lb-close').focus();
+			$('.lb-close', lb).focus();
 		}
 		function closeLb() {
-			lb.classList.remove('is-open');
-			lb.setAttribute('aria-hidden', 'true');
+			lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true');
 			document.body.style.overflow = '';
 			if (lastFocus) lastFocus.focus();
 		}
-		function stepLb(d) {
-			lbIndex = (lbIndex + d + slides.length) % slides.length;
-			renderLb();
-			goTo(lbIndex);
-		}
-
-		lb.querySelector('.lb-close').addEventListener('click', closeLb);
-		lb.querySelector('.lb-prev').addEventListener('click', function () { stepLb(-1); });
-		lb.querySelector('.lb-next').addEventListener('click', function () { stepLb(1); });
-		lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-		document.addEventListener('keydown', function (e) {
+		function stepLb(d) { lbI = (lbI + d + lbItems.length) % lbItems.length; renderLb(); if (onStep) onStep(lbI); }
+		$('.lb-close', lb).addEventListener('click', closeLb);
+		$('.lb-prev', lb).addEventListener('click', () => stepLb(-1));
+		$('.lb-next', lb).addEventListener('click', () => stepLb(1));
+		lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+		document.addEventListener('keydown', e => {
 			if (!lb.classList.contains('is-open')) return;
 			if (e.key === 'Escape') closeLb();
 			if (e.key === 'ArrowLeft') stepLb(-1);
 			if (e.key === 'ArrowRight') stepLb(1);
+		});
+
+		$('#sheetBtn').addEventListener('click', () => {
+			if (document.documentElement.classList.contains('no-sheet')) return say('Upload ' + SHEET + ' first');
+			openLb([{ src: SHEET, alt: 'The full AIM Explorer mascot sticker sheet', cap: 'The full sticker sheet' }], 0);
+		});
+
+		/* =========================================================
+		   FEED FAN
+		   ========================================================= */
+		const fan = $('#fan'), posts = $$('.post', fan);
+		const postItems = posts.map(p => { const img = $('img', p); return { src: img.getAttribute('src'), alt: img.alt, cap: '' }; });
+		posts.forEach((p, i) => {
+			const img = $('img', p);
+			p.setAttribute('aria-label', 'Open post ' + (i + 1) + ' full size');
+			p.dataset.missing = 'Upload ' + img.getAttribute('src');
+			watchImg(img, () => p.classList.add('missing'));
+			p.addEventListener('click', () => { if (!p.classList.contains('missing')) openLb(postItems.filter((_, j) => !posts[j].classList.contains('missing')), posts.filter(q => !q.classList.contains('missing')).indexOf(p)); });
+		});
+
+		/* =========================================================
+		   WEEKLY CAROUSEL
+		   ========================================================= */
+		const track = $('.wk-track'), slides = $$('.wk-slide', track), dotsWrap = $('.wk-dots');
+		const prevBtn = $('.wk-prev'), nextBtn = $('.wk-next');
+		let cur = 0;
+		slides.forEach((slide, i) => {
+			const frame = $('.wk-frame', slide), img = $('img', slide);
+			frame.dataset.missing = 'Image not found: upload ' + img.getAttribute('src') + ' to your GitHub repo';
+			const setBg = () => { frame.classList.remove('is-missing'); frame.style.setProperty('--bg', `url("${img.currentSrc || img.src}")`); };
+			const missing = () => frame.classList.add('is-missing');
+			if (img.complete) { img.naturalWidth ? setBg() : missing(); }
+			img.addEventListener('load', setBg); img.addEventListener('error', missing);
+			const dot = document.createElement('button');
+			dot.type = 'button'; dot.className = 'wk-dot';
+			dot.setAttribute('aria-label', 'Go to ' + $('figcaption', slide).textContent);
+			dot.addEventListener('click', () => goTo(i));
+			dotsWrap.appendChild(dot);
+			frame.addEventListener('click', () => {
+				if (frame.classList.contains('is-missing')) return;
+				if (i !== cur) goTo(i); else openWeekly(i);
+			});
+		});
+		const dots = [...dotsWrap.children];
+		function weeklyItems() { return slides.map(s => ({ src: $('img', s).src, alt: $('img', s).alt, cap: $('figcaption', s).textContent })); }
+		function openWeekly(i) { if ($('.wk-frame', slides[i]).classList.contains('is-missing')) return; openLb(weeklyItems(), i, goTo); }
+		function goTo(i) {
+			i = Math.max(0, Math.min(slides.length - 1, i));
+			const s = slides[i];
+			track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+		}
+		function update() {
+			const c = track.scrollLeft + track.clientWidth / 2;
+			let best = 0, bd = Infinity;
+			slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
+			cur = best;
+			slides.forEach((s, i) => s.classList.toggle('is-active', i === best));
+			dots.forEach((d, i) => d.classList.toggle('is-active', i === best));
+			prevBtn.disabled = best === 0; nextBtn.disabled = best === slides.length - 1;
+		}
+		let raf2;
+		track.addEventListener('scroll', () => { cancelAnimationFrame(raf2); raf2 = requestAnimationFrame(update); }, { passive: true });
+		prevBtn.addEventListener('click', () => goTo(cur - 1));
+		nextBtn.addEventListener('click', () => goTo(cur + 1));
+		track.addEventListener('keydown', e => {
+			if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+			if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+			if (e.key === 'Enter') openWeekly(cur);
+		});
+		update();
+
+		/* =========================================================
+		   VISIBILITY + MAIN LOOP
+		   ========================================================= */
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(es => es.forEach(e => {
+				if (e.target === orbit) orbitVisible = e.isIntersecting;
+				if (e.target === stage) stageVisible = e.isIntersecting;
+				if (e.target === fan && e.isIntersecting) fan.classList.add('dealt');
+			}), { threshold: .15 }).observe(orbit);
+			const io2 = new IntersectionObserver(es => es.forEach(e => {
+				if (e.target === stage) stageVisible = e.isIntersecting;
+				if (e.target === fan && e.isIntersecting) { fan.classList.add('dealt'); io2.unobserve(fan); }
+			}), { threshold: .2 });
+			io2.observe(stage); io2.observe(fan);
+		} else { stageVisible = true; fan.classList.add('dealt'); }
+
+		function loop(t) {
+			const dt = Math.min(50, t - (lastT || t)); lastT = t;
+			drawStars(t);
+			if (orbitVisible) placeSats(dt);
+			if (stageVisible) drawFx(dt);
+			requestAnimationFrame(loop);
+		}
+		requestAnimationFrame(loop);
+
+		let rz = 0;
+		addEventListener('resize', () => {
+			clearTimeout(rz);
+			rz = setTimeout(() => { sizeStars(); sizeFx(); resetFx(); update(); placeRider(); starFade(); }, 150);
 		});
 	})();
 	</script>
