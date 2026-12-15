@@ -1,220 +1,782 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
 	<title>Girls Who Code | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 	<style>
-		*, body, p, li, a { font-family: 'Inter', sans-serif !important; color: #000 !important; }
-		h1, h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 700 !important; }
-		p, li { line-height: 1.8 !important; }
+		/* =========================================================
+		   GIRLS WHO CODE — a retro computer you play with
+		   insert a floppy disk → a program loads on the screen
+		   terminal · web editor · cipher · data chart · mini game
+		   then the sisterhood story comes out of the printer
+		   ========================================================= */
 
+		:root {
+			--ink: #1b1530;
+			--purple: #7b2ff7;
+			--pink: #ff5fa2;
+			--pink-l: #ff8fc7;
+			--yellow: #ffd84d;
+			--blue: #4cc9f0;
+			--mint: #c9ffd9;
+			--case: #efe5ff;
+			--case-d: #d8c6fb;
+			--screen: #140d28;
+			--pixel: 'Pixelify Sans', 'Inter', sans-serif;
+			--mono: 'IBM Plex Mono', ui-monospace, monospace;
+			--sans: 'Inter', system-ui, sans-serif;
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
 		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
+			margin: 0;
+			font-family: var(--sans);
+			color: #000;
+			overflow-x: hidden;
+			background-color: #fff;
+			background-image:
+				linear-gradient(rgba(123, 47, 247, 0.05) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(123, 47, 247, 0.05) 1px, transparent 1px),
+				linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
+			background-size: 24px 24px, 24px 24px, 100% 100%;
 		}
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+		.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+		h2 { margin: 0; font-family: var(--pixel); font-weight: 700; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
 
-		.page-wrap { max-width: 760px; margin: 0 auto; padding: 80px 30px 100px; }
+		.back { display: flex; flex-wrap: wrap; gap: 24px; }
+		.back a { font-weight: 600; text-decoration: none; border-bottom: 2px solid #000; padding-bottom: 1px; }
+		.back a:hover { border-bottom-style: dashed; }
 
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
-			margin-right: 24px;
-			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-		}
+		/* floating pixel hearts */
+		.px-heart { position: absolute; width: 28px; height: 24px; opacity: 0.8; animation: float 7s ease-in-out infinite; animation-delay: var(--d); pointer-events: none; }
+		@keyframes float { 50% { transform: translateY(-14px) rotate(6deg); } }
 
-		h1 { font-size: 2.6em; margin-bottom: 0.1em; }
-		.exp-date { display: block; font-weight: 700; margin-bottom: 1.5em; }
-		.page-intro { font-size: 1.15em; font-weight: 400 !important; margin-bottom: 2em; }
+		/* ---------- hero + computer ---------- */
+		.hero { position: relative; padding: 34px 0 60px; }
+		.hero-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 50px; align-items: start; margin-top: 44px; }
+		.kicker { margin: 0; font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: var(--purple); }
+		.hero h1 { margin: 10px 0 0; font-family: var(--pixel); font-weight: 700; font-size: clamp(3rem, 6vw, 4.8rem); line-height: 0.95; }
+		.exp-date { display: inline-block; margin-top: 18px; padding: 5px 12px; border: 2px solid #000; border-radius: 8px; background: var(--yellow); font-family: var(--mono); font-weight: 700; box-shadow: 3px 3px 0 #000; }
+		.intro { margin: 24px 0 0; font-size: 1.1rem; line-height: 1.8; }
+		.how { display: flex; gap: 12px; align-items: flex-start; margin-top: 28px; padding: 16px 18px; border: 2px solid #000; border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 var(--purple); font-size: 0.98rem; line-height: 1.55; }
+		.how svg { flex-shrink: 0; width: 34px; height: 34px; }
+		.how b { font-family: var(--pixel); font-weight: 700; }
+		.gwc-link { display: inline-block; margin-top: 18px; font-weight: 600; text-decoration: none; border-bottom: 2px solid #000; }
 
-		.coming-soon {
-			margin-top: 3em;
-			padding: 24px;
-			border: 1px dashed rgba(0,0,0,0.3);
-			border-radius: 8px;
-			text-align: center;
-			font-style: italic;
-		}
-
-		/* ---------- Sisterhood copy ---------- */
-		.section-title { font-size: 1.6em; margin: 2.2em 0 0.6em; }
-
-		/* ---------- Desktop PC illustration ---------- */
-		.pc-wrap {
-			margin: 2.6em 0 3em;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-		}
-
+		.computer { width: 100%; max-width: 720px; margin: 0 auto; }
 		.monitor {
-			width: 100%;
-			max-width: 640px;
-			background: #1c1c22;
-			border-radius: 18px;
-			padding: 16px 16px 22px;
-			box-sizing: border-box;
-			position: relative;
+			padding: 24px 24px 0;
+			border-radius: 30px 30px 18px 18px;
+			background: linear-gradient(#f6f0ff, var(--case-d));
+			box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 0 rgba(60, 20, 120, 0.08), 0 30px 60px -34px rgba(80, 40, 140, 0.55);
 		}
-		.monitor::after {
-			content: "";
-			position: absolute;
-			top: 8px; left: 50%;
-			transform: translateX(-50%);
-			width: 40px; height: 5px;
-			border-radius: 3px;
-			background: rgba(255,255,255,0.12);
-		}
-
+		.bezel { padding: 16px; border-radius: 22px; background: #c4adf2; box-shadow: inset 0 5px 12px rgba(60, 20, 120, 0.35); }
 		.screen {
-			background: #fff;
-			border-radius: 8px;
-			overflow: hidden;
 			position: relative;
-			aspect-ratio: 16 / 10;
-			border: 2px solid #000;
+			aspect-ratio: 4 / 3;
+			overflow: hidden;
+			border-radius: 18px / 16px;
+			background: radial-gradient(120% 100% at 50% 40%, #22164a 0%, var(--screen) 70%);
+			box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75);
+			color: var(--mint);
 		}
-		.screen iframe {
-			width: 100%;
-			height: 100%;
-			border: 0;
-			display: block;
-		}
-		.screen-fallback {
+		.screen::after {
+			content: '';
 			position: absolute;
 			inset: 0;
+			z-index: 20;
+			pointer-events: none;
+			background:
+				repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+				radial-gradient(130% 110% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.45));
+		}
+		.chin { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 14px; }
+		.plate { font-family: var(--pixel); font-weight: 700; font-size: 0.95rem; color: #6c4fb0; letter-spacing: 0.06em; }
+		.power { display: flex; align-items: center; gap: 8px; font-family: var(--pixel); font-size: 0.75rem; color: #6c4fb0; }
+		.power i { width: 10px; height: 10px; border-radius: 50%; background: #5df29b; box-shadow: 0 0 8px #5df29b; }
+		.neck { width: 34%; height: 14px; margin: 0 auto; background: linear-gradient(#cdb8f7, #bea4f2); }
+		.base {
 			display: flex;
-			flex-direction: column;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			height: 80px;
+			padding: 0 26px;
+			border-radius: 14px;
+			background: linear-gradient(#f3ecff, var(--case-d));
+			box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), 0 24px 40px -26px rgba(80, 40, 140, 0.55);
+		}
+		.drive { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #e2d4fd; box-shadow: inset 0 2px 4px rgba(60, 20, 120, 0.18); }
+		.slot { width: 150px; height: 10px; border-radius: 3px; background: #2a1f45; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6); }
+		.drive-led { width: 10px; height: 10px; border-radius: 50%; background: #8f7cb8; }
+		.drive-led.on { background: var(--yellow); box-shadow: 0 0 10px var(--yellow); animation: blink 0.14s steps(1) infinite alternate; }
+		@keyframes blink { to { opacity: 0.3; } }
+		.vents { flex: 1; max-width: 200px; height: 34px; background: repeating-linear-gradient(90deg, rgba(108, 79, 176, 0.35) 0 4px, transparent 4px 10px); border-radius: 4px; }
+		.drive-name { font-family: var(--pixel); font-size: 0.8rem; color: #6c4fb0; min-width: 90px; }
+
+		/* floppies */
+		.disks { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 30px; }
+		.disk { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; }
+		.floppy {
+			position: relative;
+			display: block;
+			width: 88px;
+			height: 92px;
+			background: var(--dc);
+			clip-path: polygon(0 0, 87% 0, 100% 12%, 100% 100%, 0 100%);
+			border-radius: 4px;
+			transition: transform 0.25s ease;
+		}
+		.disk:hover .floppy { transform: translateY(-6px) rotate(-3deg); }
+		.disk-shadow { filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.85)); }
+		.floppy .shutter { position: absolute; top: 0; left: 22%; width: 52%; height: 34%; border-radius: 0 0 3px 3px; background: linear-gradient(#f1f3f6, #b5bcc7); }
+		.floppy .shutter::after { content: ''; position: absolute; top: 18%; right: 16%; width: 22%; height: 60%; border-radius: 1px; background: #3a3550; }
+		.floppy .label {
+			position: absolute;
+			left: 10%;
+			right: 10%;
+			bottom: 8%;
+			height: 46%;
+			display: flex;
 			align-items: center;
 			justify-content: center;
-			gap: 10px;
-			padding: 20px;
-			text-align: center;
-			background: linear-gradient(135deg, #ffe9f5, #eaf5ff);
-			font-size: 0.9em;
-		}
-		.screen-fallback a {
-			font-weight: 700;
-			border-bottom: 2px solid #000;
-			text-decoration: none !important;
-		}
-
-		/* stand */
-		.stand-neck {
-			width: 22px;
-			height: 34px;
-			background: #1c1c22;
-			margin: 0 auto;
-			clip-path: polygon(30% 0, 70% 0, 100% 100%, 0% 100%);
-		}
-		.stand-base {
-			width: 150px;
-			height: 12px;
-			background: #1c1c22;
-			border-radius: 999px;
-			margin: 0 auto 30px;
-		}
-
-		/* keyboard + mouse row */
-		.desk-row {
-			display: flex;
-			align-items: flex-end;
-			justify-content: center;
-			gap: 24px;
-			flex-wrap: wrap;
-		}
-
-		.keyboard {
-			background: #e6e2da;
-			border: 1px solid rgba(0,0,0,0.15);
-			border-radius: 10px;
-			padding: 10px;
-			display: grid;
-			grid-template-columns: repeat(12, 1fr);
-			gap: 5px;
-			width: 320px;
-		}
-		.keyboard .key {
-			background: #fbfaf7;
-			border: 1px solid rgba(0,0,0,0.15);
+			padding: 2px;
 			border-radius: 3px;
-			height: 16px;
-		}
-		.keyboard .key.wide { grid-column: span 3; }
-		.keyboard .key.space { grid-column: span 6; }
-
-		.mouse {
-			width: 46px;
-			height: 74px;
-			background: #e6e2da;
-			border: 1px solid rgba(0,0,0,0.15);
-			border-radius: 24px 24px 30px 30px;
-			position: relative;
-			flex-shrink: 0;
-		}
-		.mouse::before {
-			content: "";
-			position: absolute;
-			top: 10px; left: 50%;
-			transform: translateX(-50%);
-			width: 2px; height: 18px;
-			background: rgba(0,0,0,0.25);
-		}
-
-		.pc-caption {
-			margin-top: 22px;
-			font-size: 0.9em !important;
-			font-style: italic;
-			opacity: 0.65;
+			background: #fff;
+			color: var(--ink);
+			font-family: var(--pixel);
+			font-size: 0.74rem;
+			font-weight: 700;
+			line-height: 1.05;
 			text-align: center;
 		}
+		.floppy .label::before { content: ''; position: absolute; top: 4px; left: 4px; right: 4px; height: 3px; background: var(--dc); border-radius: 2px; }
+		.disk small { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+		.disk.in .floppy { opacity: 0.22; }
+		.disk.in small::after { content: ' · in drive'; color: var(--purple); }
+		.flying { position: fixed; z-index: 90; pointer-events: none; }
 
-		@media (max-width: 480px) {
-			.keyboard { width: 240px; }
+		/* screen apps */
+		.app { position: absolute; inset: 0; display: none; flex-direction: column; }
+		.app.on { display: flex; }
+		.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: #2a1d4d; color: var(--yellow); font-family: var(--pixel); font-size: 0.95rem; }
+		.app-bar span:last-child { color: #b9a6e8; font-size: 0.8rem; }
+		.app-body { position: relative; flex: 1; min-height: 0; overflow: auto; }
+		.loading { position: absolute; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--screen); font-family: var(--pixel); font-size: 1.3rem; color: var(--yellow); }
+		.loading.on { display: flex; }
+		.loading i { display: block; width: 60%; height: 16px; border: 2px solid var(--yellow); padding: 2px; }
+		.loading b { display: block; width: 0; height: 100%; background: repeating-linear-gradient(90deg, var(--yellow) 0 10px, transparent 10px 13px); }
+
+		/* terminal */
+		.term { height: 100%; padding: 14px 16px; overflow-y: auto; font-family: var(--mono); font-size: 0.95rem; line-height: 1.55; color: var(--mint); text-shadow: 0 0 6px rgba(140, 255, 190, 0.45); cursor: text; }
+		.term .ln { white-space: pre-wrap; word-break: break-word; }
+		.term .p { color: var(--pink-l); text-shadow: 0 0 6px rgba(255, 143, 199, 0.5); }
+		.term .y { color: var(--yellow); text-shadow: 0 0 6px rgba(255, 216, 77, 0.45); }
+		.term .dim { color: #8f86b3; text-shadow: none; }
+		.term-row { display: flex; gap: 8px; }
+		.term-row input { flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--mint); caret-color: var(--pink-l); font: inherit; text-shadow: inherit; }
+
+		/* web editor */
+		.web { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+		.web textarea { width: 100%; height: 100%; padding: 12px; resize: none; border: 0; outline: none; background: #1d1538; color: #f3eaff; font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; }
+		.web iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+
+		/* cipher */
+		.cyber { display: flex; flex-direction: column; justify-content: center; gap: 16px; height: 100%; padding: 18px 24px; font-family: var(--mono); }
+		.cyber small { color: #b9a6e8; font-size: 0.78rem; }
+		.cipher { font-family: var(--pixel); font-size: clamp(1rem, 2.6vw, 1.6rem); color: var(--pink-l); letter-spacing: 0.06em; word-break: break-word; }
+		.plain { font-family: var(--pixel); font-size: clamp(1rem, 2.6vw, 1.6rem); color: var(--mint); letter-spacing: 0.06em; min-height: 1.3em; word-break: break-word; }
+		.dial { display: flex; align-items: center; gap: 12px; }
+		.dial input { flex: 1; accent-color: var(--yellow); }
+		.dial b { min-width: 3.4em; color: var(--yellow); font-family: var(--pixel); font-size: 1.1rem; }
+		.status { font-family: var(--pixel); font-size: 1.1rem; color: #b9a6e8; }
+		.cyber.cracked .status { color: #5df29b; animation: glow 0.8s ease 2; }
+		.cyber.cracked .plain { color: #5df29b; }
+		@keyframes glow { 50% { text-shadow: 0 0 14px #5df29b; } }
+
+		/* data */
+		.data { display: grid; grid-template-rows: auto 1fr; gap: 10px; height: 100%; padding: 12px 14px; }
+		.data textarea { width: 100%; height: 64px; padding: 8px 10px; resize: none; border: 1px solid #3c2d6b; border-radius: 6px; outline: none; background: #1d1538; color: #f3eaff; font-family: var(--mono); font-size: 0.78rem; line-height: 1.4; }
+		.chart { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 3px; align-items: end; min-height: 0; padding-bottom: 18px; position: relative; }
+		.bar { position: relative; height: 100%; display: flex; align-items: flex-end; }
+		.bar i { display: block; width: 100%; height: 0; border-radius: 2px 2px 0 0; background: var(--blue); transition: height 0.4s ease; }
+		.bar.top i { background: var(--pink-l); }
+		.bar span { position: absolute; bottom: -17px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 0.62rem; color: #b9a6e8; }
+		.data-note { position: absolute; top: 0; right: 0; font-family: var(--mono); font-size: 0.72rem; color: #b9a6e8; text-align: right; }
+
+		/* game */
+		.game { position: relative; height: 100%; }
+		.game canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+		.game-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: rgba(20, 13, 40, 0.82); font-family: var(--pixel); }
+		.game-over b { font-size: clamp(1.3rem, 3vw, 2rem); color: var(--yellow); }
+		.game-over p { margin: 0; max-width: 360px; font-family: var(--mono); font-size: 0.8rem; color: #cfc3f0; line-height: 1.5; }
+		.game-over button { padding: 8px 18px; border: 2px solid var(--yellow); background: transparent; color: var(--yellow); font-family: var(--pixel); font-size: 1rem; cursor: pointer; }
+		.game-over button:hover { background: var(--yellow); color: var(--ink); }
+		.game-hud { position: absolute; top: 8px; left: 12px; right: 12px; display: flex; justify-content: space-between; font-family: var(--pixel); color: var(--yellow); pointer-events: none; }
+
+		/* ---------- printer ---------- */
+		.print-sec { padding: 70px 0 60px; }
+		.print-head { text-align: center; }
+		.print-head p { margin: 10px 0 0; font-family: var(--mono); color: #4b3c73; }
+		.printer { position: relative; max-width: 760px; margin: 40px auto 0; }
+		.printer-body {
+			position: relative;
+			z-index: 2;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 96px;
+			padding: 0 28px;
+			border-radius: 18px 18px 10px 10px;
+			background: linear-gradient(#f6f0ff, var(--case-d));
+			box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.9), 0 20px 30px -24px rgba(80, 40, 140, 0.6);
+		}
+		.printer-body .plate { font-size: 1rem; }
+		.printer-body .pled { width: 10px; height: 10px; border-radius: 50%; background: #8f7cb8; }
+		.printing .printer-body .pled { background: #5df29b; box-shadow: 0 0 8px #5df29b; animation: blink 0.3s steps(1) infinite alternate; }
+		.printer-slot { position: absolute; left: 6%; right: 6%; bottom: 14px; height: 10px; border-radius: 4px; background: #2a1f45; }
+		.print-head-bar { position: absolute; left: 8%; bottom: 26px; width: 34px; height: 10px; border-radius: 3px; background: #6c4fb0; }
+		.printing .print-head-bar { animation: head 0.7s ease-in-out infinite alternate; }
+		@keyframes head { to { left: calc(92% - 34px); } }
+		.paper-wrap { position: relative; z-index: 1; margin: -14px 8% 0; overflow: hidden; height: 0; transition: height 3.2s linear; }
+		.paper {
+			position: relative;
+			padding: 40px 54px 36px;
+			background-color: #fff;
+			background-image:
+				radial-gradient(circle at 18px 12px, #e8e0f5 5px, transparent 5.5px),
+				radial-gradient(circle at calc(100% - 18px) 12px, #e8e0f5 5px, transparent 5.5px),
+				repeating-linear-gradient(to bottom, rgba(201, 255, 217, 0.55) 0 54px, transparent 54px 108px);
+			background-size: 100% 24px, 100% 24px, 100% 100%;
+			background-repeat: repeat-y, repeat-y, repeat;
+			box-shadow: 0 20px 40px -26px rgba(80, 40, 140, 0.6);
+			font-family: var(--mono);
+			font-size: 1rem;
+			line-height: 27px;
+			color: #2a2440;
+		}
+		.paper::before, .paper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 36px; border-right: 1px dashed #d9cdef; left: 0; }
+		.paper::after { left: auto; right: 0; border-right: 0; border-left: 1px dashed #d9cdef; }
+		.paper p { margin: 0 0 27px; }
+		.paper .ph { font-weight: 700; color: var(--purple); }
+		.paper .end { margin: 0; text-align: center; color: #8f86b3; }
+
+		/* ---------- footer ---------- */
+		.foot { padding: 30px 0 90px; text-align: center; }
+		.foot .bye { margin: 10px 0 0; font-family: var(--mono); font-weight: 700; }
+		.foot .back { justify-content: center; margin-top: 26px; }
+
+		/* ---------- responsive ---------- */
+		@media (max-width: 980px) {
+			.hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+		}
+		@media (max-width: 600px) {
+			.wrap { padding: 0 16px; }
+			.monitor { padding: 14px 14px 0; border-radius: 22px 22px 14px 14px; }
+			.bezel { padding: 10px; border-radius: 16px; }
+			.base { height: 62px; padding: 0 14px; }
+			.slot { width: 90px; }
+			.vents, .drive-name { display: none; }
+			.term { font-size: 0.74rem; padding: 10px 12px; }
+			.app-bar { font-size: 0.78rem; padding: 6px 10px; }
+			.app-bar span:last-child { display: none; }
+			.web { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+			.web textarea { font-size: 0.68rem; padding: 8px; }
+			.cyber { padding: 12px 14px; gap: 10px; }
+			.data textarea { height: 46px; font-size: 0.68rem; }
+			.disks { gap: 8px; flex-wrap: nowrap; }
+			.disk { width: 58px; }
+			.floppy { width: 58px; height: 62px; }
+			.floppy .label { font-size: 0.52rem; }
+			.disk small { font-size: 0.62rem; }
+			.disk.in small::after { content: ''; }
+			.px-heart.m-hide { display: none; }
+			.paper { padding: 30px 46px 28px; font-size: 0.88rem; line-height: 24px; }
+			.paper p { margin-bottom: 24px; }
+			.paper-wrap { margin: -14px 3% 0; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
-		<a href="index.html" class="back-link">&larr; Back to Home</a>
-		<a href="index.html#experience" class="back-link">&larr; Back to Experience</a>
 
-		<h1>Alumni &amp; Scholar | Girls Who Code</h1>
-		<span class="exp-date">Jun 2023 - Sep 2023</span>
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<defs>
+			<symbol id="pxHeart" viewBox="0 0 7 6" shape-rendering="crispEdges">
+				<path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="currentColor"/>
+				<path d="M1 1h1v1H1z" fill="#fff" opacity=".7"/>
+			</symbol>
+		</defs>
+	</svg>
 
-		<p class="page-intro">Immersed myself in an incredible sisterhood of code! From building game projects in partnership with the London Stock Exchange Group to mastering Web Development, Cybersecurity, and Data Science tracks, this community ignited my lifelong love for creative tech problem-solving.</p>
 
-		<div class="pc-wrap">
-			<div class="monitor">
-				<div class="screen">
-					<iframe src="https://girlswhocode.com/" title="Girls Who Code" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-					<div class="screen-fallback">
-						<span>If the site doesn't load here, most browsers block it from being shown inside another page.</span>
-						<a href="https://girlswhocode.com/" target="_blank" rel="noopener">Open girlswhocode.com directly &rarr;</a>
+	<!-- ================= HERO + COMPUTER ================= -->
+	<header class="hero">
+		<svg class="px-heart m-hide" style="left:3%; top:180px; --d:0s; color:#ff8fc7"><use href="#pxHeart"/></svg>
+		<svg class="px-heart m-hide" style="left:38%; top:60px; --d:-2s; color:#a06bff; width:20px; height:17px"><use href="#pxHeart"/></svg>
+		<svg class="px-heart" style="right:4%; top:110px; --d:-4s; color:#ffd84d"><use href="#pxHeart"/></svg>
+		<svg class="px-heart m-hide" style="left:30%; bottom:40px; --d:-1s; color:#4cc9f0; width:22px; height:19px"><use href="#pxHeart"/></svg>
+
+		<div class="wrap">
+			<nav class="back" aria-label="Back">
+				<a href="index.html">&larr; Back to Home</a>
+				<a href="index.html#experience">&larr; Back to Experience</a>
+			</nav>
+
+			<div class="hero-grid">
+				<div>
+					<!-- ✏️ EDIT: organisation, title, dates, intro -->
+					<p class="kicker">&lt;Girls Who Code /&gt;</p>
+					<h1>Alumni &amp; Scholar</h1>
+					<span class="exp-date">Jun 2023 – Sep 2023</span>
+					<p class="intro">Immersed myself in an incredible sisterhood of code! From building game projects in partnership with the London Stock Exchange Group to mastering Web Development, Cybersecurity, and Data Science tracks, this community ignited my lifelong love for creative tech problem-solving.</p>
+					<div class="how">
+						<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h10l2 2v12H2z" fill="#a06bff"/><path d="M5 1h5v4H5z" fill="#dfe3ea"/><path d="M8 2h1v2H8z" fill="#3a3550"/><path d="M4 8h8v6H4z" fill="#fff"/><path d="M5 10h6v1H5zM5 12h4v1H5z" fill="#a06bff"/></svg>
+						<span><b>Insert a disk.</b> Each floppy under the computer loads one of the tracks I learned. You can also type <code>help</code> in the terminal.</span>
+					</div>
+					<a class="gwc-link" href="https://girlswhocode.com/" target="_blank" rel="noopener">Visit girlswhocode.com &rarr;</a>
+				</div>
+
+				<div>
+					<div class="computer">
+						<div class="monitor">
+							<div class="bezel">
+								<div class="screen" id="screen">
+
+									<!-- terminal -->
+									<div class="app on" id="app-term">
+										<div class="app-bar"><span>SISTER-OS</span><span>terminal</span></div>
+										<div class="app-body">
+											<div class="term" id="term" aria-live="polite">
+												<div id="termOut"></div>
+												<div class="term-row"><span class="p">anya@sister-1:~$</span><input id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Type a command, for example help"></div>
+											</div>
+										</div>
+									</div>
+
+									<!-- web -->
+									<div class="app" id="app-web">
+										<div class="app-bar"><span>WEB.DSK</span><span>edit the code, watch it change</span></div>
+										<div class="app-body">
+											<div class="web">
+												<textarea id="webCode" spellcheck="false" aria-label="HTML code"></textarea>
+												<iframe id="webOut" title="Live preview" sandbox=""></iframe>
+											</div>
+										</div>
+									</div>
+
+									<!-- cyber -->
+									<div class="app" id="app-cyber">
+										<div class="app-bar"><span>CYBER.DSK</span><span>crack the secret message</span></div>
+										<div class="app-body">
+											<div class="cyber" id="cyber">
+												<small>Encrypted message (Caesar cipher):</small>
+												<div class="cipher" id="cipherText"></div>
+												<div class="dial">
+													<span>Shift</span>
+													<input type="range" id="shift" min="0" max="25" value="0" aria-label="Shift the letters back by">
+													<b id="shiftNum">0</b>
+												</div>
+												<small>Decoded:</small>
+												<div class="plain" id="plainText"></div>
+												<div class="status" id="cyberStatus" aria-live="polite">Slide until the message makes sense.</div>
+											</div>
+										</div>
+									</div>
+
+									<!-- data -->
+									<div class="app" id="app-data">
+										<div class="app-bar"><span>DATA.DSK</span><span>letter frequency analysis</span></div>
+										<div class="app-body">
+											<div class="data">
+												<textarea id="dataText" spellcheck="false" aria-label="Text to analyse"></textarea>
+												<div class="chart" id="chart" aria-label="Bar chart of letter counts"><span class="data-note" id="dataNote"></span></div>
+											</div>
+										</div>
+									</div>
+
+									<!-- game -->
+									<div class="app" id="app-game">
+										<div class="app-bar"><span>GAME.DSK</span><span>bug squash</span></div>
+										<div class="app-body">
+											<div class="game" id="game">
+												<canvas id="gameCanvas" aria-label="Bug squash game"></canvas>
+												<div class="game-hud"><span id="gScore">0 bugs</span><span id="gTime">20s</span></div>
+												<div class="game-over" id="gameOver">
+													<b id="gTitle">Bug squash</b>
+													<p id="gMsg">Click the bugs before they crawl away. 20 seconds. Inspired by the game projects I built with the London Stock Exchange Group.</p>
+													<button type="button" id="gStart">Start</button>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="loading" id="loading" aria-hidden="true"><span id="loadName">LOADING</span><i><b id="loadBar"></b></i></div>
+								</div>
+							</div>
+							<div class="chin"><span class="plate">SISTER-1</span><span class="power"><i></i>ON</span></div>
+						</div>
+						<div class="neck"></div>
+						<div class="base">
+							<div class="drive"><span class="slot" id="slot"></span><span class="drive-led" id="driveLed"></span></div>
+							<span class="drive-name" id="driveName">A:\ SISTER-OS</span>
+							<span class="vents"></span>
+						</div>
+					</div>
+
+					<!-- ✏️ EDIT (optional): disk colours and names -->
+					<div class="disks" role="group" aria-label="Floppy disks">
+						<button class="disk in" type="button" data-app="term" data-name="SISTER-OS" aria-label="Load the terminal"><span class="disk-shadow"><span class="floppy" style="--dc:#ffffff"><span class="shutter"></span><span class="label">SISTER<br>OS</span></span></span><small>terminal</small></button>
+						<button class="disk" type="button" data-app="web" data-name="WEB.DSK" aria-label="Load Web Development"><span class="disk-shadow"><span class="floppy" style="--dc:#ff8fc7"><span class="shutter"></span><span class="label">WEB<br>DEV</span></span></span><small>web</small></button>
+						<button class="disk" type="button" data-app="cyber" data-name="CYBER.DSK" aria-label="Load Cybersecurity"><span class="disk-shadow"><span class="floppy" style="--dc:#a06bff"><span class="shutter"></span><span class="label">CYBER<br>SEC</span></span></span><small>cyber</small></button>
+						<button class="disk" type="button" data-app="data" data-name="DATA.DSK" aria-label="Load Data Science"><span class="disk-shadow"><span class="floppy" style="--dc:#4cc9f0"><span class="shutter"></span><span class="label">DATA<br>SCI</span></span></span><small>data</small></button>
+						<button class="disk" type="button" data-app="game" data-name="GAME.DSK" aria-label="Load the mini game"><span class="disk-shadow"><span class="floppy" style="--dc:#ffd84d"><span class="shutter"></span><span class="label">GAME<br>DEV</span></span></span><small>game</small></button>
 					</div>
 				</div>
 			</div>
-			<div class="stand-neck"></div>
-			<div class="stand-base"></div>
-			<div class="desk-row">
-				<div class="keyboard">
-					<div class="key wide"></div><div class="key wide"></div><div class="key wide"></div><div class="key wide"></div>
-					<div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
-					<div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
-					<div class="key wide"></div><div class="key space"></div><div class="key wide"></div>
-				</div>
-				<div class="mouse"></div>
-			</div>
-			<p class="pc-caption">girlswhocode.com, pulled up on my old workstation</p>
 		</div>
+	</header>
 
-		<h2 class="section-title">Still Part of the Sisterhood</h2>
-		<p>I didn't just pass through Girls Who Code once — I went through two of their programs, and both left their mark. The first cracked open my curiosity about what code could actually build; the second turned that curiosity into real skill, from web development to cybersecurity to data science, alongside a room full of girls asking the same nervous, excited questions I was.</p>
-		<p>What's stayed with me longest isn't a specific lesson, though — it's the sisterhood itself. Girls Who Code was built on the idea that closing the gender gap in tech happens one relationship at a time, not just one classroom at a time, and that's exactly how it felt: less like a course I completed and more like a community I joined for good. I'm still in touch with alumni from my cohorts, still cheering on the next group of scholars, and still proud to call myself part of it.</p>
-	</div>
+
+	<!-- ================= THE SISTERHOOD, PRINTED ================= -->
+	<section class="print-sec" id="sisterhood">
+		<div class="wrap">
+			<div class="print-head">
+				<h2>Still Part of the Sisterhood</h2>
+				<p>&gt; print sisterhood.txt</p>
+			</div>
+			<div class="printer" id="printer">
+				<div class="printer-body"><span class="plate">SISTER-JET</span><span class="pled"></span><span class="print-head-bar"></span><span class="printer-slot"></span></div>
+				<div class="paper-wrap" id="paperWrap">
+					<div class="paper" id="paper">
+						<!-- ✏️ EDIT: your two paragraphs -->
+						<p class="ph">sisterhood.txt</p>
+						<p>I didn't just pass through Girls Who Code once — I went through two of their programs, and both left their mark. The first cracked open my curiosity about what code could actually build; the second turned that curiosity into real skill, from web development to cybersecurity to data science, alongside a room full of girls asking the same nervous, excited questions I was.</p>
+						<p>What's stayed with me longest isn't a specific lesson, though — it's the sisterhood itself. Girls Who Code was built on the idea that closing the gender gap in tech happens one relationship at a time, not just one classroom at a time, and that's exactly how it felt: less like a course I completed and more like a community I joined for good. I'm still in touch with alumni from my cohorts, still cheering on the next group of scholars, and still proud to call myself part of it.</p>
+						<p class="end">-- end of printout --</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<footer class="foot">
+		<svg width="42" height="36" style="color:#ff5fa2" aria-hidden="true"><use href="#pxHeart"/></svg>
+		<p class="bye">sisterhood.exe is still running</p>
+		<nav class="back" aria-label="Back">
+			<a href="index.html#experience">&larr; Back to Experience</a>
+			<a href="index.html">&larr; Back to Home</a>
+		</nav>
+	</footer>
+
+
+	<script>
+	(function () {
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		function wait(ms) { return reduce ? 0 : ms; }
+
+		/* =========================================================
+		   TERMINAL
+		   ✏️ EDIT (optional): what each command prints
+		   ========================================================= */
+		var INTRO = document.querySelector('.intro').textContent.trim();
+		var COMMANDS = {
+			help: [['y', 'commands: whoami, about, tracks, lseg, sisterhood, disks, clear']],
+			whoami: [['', 'Anya Sinha'], ['', 'Alumni & Scholar, Girls Who Code'], ['dim', 'Jun 2023 – Sep 2023']],
+			about: [['', INTRO]],
+			tracks: [['', '1. Web Development'], ['', '2. Cybersecurity'], ['', '3. Data Science'], ['dim', 'Insert the WEB, CYBER or DATA disk to try each one.']],
+			lseg: [['', 'Built game projects in partnership with the London Stock Exchange Group.'], ['dim', 'Insert GAME.DSK for a little mini game.']],
+			sisterhood: [['', 'Two programs, one sisterhood.'], ['dim', 'Scroll down: the printer has the full story.']],
+			disks: [['', 'SISTER-OS  WEB.DSK  CYBER.DSK  DATA.DSK  GAME.DSK'], ['dim', 'Click a floppy under the computer to load it.']],
+			hello: [['', 'hi! welcome to the sisterhood <3']],
+			sudo: [['', 'nice try :)']]
+		};
+		var termOut = document.getElementById('termOut'), termIn = document.getElementById('termIn'), term = document.getElementById('term');
+		function line(cls, text) {
+			var d = document.createElement('div');
+			d.className = 'ln ' + cls;
+			d.textContent = text;
+			termOut.appendChild(d);
+			term.scrollTop = term.scrollHeight;
+			return d;
+		}
+		function echo(cmd) {
+			var d = line('', '');
+			d.innerHTML = '<span class="p">anya@sister-1:~$</span> ';
+			d.appendChild(document.createTextNode(cmd));
+		}
+		function run(raw) {
+			var cmd = raw.trim().toLowerCase();
+			echo(raw);
+			if (!cmd) return;
+			if (cmd === 'clear') { termOut.innerHTML = ''; return; }
+			var out = COMMANDS[cmd];
+			if (!out) { line('dim', 'command not found: ' + cmd + '. type help'); return; }
+			out.forEach(function (o) { line(o[0], o[1]); });
+		}
+		var hist = [], hi = 0;
+		termIn.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter') { run(termIn.value); hist.push(termIn.value); hi = hist.length; termIn.value = ''; }
+			else if (e.key === 'ArrowUp' && hi > 0) { hi--; termIn.value = hist[hi]; e.preventDefault(); }
+			else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); termIn.value = hist[hi] || ''; e.preventDefault(); }
+		});
+		term.addEventListener('click', function () { termIn.focus({ preventScroll: true }); });
+
+		// boot: types a couple of commands by itself
+		function typeCmd(cmd, done) {
+			if (reduce) { run(cmd); done(); return; }
+			var d = line('', '');
+			d.innerHTML = '<span class="p">anya@sister-1:~$</span> ';
+			var t = document.createTextNode('');
+			d.appendChild(t);
+			var i = 0;
+			var iv = setInterval(function () {
+				t.data += cmd.charAt(i++);
+				if (i >= cmd.length) {
+					clearInterval(iv);
+					setTimeout(function () {
+						d.remove();
+						run(cmd);
+						setTimeout(done, 500);
+					}, 250);
+				}
+			}, 70);
+		}
+		line('dim', 'SISTER-OS v2023  booting...');
+		setTimeout(function () {
+			line('', 'memory check ......... ok');
+			line('', 'sisterhood.sys ....... loaded');
+			setTimeout(function () { typeCmd('whoami', function () { typeCmd('help', function () {}); }); }, wait(500));
+		}, wait(600));
+
+		/* =========================================================
+		   DISKS → load a program
+		   ========================================================= */
+		var apps = document.querySelectorAll('.app'), disks = document.querySelectorAll('.disk');
+		var loading = document.getElementById('loading'), loadBar = document.getElementById('loadBar'), loadName = document.getElementById('loadName');
+		var slot = document.getElementById('slot'), driveLed = document.getElementById('driveLed'), driveName = document.getElementById('driveName');
+		var current = 'term', busy = false;
+		var onShow = {}, onHide = {};
+
+		function show(name) {
+			if (onHide[current]) onHide[current]();
+			apps.forEach(function (a) { a.classList.toggle('on', a.id === 'app-' + name); });
+			current = name;
+			if (onShow[name]) onShow[name]();
+		}
+		disks.forEach(function (d) {
+			d.addEventListener('click', function () {
+				var name = d.dataset.app;
+				if (busy || name === current) return;
+				busy = true;
+				disks.forEach(function (o) { o.classList.toggle('in', o === d); });
+				driveName.textContent = 'A:\\ ' + d.dataset.name;
+				var fl = d.querySelector('.floppy'), from = fl.getBoundingClientRect(), to = slot.getBoundingClientRect();
+				function load() {
+					driveLed.classList.add('on');
+					loadName.textContent = 'LOADING ' + d.dataset.name;
+					loadBar.style.width = '0';
+					loading.classList.add('on');
+					var start = performance.now(), D = wait(900);
+					(function tick(now) {
+						var p = D ? Math.min(1, (now - start) / D) : 1;
+						loadBar.style.width = (p * 100) + '%';
+						if (p < 1) { requestAnimationFrame(tick); return; }
+						loading.classList.remove('on');
+						driveLed.classList.remove('on');
+						show(name);
+						busy = false;
+					})(start);
+				}
+				if (reduce) { load(); return; }
+				var ghost = fl.cloneNode(true);
+				ghost.classList.add('flying');
+				ghost.style.left = from.left + 'px';
+				ghost.style.top = from.top + 'px';
+				ghost.style.width = from.width + 'px';
+				ghost.style.height = from.height + 'px';
+				document.body.appendChild(ghost);
+				var dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top - from.top - from.height * 0.15;
+				var anim = ghost.animate([
+					{ transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+					{ transform: 'translate(' + dx + 'px,' + (dy - 40) + 'px) rotate(-6deg) scale(0.7)', opacity: 1, offset: 0.6 },
+					{ transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0) scale(0.62, 0.05)', opacity: 0.6 }
+				], { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' });
+				anim.onfinish = function () { ghost.remove(); load(); };
+			});
+		});
+
+		/* ---------- WEB.DSK ---------- */
+		var webCode = document.getElementById('webCode'), webOut = document.getElementById('webOut');
+		// ✏️ EDIT (optional): starter code
+		webCode.value = '<h1>Hello, sisterhood!</h1>\n<p>Change this text and watch the preview update.</p>\n<button>I code!</button>\n\n<style>\n  body { font-family: sans-serif; background: #ffe9f5; padding: 10px; }\n  h1 { color: #7b2ff7; }\n  button { background: #ffd84d; border: 2px solid #000; padding: 8px 14px; }\n</style>';
+		var wt;
+		function renderWeb() { webOut.srcdoc = webCode.value; }
+		webCode.addEventListener('input', function () { clearTimeout(wt); wt = setTimeout(renderWeb, 250); });
+		onShow.web = renderWeb;
+
+		/* ---------- CYBER.DSK ---------- */
+		// ✏️ EDIT (optional): the secret message and the key
+		var SECRET = 'WELCOME TO THE SISTERHOOD OF CODE', KEY = 7;
+		function caesar(s, k) { return s.replace(/[A-Z]/g, function (c) { return String.fromCharCode((c.charCodeAt(0) - 65 + k + 26) % 26 + 65); }); }
+		var CIPHER = caesar(SECRET, KEY);
+		var cyber = document.getElementById('cyber'), shift = document.getElementById('shift');
+		document.getElementById('cipherText').textContent = CIPHER;
+		function decode() {
+			var k = parseInt(shift.value, 10);
+			document.getElementById('shiftNum').textContent = k;
+			document.getElementById('plainText').textContent = caesar(CIPHER, -k);
+			var ok = k === KEY;
+			cyber.classList.toggle('cracked', ok);
+			document.getElementById('cyberStatus').textContent = ok ? 'ACCESS GRANTED. Welcome in!' : 'Slide until the message makes sense. Stuck? Try DATA.DSK.';
+		}
+		shift.addEventListener('input', decode);
+		decode();
+
+		/* ---------- DATA.DSK ---------- */
+		var dataText = document.getElementById('dataText'), chart = document.getElementById('chart'), dataNote = document.getElementById('dataNote');
+		dataText.value = INTRO;
+		var bars = [];
+		for (var i = 0; i < 26; i++) {
+			var b = document.createElement('div');
+			b.className = 'bar';
+			b.innerHTML = '<i></i><span>' + String.fromCharCode(65 + i) + '</span>';
+			chart.appendChild(b);
+			bars.push(b);
+		}
+		function analyse() {
+			var counts = new Array(26).fill(0);
+			dataText.value.toUpperCase().replace(/[A-Z]/g, function (c) { counts[c.charCodeAt(0) - 65]++; });
+			var max = Math.max.apply(null, counts) || 1;
+			var order = counts.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+			var top = order.slice(0, 3).filter(function (o) { return o[0] > 0; }).map(function (o) { return o[1]; });
+			bars.forEach(function (b, i) {
+				b.querySelector('i').style.height = (counts[i] / max * 100) + '%';
+				b.classList.toggle('top', top.indexOf(i) > -1);
+				b.title = String.fromCharCode(65 + i) + ': ' + counts[i];
+			});
+			dataNote.textContent = top.length ? 'most common: ' + top.map(function (i) { return String.fromCharCode(65 + i); }).join(', ') : 'type something';
+		}
+		dataText.addEventListener('input', analyse);
+		onShow.data = function () { setTimeout(analyse, 30); };
+
+		/* ---------- GAME.DSK ---------- */
+		var canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+		var gameOver = document.getElementById('gameOver'), gScore = document.getElementById('gScore'), gTime = document.getElementById('gTime');
+		var bugs = [], splats = [], score = 0, endAt = 0, running = false, lastSpawn = 0, raf = 0;
+		var BUG = ['..1..1..', '...11...', '.122221.', '12233221', '.122221.', '12222221', '.122221.', '..1..1..'];
+		var BUGC = { 1: '#ff8fc7', 2: '#a06bff', 3: '#ffd84d' };
+		function sizeGame() {
+			var r = canvas.getBoundingClientRect();
+			canvas.width = Math.max(1, Math.round(r.width));
+			canvas.height = Math.max(1, Math.round(r.height));
+			ctx.imageSmoothingEnabled = false;
+		}
+		function drawBug(b) {
+			var px = b.size / 8;
+			ctx.save();
+			ctx.translate(b.x, b.y);
+			ctx.rotate(b.a + Math.PI / 2);
+			for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
+				var c = BUG[y].charAt(x);
+				if (c === '.') continue;
+				ctx.fillStyle = BUGC[c];
+				ctx.fillRect((x - 4) * px, (y - 4) * px, px + 0.5, px + 0.5);
+			}
+			ctx.restore();
+		}
+		function loop(now) {
+			if (!running) return;
+			var W = canvas.width, H = canvas.height;
+			ctx.clearRect(0, 0, W, H);
+			var left = Math.max(0, Math.ceil((endAt - now) / 1000));
+			gTime.textContent = left + 's';
+			if (now - lastSpawn > 650 && bugs.length < 9) {
+				lastSpawn = now;
+				var size = Math.max(26, Math.min(W, H) * 0.09);
+				bugs.push({ x: Math.random() * (W - 60) + 30, y: Math.random() * (H - 80) + 50, a: Math.random() * Math.PI * 2, v: 0.6 + Math.random() * 0.9, size: size });
+			}
+			bugs.forEach(function (b) {
+				b.a += (Math.random() - 0.5) * 0.25;
+				b.x += Math.cos(b.a) * b.v * (W / 500);
+				b.y += Math.sin(b.a) * b.v * (W / 500);
+				if (b.x < 16 || b.x > W - 16) b.a = Math.PI - b.a;
+				if (b.y < 40 || b.y > H - 16) b.a = -b.a;
+				drawBug(b);
+			});
+			splats = splats.filter(function (s) { return now - s.t < 400; });
+			splats.forEach(function (s) {
+				var k = (now - s.t) / 400;
+				ctx.fillStyle = 'rgba(255,216,77,' + (1 - k) + ')';
+				for (var i = 0; i < 8; i++) {
+					var ang = i / 8 * Math.PI * 2, rr = 6 + k * 26;
+					ctx.fillRect(s.x + Math.cos(ang) * rr - 3, s.y + Math.sin(ang) * rr - 3, 6, 6);
+				}
+			});
+			if (now >= endAt) { finish(); return; }
+			raf = requestAnimationFrame(loop);
+		}
+		function start() {
+			sizeGame();
+			bugs = []; splats = []; score = 0;
+			gScore.textContent = '0 bugs';
+			gameOver.style.display = 'none';
+			running = true;
+			endAt = performance.now() + 20000;
+			raf = requestAnimationFrame(loop);
+		}
+		function finish() {
+			running = false;
+			cancelAnimationFrame(raf);
+			document.getElementById('gTitle').textContent = 'You squashed ' + score + ' bug' + (score === 1 ? '' : 's') + '!';
+			document.getElementById('gMsg').textContent = score >= 15 ? 'Debugging legend. Real code would be proud.' : 'Every coder ships a few bugs. Want another round?';
+			document.getElementById('gStart').textContent = 'Play again';
+			gameOver.style.display = 'flex';
+		}
+		document.getElementById('gStart').addEventListener('click', start);
+		canvas.addEventListener('pointerdown', function (e) {
+			if (!running) return;
+			var r = canvas.getBoundingClientRect();
+			var x = (e.clientX - r.left) * canvas.width / r.width, y = (e.clientY - r.top) * canvas.height / r.height;
+			for (var i = bugs.length - 1; i >= 0; i--) {
+				var b = bugs[i];
+				if (Math.hypot(b.x - x, b.y - y) < b.size * 0.75) {
+					bugs.splice(i, 1);
+					splats.push({ x: b.x, y: b.y, t: performance.now() });
+					score++;
+					gScore.textContent = score + ' bug' + (score === 1 ? '' : 's');
+					break;
+				}
+			}
+		});
+		onShow.game = sizeGame;
+		onHide.game = function () { if (running) { running = false; cancelAnimationFrame(raf); gameOver.style.display = 'flex'; document.getElementById('gStart').textContent = 'Start'; } };
+		window.addEventListener('resize', function () { if (current === 'game') sizeGame(); });
+
+		/* ---------- printer prints when you scroll to it ---------- */
+		var printer = document.getElementById('printer'), paperWrap = document.getElementById('paperWrap'), paper = document.getElementById('paper');
+		function printNow() {
+			if (reduce) { paperWrap.style.height = 'auto'; return; }
+			printer.classList.add('printing');
+			paperWrap.style.height = paper.offsetHeight + 'px';
+			setTimeout(function () { printer.classList.remove('printing'); paperWrap.style.height = 'auto'; }, 3300);
+		}
+		if ('IntersectionObserver' in window) {
+			var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); printNow(); } }, { threshold: 0.35 });
+			io.observe(printer);
+		} else { paperWrap.style.height = 'auto'; }
+	})();
+	</script>
+
 </body>
 </html>
