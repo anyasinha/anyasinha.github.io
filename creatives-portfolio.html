@@ -1,113 +1,527 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
 	<title>Creatives Portfolio | Anya Sinha</title>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/main.css">
-
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 	<style>
-		*, body, p, li, a { font-family: 'Inter', sans-serif !important; color: #000 !important; }
-		h1, h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 700 !important; }
-		p, li { line-height: 1.8 !important; }
+		/* =========================================================
+		   CREATIVES PORTFOLIO — a risograph print studio
+		   a generative poster you can reprint · four mini posters ·
+		   a chart that redesigns itself · two doors
+		   ========================================================= */
 
-		body {
-			background: linear-gradient(to bottom, #f6e7ff 0%, #eaf5ff 28%, #fff7e7 52%, #fff 83%, #fff 100%);
+		:root {
+			--paper: #fbfaf8;
+			--ink: #1e1b3a;
+			--pink: #ff48b0;
+			--blue: #0078bf;
+			--yellow: #ffe800;
+			--orange: #ff6c2f;
+			--green: #00a95c;
+			--purple: #765ba7;
+			--sans: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+			--serif: 'Instrument Serif', Georgia, serif;
+			--speckle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.85'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 		}
 
-		.page-wrap {
-			max-width: 760px;
-			margin: 0 auto;
-			padding: 80px 30px 100px;
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); overflow-x: hidden; }
+		/* paper grain over everything */
+		body::after {
+			content: '';
+			position: fixed;
+			inset: 0;
+			z-index: 100;
+			pointer-events: none;
+			opacity: 0.45;
+			mix-blend-mode: multiply;
+			background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .25  0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
 		}
+		a { color: inherit; }
+		button { font: inherit; color: inherit; }
+		:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+		.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+		h2 { margin: 0; font-weight: 800; font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 0.95; letter-spacing: -0.03em; }
+		h2 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
 
-		.back-link {
-			display: inline-block;
-			margin-bottom: 40px;
-			margin-right: 24px;
-			font-weight: 600;
-			text-decoration: none !important;
-			border-bottom: 2px solid #000;
-		}
+		.back { display: flex; flex-wrap: wrap; gap: 24px; position: relative; z-index: 5; }
+		.back a { font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+		.back a:hover { border-bottom-style: dashed; }
 
-		h1 { font-size: 2.8em; margin-bottom: 0.2em; }
-		.page-intro { font-size: 1.2em; font-weight: 400 !important; margin-bottom: 2em; }
+		/* ink layers: overprint like a riso */
+		.ink { position: absolute; color: var(--c); mix-blend-mode: multiply; -webkit-mask-image: var(--speckle); mask-image: var(--speckle); -webkit-mask-size: 220px; mask-size: 220px; pointer-events: none; }
+		.ink svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+		.ink.dots { -webkit-mask-image: radial-gradient(circle, #000 0 44%, transparent 48%); mask-image: radial-gradient(circle, #000 0 44%, transparent 48%); -webkit-mask-size: 9px 9px; mask-size: 9px 9px; }
 
-		.creative-buttons {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 16px;
-			margin: 2.5em 0;
-		}
-
-		.creative-buttons a {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			padding: 14px 26px;
-			border: 2px solid #000;
-			border-radius: 4px;
-			background: #000;
-			color: #fff !important;
-			font-weight: 700;
-			text-decoration: none !important;
-		}
-
-		.creative-buttons a:hover { background: #fff; color: #000 !important; }
-
-		.poetry-blog-link {
-			margin: 2em 0;
-			padding: 20px 24px;
-			border-radius: 8px;
-			background: rgba(255, 255, 255, 0.72);
-		}
-
-		.poetry-blog-link p { margin-bottom: 8px; }
-		.poetry-blog-link a { font-weight: 700; word-break: break-word; }
-
-		.highlight-list {
-			list-style: none;
+		/* ---------- hero poster ---------- */
+		.poster { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; padding: 34px 0 40px; --mx: 0; --my: 0; }
+		.layers { position: absolute; inset: 0; z-index: 0; }
+		.layers .ink { transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)) rotate(var(--r)); }
+		.title-block { position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 14vh 32px 0; pointer-events: none; }
+		.poster h1 { margin: 0; font-weight: 800; line-height: 0.82; letter-spacing: -0.05em; }
+		.poster h1 .t1 { display: block; font-size: clamp(4.2rem, 15vw, 13rem); color: var(--ink); mix-blend-mode: multiply; text-shadow: 0.05em 0.035em 0 rgba(255, 72, 176, 0.75); }
+		.poster h1 .t2 { display: block; margin: 0.06em 0 0 18%; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3.6rem, 12.5vw, 11rem); letter-spacing: -0.02em; color: var(--blue); mix-blend-mode: multiply; }
+		.tagline { display: inline-block; margin: 34px 0 0 4px; padding: 12px 18px; background: var(--paper); font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.2; box-shadow: 6px 6px 0 var(--ink); transform: rotate(-1.5deg); pointer-events: auto; }
+		.print-meta { position: absolute; left: 32px; bottom: 30px; z-index: 4; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
+		.reprint {
+			position: absolute;
+			right: 4%;
+			bottom: 6%;
+			z-index: 6;
+			isolation: isolate;
+			width: 132px;
+			height: 132px;
 			padding: 0;
-			margin: 2em 0;
+			border: 0;
+			border-radius: 50%;
+			background: var(--yellow);
+			cursor: pointer;
+			box-shadow: 5px 5px 0 var(--ink);
+			transition: transform 0.2s ease;
 		}
+		.reprint:hover { transform: rotate(-8deg) scale(1.05); }
+		.reprint:active { transform: scale(0.94); box-shadow: 2px 2px 0 var(--ink); }
+		.reprint svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+		.reprint .ring { animation: turn 14s linear infinite; transform-origin: 50% 50%; }
+		@keyframes turn { to { transform: rotate(360deg); } }
+		.reprint b { position: relative; font-size: 2.2rem; line-height: 1; }
+		.scroll-cue { position: absolute; left: 50%; bottom: 26px; z-index: 4; font-family: var(--serif); font-style: italic; font-size: 1.15rem; transform: translateX(-50%); animation: nudge 2s ease-in-out infinite; }
+		@keyframes nudge { 50% { transform: translate(-50%, 6px); } }
 
-		.highlight-list li {
-			padding: 18px 0;
-			border-top: 1px solid rgba(0,0,0,0.15);
+		/* ---------- mini posters ---------- */
+		.eye { padding: 110px 0 60px; }
+		.eye-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+		.eye-head p { margin: 0; max-width: 360px; font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; }
+		.minis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 50px; }
+		.mini {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			aspect-ratio: 3 / 4;
+			padding: 20px;
+			overflow: hidden;
+			background: #fff;
+			box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 26px 40px -30px rgba(30, 27, 58, 0.55);
+			text-decoration: none;
+			transform: rotate(var(--tilt));
+			transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 		}
+		.mini:nth-child(even) { margin-top: 46px; }
+		.mini:hover { transform: rotate(0deg) translateY(-8px); z-index: 2; }
+		.mini .ink { transition: transform 0.35s ease; }
+		.mini:hover .ink.a { transform: translate(6px, -4px) rotate(var(--r)); }
+		.mini:hover .ink.b { transform: translate(-6px, 5px) rotate(var(--r)); }
+		.mini .ink { transform: rotate(var(--r)); }
+		.mini-text { position: relative; z-index: 2; }
+		.mini small { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+		.mini b { display: block; margin-top: 4px; font-weight: 800; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 0.98; letter-spacing: -0.02em; }
+		.mini b em { font-family: var(--serif); font-weight: 400; }
+		.mini span.go { display: inline-block; margin-top: 10px; font-size: 0.86rem; font-weight: 600; border-bottom: 2px solid currentColor; }
 
-		.highlight-list li:last-child { border-bottom: 1px solid rgba(0,0,0,0.15); }
+		/* ---------- the chart that redesigns itself ---------- */
+		.designed { padding: 90px 0 80px; }
+		.designed-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 60px; align-items: center; }
+		.designed p.lead { margin: 18px 0 0; font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; }
+		.toggle { display: inline-flex; margin-top: 28px; padding: 5px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+		.toggle button { padding: 9px 20px; border: 0; border-radius: 999px; background: none; font-weight: 700; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+		.toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+		.fine { margin: 16px 0 0; font-size: 0.82rem; color: #6b6780; }
+		.chart-card { position: relative; padding: 28px 30px 24px; background: #fff; box-shadow: 8px 8px 0 var(--ink); border: 2px solid var(--ink); }
+		.ch-title { min-height: 2.6em; font-family: Arial, Helvetica, sans-serif; font-size: 1.05rem; transition: all 0.4s ease; }
+		.ch-title b { display: block; }
+		.ch-title span { display: block; font-size: 0.85rem; color: #666; }
+		.chart.on .ch-title { font-family: var(--sans); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+		.chart.on .ch-title span { font-family: var(--serif); font-size: 1.1rem; color: #555; letter-spacing: 0; }
+		.plot { position: relative; height: 280px; margin-top: 14px; border-left: 1px solid #999; border-bottom: 1px solid #999; background-image: repeating-linear-gradient(to top, #ddd 0 1px, transparent 1px 56px); transition: border-color 0.4s ease, background-color 0.4s ease; }
+		.chart.on .plot { border-left-color: transparent; border-bottom-color: var(--ink); background-image: none; }
+		.bar { position: absolute; bottom: 0; width: 15%; background: #a6a6a6; transition: left 0.8s cubic-bezier(0.6, 0, 0.3, 1), height 0.8s ease, background 0.6s ease, border-radius 0.6s ease; }
+		.chart.on .bar { background: var(--c); border-radius: 10px 10px 0 0; }
+		.bar .val { position: absolute; left: 0; right: 0; top: -28px; text-align: center; font-weight: 800; font-size: 1.1rem; opacity: 0; transition: opacity 0.4s ease 0.5s; }
+		.chart.on .bar .val { opacity: 1; }
+		.bar .lab { position: absolute; left: -10%; right: -10%; bottom: -26px; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; color: #444; transition: all 0.4s ease; }
+		.chart.on .bar .lab { font-family: var(--sans); font-weight: 700; color: var(--ink); }
+		.axis { position: absolute; left: -34px; top: 0; bottom: 0; display: flex; flex-direction: column-reverse; justify-content: space-between; font-family: Arial, Helvetica, sans-serif; font-size: 0.72rem; color: #666; transition: opacity 0.4s ease; }
+		.chart.on .axis { opacity: 0; }
+		.legend { display: flex; align-items: center; gap: 6px; margin-top: 40px; font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; color: #555; transition: opacity 0.4s ease; }
+		.legend i { width: 12px; height: 12px; background: #a6a6a6; }
+		.chart.on .legend { opacity: 0; }
 
-		.highlight-list strong { display: block; font-size: 1.1em; margin-bottom: 4px; }
+		/* ---------- two doors ---------- */
+		.doors { padding: 70px 0 60px; }
+		.doors-head { text-align: center; }
+		.doors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 46px; }
+		.door {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			min-height: 480px;
+			padding: 34px;
+			overflow: hidden;
+			text-decoration: none;
+			border: 2px solid var(--ink);
+			box-shadow: 10px 10px 0 var(--ink);
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+		.door:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--ink); }
+		.door:active { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--ink); }
+		.door-text { position: relative; z-index: 2; }
+		.door small { display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; }
+		.door b { display: block; margin-top: 6px; font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 0.9; letter-spacing: -0.04em; }
+		.door p { margin: 12px 0 0; max-width: 360px; font-size: 1.05rem; line-height: 1.5; }
+		.door .arrow { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin-top: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1.6rem; transition: transform 0.25s ease; }
+		.door:hover .arrow { transform: rotate(-45deg); }
+		.d-projects { background: #fff; }
+		.d-projects .ink { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); transform: rotate(var(--r)); }
+		.d-projects:hover .ink.s1 { transform: translate(-30px, 20px) rotate(calc(var(--r) + 40deg)) scale(1.1); }
+		.d-projects:hover .ink.s2 { transform: translate(40px, -30px) rotate(calc(var(--r) - 30deg)); }
+		.d-projects:hover .ink.s3 { transform: translate(-10px, -40px) rotate(calc(var(--r) + 90deg)) scale(0.9); }
+		.d-projects:hover .ink.s4 { transform: translate(20px, 30px) rotate(var(--r)) scale(1.2); }
+		.d-poetry { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 10px 10px 0 var(--pink); }
+		.d-poetry:hover { box-shadow: 14px 14px 0 var(--pink); }
+		.d-poetry:active { box-shadow: 4px 4px 0 var(--pink); }
+		.d-poetry b { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(3rem, 6vw, 5rem); letter-spacing: -0.01em; }
+		.d-poetry .arrow { background: var(--pink); color: var(--ink); }
+		.verse { position: absolute; left: 34px; right: 34px; top: 40px; font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.25; color: rgba(255, 255, 255, 0.92); white-space: pre-line; min-height: 4em; }
+		.verse::after { content: '|'; margin-left: 2px; color: var(--pink); animation: blink 0.9s steps(1) infinite; }
+		@keyframes blink { 50% { opacity: 0; } }
+		.d-poetry .lines { position: absolute; left: 34px; right: 34px; top: 40px; height: 180px; background: repeating-linear-gradient(to bottom, transparent 0 calc(2.4rem * 1.25 - 1px), rgba(255, 255, 255, 0.08) calc(2.4rem * 1.25 - 1px) calc(2.4rem * 1.25)); pointer-events: none; }
 
-		.coming-soon {
-			margin-top: 3em;
-			padding: 24px;
-			border: 1px dashed rgba(0,0,0,0.3);
-			border-radius: 8px;
-			text-align: center;
-			font-style: italic;
+		.foot { padding: 40px 0 90px; text-align: center; }
+		.foot .back { justify-content: center; }
+
+		/* ---------- responsive ---------- */
+		@media (max-width: 980px) {
+			.minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.designed-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+		}
+		@media (max-width: 700px) {
+			.wrap { padding: 0 18px; }
+			.title-block { padding: 12vh 18px 0; }
+			.poster h1 .t2 { margin-left: 8%; }
+			.print-meta { left: 18px; bottom: 22px; font-size: 0.78rem; }
+			.reprint { width: 100px; height: 100px; right: 18px; bottom: 60px; }
+			.reprint b { font-size: 1.7rem; }
+			.scroll-cue { display: none; }
+			.doors-grid { grid-template-columns: minmax(0, 1fr); }
+			.door { min-height: 400px; padding: 26px; }
+			.verse, .d-poetry .lines { left: 26px; right: 26px; top: 30px; }
+			.chart-card { padding: 22px 18px 20px 46px; }
+			.plot { height: 220px; }
+		}
+		@media (max-width: 460px) {
+			.minis { gap: 14px; }
+			.mini { padding: 14px; aspect-ratio: 3 / 4.7; }
+			.mini small { font-size: 0.62rem; letter-spacing: 0.02em; }
+			.mini b { font-size: 1.15rem; }
+			.mini span.go { font-size: 0.74rem; }
+			.mini:nth-child(even) { margin-top: 30px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after { animation: none !important; transition: none !important; }
 		}
 	</style>
 </head>
 <body>
-	<div class="page-wrap">
-		<a href="index.html" class="back-link">&larr; Back to Home</a>
-		<a href="index.html#interests" class="back-link">&larr; Back to Beyond the Metrics</a>
 
-		<h1>Creatives Portfolio</h1>
-		<p class="page-intro">Before I was a data person, I was a design person, and that visual instinct still shapes almost everything I make.</p>
-
-		<p>My creative work started with graphic design at AIM Explorer, where I helped shape rebranding campaigns and set the visual identity that our marketing community still uses today. Moving from that designer role into President of AIM Explorer meant trading the design software for team leadership, but the eye for what makes a story visually compelling never really left.</p>
-
-		<p>Since then, that instinct has shown up everywhere: in the social campaigns I built for Wadhwani Foundation's FH Moms initiative, in the promotional content I create as a Duolingo English Test Ambassador, and in how I present data itself, because a chart or a dashboard is still a design decision, not just a data one.</p>
-
-		<p>This page is where I'll be collecting that visual work over time, from branding and social content to presentation design, alongside two other things I love making: photography and poetry.</p>
-
-		<div class="creative-buttons">
-			<a href="creative-projects.html">See Creative Projects</a>
-			<a href="photography.html">See Photography</a>
-			<a href="poetry.html">See Poetry</a>
+	<!-- ================= HERO: A POSTER YOU CAN REPRINT ================= -->
+	<header class="poster" id="poster">
+		<div class="layers" id="layers" aria-hidden="true"></div>
+		<div class="wrap">
+			<nav class="back" aria-label="Back">
+				<a href="index.html">&larr; Back to Home</a>
+				<a href="index.html#interests">&larr; Back to Beyond the Metrics</a>
+			</nav>
 		</div>
+		<div class="title-block">
+			<!-- ✏️ EDIT: title + tagline -->
+			<h1><span class="t1">Creatives</span><span class="t2">Portfolio</span></h1>
+			<p class="tagline">Before I was a data person, I was a design person.</p>
+		</div>
+		<p class="print-meta" aria-live="polite">Print no. <b id="printNo">001</b> &nbsp;/&nbsp; <span id="inkNames">3 inks</span></p>
+		<button class="reprint" id="reprint" type="button" aria-label="Reprint the poster with a new design">
+			<svg viewBox="0 0 132 132" aria-hidden="true">
+				<defs><path id="circ" d="M66 66 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs>
+				<g class="ring"><text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11" fill="#1e1b3a" textLength="296" lengthAdjust="spacing"><textPath href="#circ" textLength="296" lengthAdjust="spacing">CLICK TO REPRINT ✶ CLICK TO REPRINT ✶</textPath></text></g>
+			</svg>
+			<b aria-hidden="true">↻</b>
+		</button>
+		<span class="scroll-cue" aria-hidden="true">scroll ↓</span>
+	</header>
 
+
+	<main>
+
+		<!-- ================= WHERE MY EYE SHOWS UP ================= -->
+		<section class="eye">
+			<div class="wrap">
+				<div class="eye-head">
+					<h2>Where my eye <em>shows up</em></h2>
+					<p>The design instinct never left. It just found new places to live.</p>
+				</div>
+
+				<!-- ✏️ EDIT: the four mini posters -->
+				<div class="minis">
+					<a class="mini" href="aim-explorer.html" style="--tilt:-2deg">
+						<span class="ink a" style="--c:var(--blue); --r:0deg; width:120%; height:62%; left:-30%; top:-8%"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg></span>
+						<span class="ink b dots" style="--c:var(--pink); --r:12deg; width:70%; height:46%; right:-8%; top:18%"><svg viewBox="0 0 100 100"><rect width="100" height="100"/></svg></span>
+						<span class="mini-text"><small>AIM EXPLORER</small><b>Designer <em>to</em> President</b><span class="go">rebrands and a visual identity</span></span>
+					</a>
+					<a class="mini" href="marketingprojects.html" style="--tilt:2deg">
+						<span class="ink a" style="--c:var(--yellow); --r:0deg; width:100%; height:56%; left:0; top:0"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 50 A50 50 0 0 1 100 50 Z"/></svg></span>
+						<span class="ink b" style="--c:var(--orange); --r:-20deg; width:46%; height:34%; left:10%; top:16%"><svg viewBox="0 0 100 100"><polygon points="50,4 96,92 4,92"/></svg></span>
+						<span class="mini-text"><small>WADHWANI FOUNDATION</small><b>FH Moms <em>campaigns</em></b><span class="go">social content</span></span>
+					</a>
+					<a class="mini" href="duolingo.html" style="--tilt:-1deg">
+						<span class="ink a" style="--c:var(--green); --r:0deg; width:90%; height:60%; left:5%; top:-4%"><svg viewBox="0 0 100 100"><path d="M0 100 V50 A50 50 0 0 1 100 50 V100 Z"/></svg></span>
+						<span class="ink b" style="--c:var(--yellow); --r:0deg; width:40%; height:30%; right:6%; top:10%"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg></span>
+						<span class="mini-text"><small>DUOLINGO ENGLISH TEST</small><b>Ambassador <em>content</em></b><span class="go">promo for learners</span></span>
+					</a>
+					<a class="mini" href="#designed" style="--tilt:1.5deg">
+						<span class="ink a" style="--c:var(--purple); --r:0deg; width:22%; height:48%; left:8%; top:12%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" rx="8"/></svg></span>
+						<span class="ink a" style="--c:var(--pink); --r:0deg; width:22%; height:34%; left:36%; top:26%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" rx="8"/></svg></span>
+						<span class="ink b" style="--c:var(--blue); --r:0deg; width:22%; height:22%; left:64%; top:38%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" rx="8"/></svg></span>
+						<span class="mini-text"><small>DATA</small><b>Charts <em>are</em> design</b><span class="go">see what I mean</span></span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= THE CHART THAT REDESIGNS ITSELF ================= -->
+		<section class="designed" id="designed">
+			<div class="wrap designed-grid">
+				<div>
+					<h2>A chart is a <em>design decision</em></h2>
+					<p class="lead">Same data. Different choices. Flip the switch.</p>
+					<div class="toggle" role="group" aria-label="Chart style">
+						<button type="button" id="tPlain" aria-pressed="true">Plain</button>
+						<button type="button" id="tDesign" aria-pressed="false">Designed</button>
+					</div>
+					<p class="fine">Made-up data, just for the demo.</p>
+				</div>
+				<div class="chart-card">
+					<div class="chart" id="chart">
+						<div class="ch-title" id="chTitle"><b>Chart Title</b><span>Series1</span></div>
+						<div class="plot" id="plot">
+							<div class="axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+						</div>
+						<div class="legend" aria-hidden="true"><i></i>Series1</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= TWO DOORS ================= -->
+		<section class="doors">
+			<div class="wrap">
+				<div class="doors-head"><h2>Pick a <em>door</em></h2></div>
+				<div class="doors-grid">
+					<!-- ✏️ EDIT: door 1 -->
+					<a class="door d-projects" href="creative-projects.html">
+						<span class="ink s1" style="--c:var(--pink); --r:0deg; width:62%; height:62%; right:-14%; top:-12%"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg></span>
+						<span class="ink s2 dots" style="--c:var(--blue); --r:15deg; width:40%; height:40%; left:-10%; top:-14%"><svg viewBox="0 0 100 100"><rect width="100" height="100"/></svg></span>
+						<span class="ink s3" style="--c:var(--yellow); --r:0deg; width:34%; height:34%; left:30%; top:2%"><svg viewBox="0 0 100 100"><path d="M50 0 L61 39 L100 50 L61 61 L50 100 L39 61 L0 50 L39 39 Z"/></svg></span>
+						<span class="ink s4" style="--c:var(--blue); --r:-10deg; width:30%; height:12%; right:4%; top:44%"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect width="100" height="40" rx="20"/></svg></span>
+						<span class="door-text">
+							<small>SEE</small>
+							<b>Creative Projects</b>
+							<p>Branding, social content and presentation design.</p>
+							<span class="arrow" aria-hidden="true">→</span>
+						</span>
+					</a>
+					<!-- ✏️ EDIT: door 2 -->
+					<a class="door d-poetry" href="poetry.html" id="poetryDoor">
+						<span class="lines" aria-hidden="true"></span>
+						<span class="verse" id="verse" aria-hidden="true"></span>
+						<span class="door-text">
+							<small>READ</small>
+							<b>Poetry</b>
+							<p>Longer, more personal pieces, written as they come to me.</p>
+							<span class="arrow" aria-hidden="true">→</span>
+						</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+
+	<footer class="foot">
+		<nav class="back" aria-label="Back">
+			<a href="index.html#interests">&larr; Back to Beyond the Metrics</a>
+			<a href="index.html">&larr; Back to Home</a>
+		</nav>
+	</footer>
+
+
+	<script>
+	(function () {
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		/* =========================================================
+		   THE POSTER
+		   ========================================================= */
+		var INKS = [
+			['#ff48b0', 'fluoro pink'], ['#0078bf', 'blue'], ['#ffe800', 'yellow'],
+			['#ff6c2f', 'orange'], ['#00a95c', 'green'], ['#765ba7', 'purple']
+		];
+		function star(n) {
+			var p = [];
+			for (var i = 0; i < n * 2; i++) {
+				var r = i % 2 ? 26 : 50, a = Math.PI * i / n - Math.PI / 2;
+				p.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1));
+			}
+			return '<polygon points="' + p.join(' ') + '"/>';
+		}
+		var SHAPES = [
+			['0 0 100 100', '<circle cx="50" cy="50" r="50"/>'],
+			['0 0 100 100', '<path d="M0 100 V50 A50 50 0 0 1 100 50 V100 Z"/>'],
+			['0 0 100 50', '<path d="M0 50 A50 50 0 0 1 100 50 Z"/>'],
+			['0 0 100 100', star(12)],
+			['0 0 110 60', '<path d="M5 30 Q 17 4 30 30 T 55 30 T 80 30 T 105 30" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>'],
+			['0 0 100 40', '<rect width="100" height="40" rx="20"/>'],
+			['0 0 100 100', '<circle cx="50" cy="25" r="25"/><circle cx="75" cy="50" r="25"/><circle cx="50" cy="75" r="25"/><circle cx="25" cy="50" r="25"/>'],
+			['0 0 100 100', '<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="14"/>'],
+			['0 0 100 100', '<polygon points="50,4 96,92 4,92"/>'],
+			['0 0 100 100', '<rect width="100" height="100"/>', 'dots']
+		];
+		var seed = 7;
+		function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+		var layers = document.getElementById('layers'), poster = document.getElementById('poster');
+		var printNo = document.getElementById('printNo'), inkNames = document.getElementById('inkNames');
+		var count = 1;
+
+		function compose(animate) {
+			var old = Array.prototype.slice.call(layers.children);
+			old.forEach(function (el) {
+				if (reduce || !animate) { el.remove(); return; }
+				var a = el.animate([{ opacity: 1 }, { opacity: 0, transform: el.style.transform + ' scale(0.6)' }], { duration: 260, easing: 'ease-in' });
+				a.onfinish = function () { el.remove(); };
+			});
+			// pick 3 inks
+			var pool = INKS.slice(), inks = [];
+			for (var i = 0; i < 3; i++) inks.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
+			inkNames.textContent = inks.map(function (k) { return k[1]; }).join(' + ');
+			var W = poster.clientWidth, H = poster.clientHeight, vmin = Math.min(W, H);
+			var plan = [0.62, 0.42, 0.34, 0.28, 0.22, 0.2, 0.16, 0.13, 0.1];
+			plan.forEach(function (scale, i) {
+				var s = SHAPES[Math.floor(rand() * SHAPES.length)];
+				if (i === 0) s = SHAPES[[0, 1, 3, 6][Math.floor(rand() * 4)]];
+				var vb = s[0].split(' ').map(Number), ratio = vb[3] / vb[2];
+				var w = vmin * scale * (0.85 + rand() * 0.3), h = w * ratio;
+				var el = document.createElement('span');
+				el.className = 'ink' + (s[2] === 'dots' || (i > 1 && rand() < 0.18) ? ' dots' : '');
+				var ink = inks[i % 3][0];
+				// spread them out: big ones lean to the edges, small ones float anywhere
+				var x = i === 0 ? (rand() < 0.5 ? -w * 0.25 : W - w * 0.75) : rand() * (W - w * 0.4) - w * 0.2;
+				var y = i === 0 ? H * (0.15 + rand() * 0.4) : rand() * (H - h * 0.4) - h * 0.2;
+				el.style.cssText = '--c:' + ink + ';--r:' + Math.round(rand() * 360) + 'deg;--d:' + (14 + rand() * 46).toFixed(1) + ';width:' + w + 'px;height:' + h + 'px;left:' + x + 'px;top:' + y + 'px';
+				el.innerHTML = '<svg viewBox="' + s[0] + '" fill="currentColor">' + s[1] + '</svg>';
+				layers.appendChild(el);
+				if (animate && !reduce) {
+					el.animate([{ opacity: 0, filter: 'blur(4px)', clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, filter: 'blur(0)', clipPath: 'inset(0 0 0 0)' }],
+						{ duration: 520, delay: 120 + i * 70, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
+				}
+			});
+			printNo.textContent = String(count).padStart(3, '0');
+		}
+		compose(false);
+		document.getElementById('reprint').addEventListener('click', function () { count++; compose(true); });
+		var rt, lastW = poster.clientWidth;
+		window.addEventListener('resize', function () {
+			clearTimeout(rt);
+			rt = setTimeout(function () {
+				if (Math.abs(poster.clientWidth - lastW) < 40) return;
+				lastW = poster.clientWidth;
+				seed = 7 + count * 101;
+				compose(false);
+			}, 200);
+		});
+
+		// shapes drift with the cursor, each at its own depth
+		if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+			var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+			poster.addEventListener('pointermove', function (e) {
+				var r = poster.getBoundingClientRect();
+				tx = (e.clientX - r.left) / r.width * 2 - 1;
+				ty = (e.clientY - r.top) / r.height * 2 - 1;
+				if (!running) { running = true; requestAnimationFrame(ease); }
+			});
+			function ease() {
+				cx += (tx - cx) * 0.08;
+				cy += (ty - cy) * 0.08;
+				poster.style.setProperty('--mx', cx.toFixed(3));
+				poster.style.setProperty('--my', cy.toFixed(3));
+				if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(ease); else running = false;
+			}
+		}
+
+		/* =========================================================
+		   THE CHART — ✏️ EDIT (optional): made-up data [label, value, colour]
+		   ========================================================= */
+		var DATA = [['Blue', 26, '#0078bf'], ['Green', 12, '#00a95c'], ['Pink', 34, '#ff48b0'], ['Purple', 10, '#765ba7'], ['Yellow', 18, '#f5c400']];
+		var plot = document.getElementById('plot'), chart = document.getElementById('chart'), chTitle = document.getElementById('chTitle');
+		var bars = DATA.map(function (d) {
+			var b = document.createElement('div');
+			b.className = 'bar';
+			b.style.setProperty('--c', d[2]);
+			b.style.height = (d[1] / 50 * 100) + '%';
+			b.innerHTML = '<span class="val">' + d[1] + '</span><span class="lab">' + d[0] + '</span>';
+			plot.appendChild(b);
+			return b;
+		});
+		function place(designed) {
+			var order = DATA.map(function (d, i) { return i; });
+			if (designed) order.sort(function (a, b) { return DATA[b][1] - DATA[a][1]; });
+			order.forEach(function (idx, pos) { bars[idx].style.left = (3 + pos * 19.4) + '%'; });
+			chart.classList.toggle('on', designed);
+			chTitle.innerHTML = designed ? '<b>Pink wins.</b><span>Favourite colour of 100 imaginary people</span>' : '<b>Chart Title</b><span>Series1</span>';
+			document.getElementById('tPlain').setAttribute('aria-pressed', !designed);
+			document.getElementById('tDesign').setAttribute('aria-pressed', designed);
+		}
+		place(false);
+		document.getElementById('tPlain').addEventListener('click', function () { place(false); });
+		document.getElementById('tDesign').addEventListener('click', function () { place(true); });
+		// flips to "designed" by itself the first time you see it
+		if ('IntersectionObserver' in window) {
+			var io = new IntersectionObserver(function (es) {
+				if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { place(true); }, reduce ? 0 : 900); }
+			}, { threshold: 0.5 });
+			io.observe(chart);
+		}
+
+		/* ---------- the poetry door types a line ---------- */
+		var verse = document.getElementById('verse');
+		// ✏️ EDIT (optional): the line typed on the poetry door
+		var LINE = 'words,\narranged\nwith care.';
+		var typed = 0, typer = null;
+		function typeVerse() {
+			clearInterval(typer);
+			typed = 0;
+			verse.textContent = '';
+			if (reduce) { verse.textContent = LINE; return; }
+			typer = setInterval(function () {
+				verse.textContent = LINE.slice(0, ++typed);
+				if (typed >= LINE.length) clearInterval(typer);
+			}, 85);
+		}
+		var door = document.getElementById('poetryDoor');
+		door.addEventListener('mouseenter', typeVerse);
+		door.addEventListener('focus', typeVerse);
+		if ('IntersectionObserver' in window) {
+			var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); typeVerse(); } }, { threshold: 0.5 });
+			io2.observe(door);
+		} else { typeVerse(); }
+	})();
+	</script>
+
+</body>
+</html>
