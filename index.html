@@ -8,6 +8,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
+<script>document.documentElement.classList.add('fx-on');</script>
 
 <style>
 
@@ -858,7 +859,153 @@
 
 
 	/* =========================================================
-	   EXPERIENCE
+	   ✦ MAGIC LAYER
+	   Everything below the castle: motion, sparkles and play.
+	   ========================================================= */
+
+	:root {
+		--pink: #d87fae;
+		--pink-d: #c46b9d;
+		--rose: #ffc4e3;
+		--lilac: #b878e0;
+		--lilac-soft: #dcc8ff;
+		--gold: #f5c96e;
+		--plum: #34155a;
+	}
+
+	@property --ang {
+		syntax: '<angle>';
+		initial-value: 0deg;
+		inherits: false;
+	}
+
+	#wrapper {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* ---------- soft pastel orbs drifting behind the page ---------- */
+	.dream {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	.dream i {
+		position: absolute;
+		left: var(--l);
+		top: var(--t);
+		width: var(--s);
+		height: var(--s);
+		border-radius: 50%;
+		background: radial-gradient(circle, var(--c) 0%, transparent 68%);
+		animation: orb-drift var(--d, 24s) ease-in-out infinite alternate;
+	}
+	@keyframes orb-drift {
+		to { transform: translate(var(--dx, 40px), var(--dy, -50px)) scale(1.15); }
+	}
+
+	/* ---------- fairy dust that follows the cursor ---------- */
+	#fairy {
+		position: fixed;
+		inset: 0;
+		z-index: 9000;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	/* ---------- sparkle bursts on click ---------- */
+	.pop-spark {
+		position: fixed;
+		z-index: 9500;
+		width: 10px;
+		height: 10px;
+		margin: -5px 0 0 -5px;
+		background: var(--c, #ff8cc6);
+		clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+		pointer-events: none;
+		animation: pop-fly 0.8s ease-out forwards;
+	}
+	@keyframes pop-fly {
+		from { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+		to { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(200deg); opacity: 0; }
+	}
+
+
+	/* =========================================================
+	   SECTION TITLES — letters hop in, a squiggle draws itself
+	   ========================================================= */
+
+	.fx-title {
+		position: relative;
+		cursor: default;
+	}
+	.fx-title .w,
+	.fx-title .ch {
+		font-family: 'Cormorant Garamond', serif !important;
+		font-weight: 700 !important;
+	}
+	.fx-title .w {
+		display: inline-block;
+		white-space: nowrap;
+		line-height: 1.15 !important;
+	}
+	.fx-title .ch {
+		display: inline-block;
+		line-height: 1.15 !important;
+		transform-origin: 50% 100%;
+		transition:
+			transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i) * 32ms),
+			opacity 0.5s ease calc(var(--i) * 32ms);
+	}
+	.fx-on section:not(.visible) .fx-title .ch {
+		opacity: 0;
+		transform: translateY(0.6em) rotate(12deg);
+	}
+	.fx-title.wave .ch {
+		animation: letter-hop 0.6s ease calc(var(--i) * 38ms);
+	}
+	@keyframes letter-hop {
+		40% { transform: translateY(-0.26em) rotate(-6deg); }
+	}
+
+	.squiggle {
+		position: absolute;
+		left: -3%;
+		bottom: -0.05em;
+		width: 106%;
+		height: 0.42em;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.squiggle path {
+		fill: none;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		transition: stroke-dashoffset 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.55s;
+	}
+	section.visible .squiggle path {
+		stroke-dashoffset: 0;
+	}
+	.squiggle .spk {
+		opacity: 0;
+		transform: scale(0) rotate(-90deg);
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) 1.6s, opacity 0.3s ease 1.6s;
+	}
+	section.visible .squiggle .spk {
+		opacity: 1;
+		transform: none;
+	}
+
+
+	/* =========================================================
+	   EXPERIENCE — the timeline fills as you scroll
 	   ========================================================= */
 
 	#experience {
@@ -866,244 +1013,360 @@
 		overflow: visible;
 	}
 
-	#experience.illuminated {
-		background: transparent;
-
-		border-radius: 0;
-
-		box-shadow: none;
-
-		padding: 0;
-	}
-
-	.timeline {
-		position: relative;
-
-		margin:
-			42px 0 20px 18px;
-
-		padding-left: 42px;
-	}
-
-	.timeline::before {
-		content: '';
-
-		position: absolute;
-
-		left: 11px;
-
-		top: 2px;
-
-		bottom: 18px;
-
-		width: 3px;
-
-		border-radius: 999px;
-
-		background:
-			linear-gradient(
-				to bottom,
-				rgba(
-					216,
-					127,
-					174,
-					0.15
-				) 0%,
-				rgba(
-					216,
-					127,
-					174,
-					0.75
-				) 18%,
-				rgba(
-					184,
-					120,
-					224,
-					0.72
-				) 52%,
-				rgba(
-					245,
-					201,
-					110,
-					0.55
-				) 78%,
-				rgba(
-					216,
-					127,
-					174,
-					0.12
-				) 100%
-			);
-
-		box-shadow:
-			0 0 14px
-			rgba(
-				216,
-				127,
-				174,
-				0.18
-			);
-	}
-
-
-	/* =========================================================
-	   EXPERIENCE ITEMS — NOW CLICKABLE TEXT ONLY
-	   ========================================================= */
-
-	.experience-item {
-		position: relative;
-
-		margin-bottom: 3.5em;
-	}
-
-	.experience-item::before {
-		content: '✦';
-
-		position: absolute;
-
-		left: -41px;
-
-		top: 3px;
-
-		width: 24px;
-
-		height: 24px;
-
+	/* --- Marketing / Metrics / Leadership filter --- */
+	.mm-row {
 		display: flex;
-
+		flex-wrap: wrap;
 		align-items: center;
-
-		justify-content: center;
-
-		border-radius: 50%;
-
-		background:
-			rgba(
-				255,
-				255,
-				255,
-				0.92
-			);
-
-		border:
-			1px solid
-			rgba(
-				216,
-				127,
-				174,
-				0.38
-			);
-
-		box-shadow:
-			0 4px 12px
-			rgba(
-				216,
-				127,
-				174,
-				0.14
-			);
-
-		font-size: 0.72em;
-
-		color:
-			#c46b9d !important;
-
+		gap: 10px 14px;
+		margin: -0.8em 0 0;
+		position: relative;
 		z-index: 2;
 	}
-
-	.experience-link {
-		display: block;
-
-		padding: 4px 0 8px;
-
-		text-decoration: none !important;
-
-		border: none !important;
-
-		transition:
-			transform 0.25s ease,
-			opacity 0.25s ease;
+	.mm-filter {
+		position: relative;
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding: 5px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.66);
+		box-shadow: 0 12px 30px -20px rgba(120, 60, 150, 0.55), inset 0 0 0 1px rgba(184, 120, 224, 0.2);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+	}
+	.mm-pill {
+		position: absolute;
+		top: 5px;
+		left: 0;
+		height: calc(100% - 10px);
+		width: 0;
+		border-radius: 999px;
+		background: linear-gradient(135deg, #ffc4e3, #dcc8ff);
+		box-shadow: 0 8px 18px -10px rgba(200, 110, 180, 0.9);
+		transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+	}
+	.mm-filter button {
+		position: relative;
+		z-index: 1;
+		display: inline-flex !important;
+		height: auto !important;
+		padding: 0.6em 1.15em !important;
+		border: 0 !important;
+		border-radius: 999px !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		color: #34155a !important;
+		font-size: 0.8em !important;
+		font-weight: 600 !important;
+		line-height: 1 !important;
+		letter-spacing: 0.02em !important;
+		text-transform: none !important;
+		cursor: pointer;
+		transition: transform 0.2s ease;
+	}
+	.mm-filter button:hover {
+		transform: translateY(-1px);
+	}
+	.mm-filter button:focus-visible {
+		outline: 2px solid #b878e0;
+		outline-offset: 2px;
+	}
+	.mm-count {
+		font-size: 0.82em;
+		font-weight: 600;
+		font-style: italic;
+		color: #8a6d95 !important;
+		line-height: 1 !important;
 	}
 
-	.experience-link:hover {
-		transform:
-			translateX(6px);
+	/* --- the timeline --- */
+	.timeline {
+		position: relative;
+		margin: 42px 0 20px 18px;
+		padding-left: 42px;
+	}
+	.timeline::before {
+		content: '';
+		position: absolute;
+		left: 11px;
+		top: 2px;
+		bottom: 18px;
+		width: 3px;
+		border-radius: 999px;
+		background: linear-gradient(to bottom, rgba(216, 127, 174, 0.12), rgba(184, 120, 224, 0.28) 50%, rgba(245, 201, 110, 0.2));
+	}
+	.tl-fill {
+		position: absolute;
+		left: 11px;
+		top: 2px;
+		width: 3px;
+		height: 0;
+		border-radius: 999px;
+		background: linear-gradient(to bottom, #ff9fd0 0%, #c79bff 55%, #f5c96e 100%);
+		box-shadow: 0 0 14px rgba(216, 127, 174, 0.55);
+		pointer-events: none;
+	}
+	.tl-rider {
+		position: absolute;
+		left: 12.5px;
+		top: 2px;
+		width: 0;
+		height: 0;
+		z-index: 4;
+		pointer-events: none;
+		will-change: transform;
+	}
+	.tl-rider .bfly {
+		position: absolute;
+		left: -14px;
+		top: -11px;
+		width: 28px;
+		height: 22px;
+		filter: drop-shadow(0 4px 8px rgba(200, 100, 170, 0.45));
+		animation: rider-sway 2.4s ease-in-out infinite;
+	}
+	.tl-rider .wing {
+		width: 13px;
+		height: 19px;
+	}
+	@keyframes rider-sway {
+		50% { transform: translateX(5px) rotate(8deg); }
+	}
 
+	/* shared butterfly look (same wings as the floating ones) */
+	.bfly {
+		position: absolute;
+		display: block;
+	}
+	.bfly .wing {
+		position: absolute;
+		top: 0;
+		width: 50%;
+		height: 90%;
+		border-radius: 65% 65% 65% 8%;
+		animation: flap 0.45s ease-in-out infinite alternate;
+	}
+	.bfly .wing.left {
+		left: 0;
+		transform-origin: right center;
+		background: linear-gradient(135deg, #f8b4d8, #d47caf);
+	}
+	.bfly .wing.right {
+		right: 0;
+		transform-origin: left center;
+		border-radius: 65% 65% 8% 65%;
+		background: linear-gradient(225deg, #e8c4ff, #b985df);
+	}
+	.bfly.gold .wing.left { background: linear-gradient(135deg, #ffeab0, #efc060); }
+	.bfly.gold .wing.right { background: linear-gradient(225deg, #fff0c3, #e8b553); }
+
+	/* --- each role --- */
+	.experience-item {
+		position: relative;
+		display: grid;
+		grid-template-rows: 1fr;
+		margin-bottom: 2.4em;
+		transition:
+			grid-template-rows 0.5s ease,
+			margin 0.5s ease,
+			opacity 0.45s ease,
+			transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+	.fx-on .experience-item:not(.in) {
+		opacity: 0;
+		transform: translateX(-30px);
+	}
+	.experience-item.is-out {
+		grid-template-rows: 0fr;
+		margin-bottom: 0;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* the ✦ on the line */
+	.experience-item::before {
+		content: '✦';
+		position: absolute;
+		left: -41px;
+		top: 17px;
+		z-index: 2;
+		width: 24px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.95);
+		border: 1px solid rgba(216, 127, 174, 0.38);
+		box-shadow: 0 4px 12px rgba(216, 127, 174, 0.14);
+		font-size: 0.72em;
+		color: #c46b9d !important;
+		transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+	}
+	.experience-item::after {
+		content: '';
+		position: absolute;
+		left: -41px;
+		top: 17px;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		border: 2px solid var(--accent, #d87fae);
+		opacity: 0;
+		pointer-events: none;
+	}
+	.experience-item.lit::before {
+		background: var(--accent, #d87fae);
+		border-color: transparent;
+		color: #fff !important;
+		transform: scale(1.12) rotate(180deg);
+		box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent, #d87fae) 22%, transparent), 0 6px 16px -4px var(--accent, #d87fae);
+	}
+	.experience-item.lit::after {
+		animation: node-ring 0.9s ease-out;
+	}
+	@keyframes node-ring {
+		0% { opacity: 0.9; transform: scale(1); }
+		100% { opacity: 0; transform: scale(2.6); }
+	}
+	.experience-item:hover::before {
+		transform: scale(1.3) rotate(360deg);
+	}
+	.experience-item.is-out::before {
+		transform: scale(0);
+	}
+
+	/* the card that appears on hover, with a soft spotlight under the cursor */
+	.experience-link {
+		position: relative;
+		display: block;
+		min-height: 0;
+		overflow: hidden;
+		isolation: isolate;
+		margin-left: -20px;
+		padding: 14px 20px 16px 20px;
+		border-radius: 18px;
 		text-decoration: none !important;
-
 		border: none !important;
-
-		opacity: 0.72;
+		transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease, padding 0.5s ease;
+	}
+	.experience-link::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background:
+			radial-gradient(280px circle at var(--mx, 30%) var(--my, 50%), color-mix(in srgb, var(--accent, #d87fae) 24%, transparent), transparent 70%),
+			linear-gradient(100deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+		opacity: 0;
+		transition: opacity 0.35s ease;
+	}
+	.experience-link:hover,
+	.experience-link:focus-visible {
+		transform: translateX(6px);
+		text-decoration: none !important;
+		border: none !important;
+		box-shadow:
+			0 18px 40px -28px color-mix(in srgb, var(--accent, #d87fae) 80%, #3a1350),
+			0 0 0 1px color-mix(in srgb, var(--accent, #d87fae) 28%, transparent);
+	}
+	.experience-link:hover::before,
+	.experience-link:focus-visible::before {
+		opacity: 1;
+	}
+	.experience-link:focus-visible {
+		outline: none;
+	}
+	.experience-item.is-out .experience-link {
+		padding-top: 0;
+		padding-bottom: 0;
 	}
 
 	.experience-header {
 		display: flex;
-
 		justify-content: space-between;
-
 		align-items: flex-start;
-
 		flex-wrap: wrap;
-
 		gap: 10px;
-
 		margin-bottom: 0.6em;
 	}
-
 	.experience-header h3 {
 		margin-bottom: 0;
-
-		transition:
-			transform 0.25s ease;
+		transition: transform 0.25s ease;
 	}
-
 	.experience-link:hover h3 {
-		transform:
-			translateX(2px);
+		transform: translateX(2px);
 	}
-
 	.exp-date {
 		display: block;
-
-		background: transparent;
-
-		padding: 0;
-
-		border-radius: 0;
-
 		font-size: 0.9em;
-
 		font-weight: 700;
-
 		white-space: nowrap;
+	}
+	.now-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		margin-right: 0.6em;
+		padding: 0.1em 0.65em;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.85);
+		box-shadow: inset 0 0 0 1px rgba(216, 127, 174, 0.35);
+		font-size: 0.78em;
+		font-weight: 700;
+		line-height: 1.7 !important;
+		vertical-align: 1px;
+		color: #b4467f !important;
+	}
+	.now-badge::before {
+		content: '';
+		width: 0.5em;
+		height: 0.5em;
+		border-radius: 50%;
+		background: #ff6fb1;
+		animation: live 1.8s ease-out infinite;
+	}
+	@keyframes live {
+		0% { box-shadow: 0 0 0 0 rgba(255, 111, 177, 0.6); }
+		70%, 100% { box-shadow: 0 0 0 0.55em rgba(255, 111, 177, 0); }
 	}
 
 	.experience-link p {
 		margin-bottom: 0;
-
 		color: #5f5264 !important;
-
 		font-size: 0.95em;
 	}
-
 	.experience-click {
 		display: inline-block;
-
 		margin-top: 9px;
-
 		font-size: 0.72em;
-
 		font-weight: 700;
-
 		text-transform: uppercase;
-
 		letter-spacing: 0.08em;
-
 		opacity: 0.48;
-
 		border: none !important;
+		transition: opacity 0.25s ease, letter-spacing 0.35s ease, color 0.25s ease;
+	}
+	.experience-link:hover .experience-click {
+		opacity: 1;
+		letter-spacing: 0.14em;
+		color: color-mix(in srgb, var(--accent, #d87fae) 65%, #000) !important;
 	}
 
+	/* numbers that count up, with a highlighter swipe */
+	.metric {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		padding: 0 0.12em;
+		border-radius: 3px;
+		background: linear-gradient(transparent 55%, #ffe08a 55%, #ffe08a 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+		transition: background-size 0.9s ease 0.15s;
+	}
+	.metric.lit {
+		background-size: 100% 100%;
+	}
 
 	@keyframes flap {
 		from { transform: scaleX(1); }
@@ -1112,636 +1375,818 @@
 
 
 	/* =========================================================
-	   EXPERIENCE BUTTERFLIES
+	   FLOATING BUTTERFLIES (they shy away from the cursor)
 	   ========================================================= */
 
 	.experience-butterflies {
 		position: absolute;
-
-		inset:
-			-30px -20px auto -20px;
-
+		inset: -30px -20px auto -20px;
 		height: 100%;
-
 		pointer-events: none;
-
 		z-index: 0;
 	}
-
+	.experience-butterfly,
+	.certs-butterfly,
+	.interests-butterfly {
+		position: absolute;
+		pointer-events: none;
+		transition: translate 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
 	.experience-butterfly {
-		position: absolute;
-
 		width: 17px;
-
 		height: 13px;
-
 		opacity: 0.58;
-
-		animation:
-			experience-float
-			8s ease-in-out infinite;
+		animation: experience-float 8s ease-in-out infinite;
 	}
-
-	.experience-butterfly .wing {
+	.certs-butterfly {
+		width: 18px;
+		height: 14px;
+		opacity: 0.62;
+		animation: cert-float 7s ease-in-out infinite;
+	}
+	.interests-butterfly {
+		width: 18px;
+		height: 14px;
+		opacity: 0.78;
+		animation: interests-float 7s ease-in-out infinite;
+	}
+	.experience-butterfly .wing,
+	.certs-butterfly .wing,
+	.interests-butterfly .wing {
 		position: absolute;
-
 		top: 0;
-
-		width: 8px;
-
-		height: 11px;
-
-		border-radius:
-			65% 65% 65% 8%;
-
-		animation:
-			flap 0.45s
-			ease-in-out
-			infinite alternate;
+		width: 50%;
+		height: 92%;
+		border-radius: 65% 65% 65% 8%;
+		animation: flap 0.45s ease-in-out infinite alternate;
 	}
-
-	.experience-butterfly .wing.left {
+	.experience-butterfly .wing.left,
+	.certs-butterfly .wing.left,
+	.interests-butterfly .wing.left {
 		left: 0;
-
-		transform-origin:
-			right center;
-
-		background:
-			linear-gradient(
-				135deg,
-				#f5b5d8,
-				#cf75ad
-			);
+		transform-origin: right center;
+		background: linear-gradient(135deg, #f8b4d8, #d47caf);
 	}
-
-	.experience-butterfly .wing.right {
+	.experience-butterfly .wing.right,
+	.certs-butterfly .wing.right,
+	.interests-butterfly .wing.right {
 		right: 0;
-
-		transform-origin:
-			left center;
-
-		border-radius:
-			65% 65% 8% 65%;
-
-		background:
-			linear-gradient(
-				225deg,
-				#e4baff,
-				#b477d6
-			);
+		transform-origin: left center;
+		border-radius: 65% 65% 8% 65%;
+		background: linear-gradient(225deg, #e8c4ff, #b985df);
 	}
-
-	.experience-butterfly.gold .wing.left {
-		background:
-			linear-gradient(
-				135deg,
-				#ffe8aa,
-				#efc05e
-			);
+	.experience-butterfly.gold .wing.left,
+	.interests-butterfly.gold .wing.left {
+		background: linear-gradient(135deg, #ffeab0, #efc060);
 	}
-
-	.experience-butterfly.gold .wing.right {
-		background:
-			linear-gradient(
-				225deg,
-				#fff0bd,
-				#e5b452
-			);
+	.experience-butterfly.gold .wing.right,
+	.interests-butterfly.gold .wing.right {
+		background: linear-gradient(225deg, #fff0c3, #e8b553);
+	}
+	.flee .wing {
+		animation-duration: 0.14s !important;
 	}
 
 	@keyframes experience-float {
-
-		0%,
-		100% {
-			transform:
-				translateY(0)
-				rotate(-3deg);
-		}
-
-		50% {
-			transform:
-				translateY(-18px)
-				rotate(6deg);
-		}
-
+		0%, 100% { transform: translateY(0) rotate(-3deg); }
+		50% { transform: translateY(-18px) rotate(6deg); }
+	}
+	@keyframes cert-float {
+		0%, 100% { transform: translateY(0) rotate(-4deg); }
+		50% { transform: translateY(-13px) rotate(5deg); }
+	}
+	@keyframes interests-float {
+		0%, 100% { transform: translateY(0) rotate(-3deg); }
+		50% { transform: translateY(-12px) rotate(5deg); }
 	}
 
 
 	/* =========================================================
-	   PROJECTS
+	   PROJECTS — tilting cards with fanned-out photos
 	   ========================================================= */
 
 	#projects header.major {
 		text-align: center;
 	}
-
-	.project-carousel {
-		display: flex;
-
-		align-items: center;
-
-		gap: 8px;
-
+	#projects .posts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.2em;
 		width: 100%;
+		margin: 0 0 2em;
+	}
+	#projects .posts article {
+		position: relative;
+		width: auto;
+		margin: 0;
+		padding: 1.3em 1.5em 1.7em;
+		border-radius: 26px;
+		text-align: center;
+		background: rgba(255, 255, 255, 0.6);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 26px 50px -36px rgba(110, 50, 140, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+		transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+		transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s ease;
+		isolation: isolate;
+	}
+	#projects .posts article:before {
+		display: none;
+	}
+	#projects .posts article:after {
+		content: '';
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: auto;
+		height: auto;
+		z-index: -1;
+		border-radius: inherit;
+		background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.95), transparent 50%);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease;
+	}
+	#projects .posts article:hover {
+		box-shadow: 0 34px 60px -32px color-mix(in srgb, var(--accent, #d87fae) 70%, #4a1b66), inset 0 0 0 1px #fff;
+	}
+	#projects .posts article:hover:after {
+		opacity: 1;
+	}
 
-		height: 92px;
-
-		margin-bottom: 15px;
-
+	/* the photo fan */
+	#projects .project-carousel {
+		position: relative;
+		display: block !important;
+		height: 160px;
+		margin: 0 0 1.1em;
 		padding: 0;
-
-		overflow-x: auto;
-
-		background: transparent !important;
-
-		border: none !important;
-
-		scroll-snap-type: x mandatory;
+		overflow: visible !important;
 	}
-
-	.project-carousel img {
-		height: 92px;
-
-		max-width: 150px;
-
-		cursor: zoom-in;
-
+	#projects .project-carousel img {
+		position: absolute;
+		left: 50%;
+		top: 10px;
+		width: 46%;
+		max-width: 190px;
+		height: 128px;
 		object-fit: cover;
-
-		scroll-snap-align: start;
-
-		flex-shrink: 0;
-
-		border-radius: 3px;
+		border: 5px solid #fff;
+		border-radius: 8px;
+		background: #fff;
+		box-shadow: 0 14px 26px -14px rgba(60, 20, 80, 0.55);
+		cursor: zoom-in;
+		transform: translateX(-50%) translateX(var(--x, 0px)) rotate(var(--r, 0deg));
+		transition: transform 0.55s cubic-bezier(0.2, 1.25, 0.35, 1), box-shadow 0.3s ease;
+	}
+	#projects .posts article:hover .project-carousel img {
+		transform: translateX(-50%) translateX(var(--x2, 0px)) translateY(-6px) rotate(var(--r2, 0deg));
+	}
+	#projects .posts article .project-carousel img:hover {
+		z-index: 9 !important;
+		transform: translateX(-50%) translateX(var(--x2, 0px)) translateY(-16px) rotate(0deg) scale(1.12);
+		box-shadow: 0 24px 34px -16px rgba(60, 20, 80, 0.6);
 	}
 
-	.project-carousel span {
-		padding: 0 !important;
+	#projects .project-date {
+		display: inline-block;
+		margin: 0.15em 0 0.9em;
+		padding: 0.15em 0.95em;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--accent, #d87fae) 32%, #fff);
+		font-size: 0.8em;
+		font-weight: 700;
+		letter-spacing: 0.04em;
 	}
 
-	.output-box {
-		margin: 15px 0;
-
-		padding: 0 !important;
-
-		border: none !important;
-
-		border-radius: 0;
-
-		background: transparent !important;
+	#projects .output-box {
+		position: relative;
+		margin: 1.1em 0 0;
+		padding: 1em 1.2em;
+		border-radius: 16px;
+		background: rgba(255, 255, 255, 0.72);
+		border: 1.5px dashed color-mix(in srgb, var(--accent, #d87fae) 65%, transparent);
+		transition: background 0.35s ease, transform 0.35s ease;
 	}
-
+	#projects .posts article:hover .output-box {
+		background: color-mix(in srgb, var(--accent, #d87fae) 16%, #fff);
+		transform: translateY(-3px);
+	}
 	.output-title {
 		display: block;
-
 		margin-bottom: 3px;
-
 		font-size: 0.85em;
-
 		font-weight: 800;
-
 		letter-spacing: 1px;
-
 		text-transform: uppercase;
 	}
-
+	.output-title::before {
+		content: '✦ ';
+		color: #c46b9d !important;
+	}
 	.output-desc {
 		margin-bottom: 0 !important;
-
 		font-size: 0.95em;
-
 		font-weight: 500;
 	}
 
-	.posts article {
-		text-align: center;
-	}
-
-	.posts .project-carousel {
-		justify-content: center;
-	}
-
-	.posts .output-box {
-		text-align: center;
-	}
-
+	/* "Want to know more?" — a box with a slowly turning rainbow edge */
 	.projects-more {
+		position: relative;
+		isolation: isolate;
 		margin-top: 2.5em;
-
 		padding: 34px 20px;
-
-		border-radius: 12px;
-
-		background:
-			rgba(
-				255,
-				255,
-				255,
-				0.72
-			);
-
+		border-radius: 26px;
 		text-align: center;
+		overflow: hidden;
 	}
-
+	.projects-more::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		background: conic-gradient(from var(--ang), #ffc4e3, #dcc8ff, #ffe7a3, #bfe3ff, #ffc4e3);
+		animation: turn 7s linear infinite;
+	}
+	.projects-more::after {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		z-index: -1;
+		border-radius: 23px;
+		background: rgba(255, 255, 255, 0.9);
+	}
+	@keyframes turn {
+		to { --ang: 360deg; }
+	}
 	.projects-more p {
 		margin-bottom: 14px;
-
-		font-family:
-			'Cormorant Garamond',
-			serif !important;
-
+		font-family: 'Cormorant Garamond', serif !important;
 		font-size: 1.6em;
-
 		font-weight: 700;
 	}
-
-	.projects-more .button {
-		transition:
-			transform 0.2s ease;
+	.projects-more .button,
+	.resume-box .button {
+		position: relative;
+		overflow: hidden;
+		transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) !important;
 	}
-
+	.projects-more .button::after,
+	.resume-box .button::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -70%;
+		width: 45%;
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+		transform: skewX(-20deg);
+		transition: left 0.8s ease;
+	}
+	.projects-more .button:hover::after,
+	.resume-box .button:hover::after {
+		left: 130%;
+	}
 	.projects-more .button:hover {
-		transform:
-			translateY(-2px);
+		transform: translateY(-3px);
 	}
 
 
 	/* =========================================================
-	   CERTIFICATIONS
+	   CERTIFICATIONS — a royal letter that opens itself
 	   ========================================================= */
-
-	.resume-box {
-		margin:
-			60px 0 30px;
-
-		padding:
-			40px 20px;
-
-		border-radius: 12px;
-
-		background:
-			rgba(
-				255,
-				255,
-				255,
-				0.72
-			);
-
-		text-align: center;
-	}
 
 	#certs-teaser {
-		text-align: center;
-
 		position: relative;
-
 		overflow: visible;
-	}
-
-	.certs-box {
-		margin: 20px 0 0;
-
-		padding:
-			40px 20px;
-
-		border-radius: 12px;
-
-		background:
-			rgba(
-				255,
-				255,
-				255,
-				0.72
-			);
-
 		text-align: center;
-
-		text-decoration: none !important;
-
-		display: block;
-
-		transition:
-			transform 0.2s ease;
-	}
-
-	.certs-box:hover {
-		transform:
-			translateY(-3px);
-
-		text-decoration: none !important;
-	}
-
-	.certs-box h2 {
-		font-family:
-			'Cormorant Garamond',
-			serif !important;
-
-		font-size: 2.3em !important;
-
-		font-weight: 700 !important;
-
-		margin-bottom: 10px;
-	}
-
-	.certs-box p {
-		margin-bottom: 0;
-	}
-
-	#certs-teaser,
-	#certs-teaser *,
-	#certs-teaser::before,
-	#certs-teaser::after,
-	#certs-teaser *::before,
-	#certs-teaser *::after {
 		border: none !important;
-
-		border-width: 0 !important;
-
-		box-shadow: none !important;
-
-		outline: none !important;
-
-		background-image: none !important;
 	}
-
-
-	/* =========================================================
-	   CERTIFICATION BUTTERFLIES
-	   ========================================================= */
-
-	.certs-butterfly {
+	.envelope {
+		--bh: 230px;      /* envelope height */
+		--lh: 214px;      /* letter height */
+		--rise: 190px;    /* how far the letter slides out */
+		position: relative;
+		display: block;
+		width: min(540px, 100%);
+		height: calc(var(--bh) + var(--rise) + 10px);
+		margin: 10px auto 0;
+		perspective: 1000px;
+		text-decoration: none !important;
+		border: none !important;
+	}
+	.env-back,
+	.env-pocket {
 		position: absolute;
-
-		width: 18px;
-
-		height: 14px;
-
-		opacity: 0.62;
-
-		pointer-events: none;
-
-		animation:
-			cert-float
-			7s ease-in-out infinite;
-	}
-
-	.certs-butterfly .wing {
-		position: absolute;
-
-		top: 0;
-
-		width: 9px;
-
-		height: 13px;
-
-		border-radius:
-			65% 65% 65% 8%;
-
-		animation:
-			flap 0.45s
-			ease-in-out
-			infinite alternate;
-	}
-
-	.certs-butterfly .wing.left {
 		left: 0;
-
-		background:
-			linear-gradient(
-				135deg,
-				#f8b4d8,
-				#d47caf
-			);
-
-		transform-origin:
-			right center;
-	}
-
-	.certs-butterfly .wing.right {
 		right: 0;
-
-		background:
-			linear-gradient(
-				225deg,
-				#e8c4ff,
-				#b985df
-			);
-
-		transform-origin:
-			left center;
-
-		border-radius:
-			65% 65% 8% 65%;
+		bottom: 0;
+		height: var(--bh);
+		border-radius: 16px;
 	}
-
-	@keyframes cert-float {
-
-		0%,
-		100% {
-			transform:
-				translateY(0)
-				rotate(-4deg);
-		}
-
-		50% {
-			transform:
-				translateY(-13px)
-				rotate(5deg);
-		}
-
+	.env-back {
+		background: linear-gradient(180deg, #d9c0f4, #e6d4f9);
+		box-shadow: 0 30px 50px -30px rgba(110, 50, 140, 0.6);
+	}
+	.letter {
+		position: absolute;
+		left: 6%;
+		right: 6%;
+		bottom: 12px;
+		z-index: 2;
+		height: var(--lh);
+		padding: 20px 22px 18px;
+		border-radius: 10px;
+		background:
+			repeating-linear-gradient(transparent 0 27px, rgba(184, 120, 224, 0.08) 27px 28px),
+			#fffdf9;
+		box-shadow: 0 10px 24px -14px rgba(70, 30, 90, 0.5);
+		transform: translateY(calc(var(--rise) * -1));
+		transition: transform 0.9s cubic-bezier(0.2, 1, 0.3, 1) 0.35s;
+	}
+	.fx-on .envelope:not(.open) .letter {
+		transform: translateY(0);
+		transition-delay: 0s;
+	}
+	.envelope.open:hover .letter,
+	.envelope.open:focus-visible .letter {
+		transform: translateY(calc(var(--rise) * -1 - 14px)) rotate(-1deg);
+		transition-delay: 0s;
+	}
+	.letter-stamp {
+		display: block;
+		width: 30px;
+		height: 30px;
+		margin: 0 auto 6px;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 30%, #ffd0e8, #ff8cc6 70%);
+		color: #fff !important;
+		font-size: 15px;
+		line-height: 30px !important;
+	}
+	.certs-box h2,
+	.letter h2 {
+		font-family: 'Cormorant Garamond', serif !important;
+		font-size: 2.3em !important;
+		font-weight: 700 !important;
+		line-height: 1.05 !important;
+		margin-bottom: 8px;
+	}
+	.letter p {
+		margin: 0 auto;
+		max-width: 26em;
+		font-size: 0.95em;
+		line-height: 1.65 !important;
+	}
+	.env-pocket {
+		z-index: 3;
+		background: linear-gradient(180deg, #cfb1f0 0%, #ddc7f6 100%);
+		clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+	}
+	.env-pocket::before {
+		content: 'Anya Sinha ✦ Certifications';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 20px;
+		font-family: 'Cormorant Garamond', serif !important;
+		font-style: italic;
+		font-size: 1.05em;
+		font-weight: 600;
+		color: rgba(52, 21, 90, 0.55) !important;
+		letter-spacing: 0.04em;
+	}
+	.env-flap {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: calc(100% - var(--bh));
+		z-index: 1;
+		height: calc(var(--bh) * 0.56);
+		transform-origin: 50% 0;
+		transform-style: preserve-3d;
+		transform: rotateX(180deg);
+		transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1), z-index 0s linear 0.35s;
+	}
+	.fx-on .envelope:not(.open) .env-flap {
+		z-index: 4;
+		transform: rotateX(0deg);
+		transition: none;
+	}
+	.env-flap .shape {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, #d6bdf4, #c4a2ec);
+		clip-path: polygon(0 0, 100% 0, 50% 100%);
+		filter: drop-shadow(0 4px 6px rgba(70, 30, 90, 0.25));
+	}
+	.seal {
+		position: absolute;
+		left: 50%;
+		top: 100%;
+		width: 52px;
+		height: 52px;
+		margin: -34px 0 0 -26px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(circle at 35% 30%, #ff9fcf, #d2609f 70%);
+		box-shadow: 0 6px 14px -4px rgba(150, 40, 100, 0.6), inset 0 0 0 4px rgba(255, 255, 255, 0.2);
+		color: #fff !important;
+		font-size: 20px;
+		line-height: 1 !important;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		transition: transform 0.3s ease;
+	}
+	.envelope:not(.open):hover .seal {
+		transform: scale(1.1) rotate(20deg);
 	}
 
 
 	/* =========================================================
-	   INTERESTS
+	   BEYOND THE METRICS — four little worlds
 	   ========================================================= */
 
 	#interests {
 		position: relative;
-
 		overflow: visible;
 	}
-
 	.interests-butterflies {
 		position: absolute;
-
-		inset:
-			-28px 0 auto 0;
-
+		inset: -28px 0 auto 0;
 		height: 150px;
-
 		pointer-events: none;
-
 		z-index: 0;
 	}
-
-	.interests-butterfly {
-		position: absolute;
-
-		width: 18px;
-
-		height: 14px;
-
-		opacity: 0.78;
-
-		animation:
-			interests-float
-			7s ease-in-out infinite;
-	}
-
-	.interests-butterfly .wing {
-		position: absolute;
-
-		top: 0;
-
-		width: 9px;
-
-		height: 13px;
-
-		border-radius:
-			65% 65% 65% 8%;
-
-		animation:
-			interests-flap
-			0.45s ease-in-out
-			infinite alternate;
-	}
-
-	.interests-butterfly .wing.left {
-		left: 0;
-
-		transform-origin:
-			right center;
-
-		background:
-			linear-gradient(
-				135deg,
-				#f8b4d8,
-				#d47caf
-			);
-	}
-
-	.interests-butterfly .wing.right {
-		right: 0;
-
-		transform-origin:
-			left center;
-
-		border-radius:
-			65% 65% 8% 65%;
-
-		background:
-			linear-gradient(
-				225deg,
-				#e8c4ff,
-				#b985df
-			);
-	}
-
-	.interests-butterfly.gold .wing.left {
-		background:
-			linear-gradient(
-				135deg,
-				#ffeab0,
-				#efc060
-			);
-	}
-
-	.interests-butterfly.gold .wing.right {
-		background:
-			linear-gradient(
-				225deg,
-				#fff0c3,
-				#e8b553
-			);
-	}
-
-	@keyframes interests-flap {
-
-		from {
-			transform: scaleX(1);
-		}
-
-		to {
-			transform: scaleX(0.4);
-		}
-
-	}
-
-	@keyframes interests-float {
-
-		0%,
-		100% {
-			transform:
-				translateY(0)
-				rotate(-3deg);
-		}
-
-		50% {
-			transform:
-				translateY(-12px)
-				rotate(5deg);
-		}
-
-	}
-
 	#interests > *:not(.interests-butterflies) {
 		position: relative;
-
 		z-index: 1;
 	}
-
 	.interests-intro {
 		font-weight: 400 !important;
-
 		text-align: center;
 	}
-
 	#interests header.major {
 		text-align: center;
 	}
-
 	.interests-grid {
 		display: grid;
-
-		grid-template-columns:
-			repeat(4, max-content);
-
-		justify-content: center;
-
-		gap: 25px;
-
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 22px;
 		margin-top: 30px;
-
-		text-align: center;
 	}
-
-	.interest-card,
-	.interest-card:hover,
-	.interest-card h3 {
-		display: block;
-
-		border-bottom: none !important;
-
-		text-decoration: none !important;
-	}
-
 	.interest-card {
-		padding: 10px 0;
-
-		transition:
-			transform 0.2s ease;
+		position: relative;
+		display: flex !important;
+		flex-direction: column;
+		justify-content: flex-end;
+		aspect-ratio: 4 / 5;
+		padding: 16px 18px;
+		border-radius: 26px;
+		overflow: hidden;
+		isolation: isolate;
+		text-align: left;
+		text-decoration: none !important;
+		border: none !important;
+		background: var(--bg);
+		box-shadow: 0 24px 44px -30px rgba(110, 50, 140, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+		transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s ease;
 	}
-
-	.interest-card:hover {
-		transform:
-			translateY(-3px);
+	.interest-card:hover,
+	.interest-card:focus-visible {
+		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+		box-shadow: 0 34px 54px -28px rgba(110, 50, 140, 0.75), inset 0 0 0 1px #fff;
+		border: none !important;
 	}
-
+	.interest-card::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		border-radius: inherit;
+		background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.5), transparent 50%);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease;
+	}
+	.interest-card:hover::after {
+		opacity: 1;
+	}
 	.interest-card h3 {
-		margin-bottom: 0;
+		position: relative;
+		z-index: 2;
+		margin: 0 44px 0 0 !important;
+		font-size: 1.35em !important;
+		line-height: 1.1 !important;
+	}
+	.ic-go {
+		position: absolute;
+		right: 14px;
+		bottom: 14px;
+		z-index: 2;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: rgba(255, 255, 255, 0.9);
+		font-size: 1em;
+		line-height: 1 !important;
+		transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), background 0.3s ease;
+	}
+	.interest-card:hover .ic-go {
+		transform: rotate(-45deg) scale(1.12);
+		background: #ffc4e3;
+	}
+	.ic-scene {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 70%;
+		z-index: 1;
+		pointer-events: none;
+	}
+	.ic-scene svg {
+		position: absolute;
+		display: block;
+		overflow: visible;
+	}
 
-		font-size: 1.4em;
+	/* volunteering: a meadow with butterflies */
+	.ic-vol { --bg: linear-gradient(165deg, #ffeef5 0%, #ffd5e6 100%); }
+	.ic-vol .meadow { left: 0; right: 0; bottom: 0; width: 100%; height: 60%; }
+	.ic-vol .meadow .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+	.ic-vol .meadow .fl:nth-child(2) { animation-delay: -1.2s; }
+	.ic-vol .meadow .fl:nth-child(3) { animation-delay: -2.1s; }
+	.ic-vol .meadow .fl:nth-child(4) { animation-delay: -0.6s; }
+	@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+	.ic-vol .bfly {
+		width: 22px;
+		height: 17px;
+		left: var(--x);
+		top: var(--y);
+		animation: flutter var(--t, 6s) ease-in-out infinite;
+		transition: translate 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+	.interest-card:hover .ic-vol-b .bfly { translate: var(--fx) var(--fy); }
+	.interest-card:hover .bfly .wing { animation-duration: 0.18s; }
+	@keyframes flutter {
+		0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+		25% { transform: translate(14px, -10px) rotate(8deg); }
+		50% { transform: translate(4px, -20px) rotate(-4deg); }
+		75% { transform: translate(-10px, -8px) rotate(6deg); }
+	}
+
+	/* global diplomacy: bunting and a spinning globe */
+	.ic-dip { --bg: linear-gradient(165deg, #eef5ff 0%, #d8e7ff 100%); }
+	.ic-dip .dip { left: 0; top: 0; width: 100%; height: 100%; }
+	.ic-dip .pn { transform-box: fill-box; transform-origin: 50% 0; animation: pennant 2.6s ease-in-out infinite alternate; }
+	.interest-card:hover .ic-dip .pn { animation-duration: 0.7s; }
+	@keyframes pennant { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+	.ic-dip .land { animation: spin-land 9s linear infinite; }
+	.interest-card:hover .ic-dip .land { animation-duration: 3s; }
+	@keyframes spin-land { to { transform: translateX(-60px); } }
+
+	/* language & culture: two "how are you?"s and one heart */
+	.ic-lang { --bg: linear-gradient(135deg, #dfeaff 0%, #e9eefe 49.5%, #fff0da 50.5%, #ffe6c7 100%); }
+	.ic-lang .bub {
+		position: absolute;
+		padding: 0.4em 0.75em;
+		border-radius: 14px;
+		background: #fff;
+		box-shadow: 0 8px 16px -10px rgba(70, 30, 90, 0.5);
+		font-size: 0.78em;
+		font-weight: 700;
+		line-height: 1.2 !important;
+		white-space: nowrap;
+		animation: bub 3.6s ease-in-out infinite;
+	}
+	.ic-lang .bub::after {
+		content: '';
+		position: absolute;
+		bottom: -6px;
+		width: 12px;
+		height: 12px;
+		background: #fff;
+		transform: rotate(45deg);
+		border-radius: 2px;
+	}
+	.ic-lang .b-ph { left: 9%; top: 16%; }
+	.ic-lang .b-ph::after { left: 16px; }
+	.ic-lang .b-in { right: 9%; top: 46%; animation-delay: -1.8s; }
+	.ic-lang .b-in::after { right: 16px; }
+	@keyframes bub {
+		0%, 100% { transform: translateY(0) scale(1); }
+		10% { transform: translateY(-6px) scale(1.06); }
+		20% { transform: translateY(0) scale(1); }
+	}
+	.interest-card:hover .ic-lang .bub { animation-duration: 1.2s; }
+	.ic-lang .heart { left: 50%; top: 30%; width: 26%; margin-left: -13%; animation: beat 1.6s ease-in-out infinite; transform-origin: center; }
+	.interest-card:hover .ic-lang .heart { animation-duration: 0.6s; }
+	@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(0.98); } 45% { transform: scale(1.08); } }
+
+	/* creatives: risograph shapes that reprint on hover */
+	.ic-art { --bg: #fffaf3; }
+	.ic-art .r {
+		position: absolute;
+		mix-blend-mode: multiply;
+		transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.4, 1);
+	}
+	.ic-art .r1 { left: 12%; top: 14%; width: 44%; aspect-ratio: 1; border-radius: 50%; background: #ff7cc3; }
+	.ic-art .r2 { right: 10%; top: 26%; width: 40%; aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0; background: #4f9fe0; }
+	.ic-art .r3 {
+		left: 38%; top: 46%; width: 34%; aspect-ratio: 1; background: #ffe24d;
+		clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+		animation: twinkle-turn 12s linear infinite;
+	}
+	.ic-art .r4 { left: 8%; top: 62%; width: 28%; height: 7%; border-radius: 999px; background: #8bd7a8; }
+	@keyframes twinkle-turn { to { rotate: 360deg; } }
+	.interest-card:hover .ic-art .r1 { transform: translate(38%, 22%) scale(0.85); }
+	.interest-card:hover .ic-art .r2 { transform: translate(-60%, -30%) rotate(-25deg); }
+	.interest-card:hover .ic-art .r3 { transform: translate(40%, -60%) scale(1.25); }
+	.interest-card:hover .ic-art .r4 { transform: translate(140%, -260%) rotate(30deg); }
+
+
+	/* =========================================================
+	   RESUME — a little paper plane takes off
+	   ========================================================= */
+
+	.resume-box {
+		position: relative;
+		margin: 60px 0 30px;
+		padding: 40px 20px;
+		border-radius: 26px;
+		background: rgba(255, 255, 255, 0.72);
+		text-align: center;
+		box-shadow: 0 26px 50px -40px rgba(110, 50, 140, 0.6);
+	}
+	.resume-paper {
+		position: relative;
+		width: 88px;
+		height: 112px;
+		margin: -84px auto 18px;
+		padding: 14px 12px;
+		border-radius: 8px;
+		background: #fff;
+		box-shadow: 0 18px 30px -16px rgba(70, 30, 90, 0.5);
+		transform: rotate(-6deg);
+		animation: paper-bob 4s ease-in-out infinite;
+		transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+	}
+	.resume-paper i {
+		display: block;
+		height: 5px;
+		margin-bottom: 7px;
+		border-radius: 4px;
+		background: #ecdff6;
+	}
+	.resume-paper i:first-child { width: 60%; height: 8px; background: #e1c9f5; }
+	.resume-paper i:nth-child(3) { width: 85%; }
+	.resume-paper i:nth-child(5) { width: 70%; }
+	.resume-paper b {
+		position: absolute;
+		right: -10px;
+		bottom: -10px;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(circle at 35% 30%, #ffd0e8, #ff8cc6 70%);
+		color: #fff !important;
+		font-size: 14px;
+		line-height: 1 !important;
+	}
+	@keyframes paper-bob {
+		50% { translate: 0 -8px; }
+	}
+	.resume-box:hover .resume-paper {
+		transform: rotate(6deg) scale(1.06);
+	}
+	.paper-plane {
+		position: fixed;
+		z-index: 9600;
+		width: 44px;
+		height: 44px;
+		margin: -22px 0 0 -22px;
+		pointer-events: none;
+	}
+
+
+	/* =========================================================
+	   BACK TO THE CASTLE
+	   ========================================================= */
+
+	.to-top {
+		position: fixed;
+		right: 22px;
+		bottom: 22px;
+		z-index: 9100;
+		width: 54px;
+		height: 54px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: rgba(255, 255, 255, 0.85);
+		box-shadow: 0 14px 30px -14px rgba(110, 50, 140, 0.6), inset 0 0 0 1px rgba(216, 127, 174, 0.3);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+		border: none !important;
+		opacity: 0;
+		transform: translateY(20px) scale(0.8);
+		pointer-events: none;
+		transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+	}
+	.to-top.show {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+	}
+	.to-top:hover {
+		transform: translateY(-4px);
+	}
+	.to-top svg {
+		width: 30px;
+		height: 30px;
+	}
+	.to-top .tip {
+		position: absolute;
+		right: 64px;
+		white-space: nowrap;
+		padding: 0.35em 0.8em;
+		border-radius: 999px;
+		background: #fff;
+		box-shadow: 0 10px 20px -12px rgba(110, 50, 140, 0.6);
+		font-size: 0.75em;
+		font-weight: 600;
+		line-height: 1.4 !important;
+		opacity: 0;
+		transform: translateX(6px);
+		transition: opacity 0.25s ease, transform 0.25s ease;
+		pointer-events: none;
+	}
+	.to-top:hover .tip,
+	.to-top:focus-visible .tip {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* =========================================================
+	   RESPONSIVE
+	   ========================================================= */
+
+	@media screen and (max-width: 1400px) and (min-width: 1281px) {
+		.interests-grid { gap: 16px; }
+		.interest-card h3 { font-size: 1.2em !important; }
+	}
+
+	@media screen and (max-width: 980px) {
+		#projects .posts { grid-template-columns: minmax(0, 1fr); }
+		.interests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
+	@media screen and (max-width: 736px) {
+		.experience-butterflies { display: none; }
+		.timeline { margin-left: 4px; padding-left: 36px; }
+		.experience-item::before, .experience-item::after { left: -35px; }
+		.experience-link { margin-left: -14px; padding: 12px 14px 14px; }
+		.mm-row { margin-top: -1.2em; }
+		.mm-filter button { padding: 0.6em 0.9em !important; }
+		.interests-grid { gap: 14px; }
+		.interest-card { padding: 12px 13px; border-radius: 20px; }
+		.interest-card h3 { font-size: 1.12em !important; margin-right: 34px !important; }
+		.ic-go { width: 28px; height: 28px; right: 10px; bottom: 10px; }
+		.ic-lang .bub { font-size: 0.66em; }
+		.envelope { --bh: 250px; --lh: 236px; --rise: 214px; }
+		.letter { padding: 18px 16px 16px; }
+		.certs-box h2, .letter h2 { font-size: 2em !important; }
+		.to-top { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+		#projects .posts article { padding: 1.1em 1.1em 1.4em; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dream i,
+		.tl-rider,
+		.resume-paper,
+		.ic-scene *,
+		.experience-butterfly,
+		.certs-butterfly,
+		.interests-butterfly,
+		.now-badge::before,
+		.projects-more::before {
+			animation: none !important;
+		}
+		.tl-rider { display: none; }
+		.experience-item,
+		.fx-title .ch,
+		.letter,
+		.env-flap,
+		.metric {
+			transition: none !important;
+		}
 	}
 
 
@@ -1847,22 +2292,11 @@
 		cursor: pointer;
 	}
 
-
-	/* =========================================================
-	   RESPONSIVE
-	   ========================================================= */
-
-	@media screen and (max-width: 736px) {
-
-		.interests-grid {
-			grid-template-columns:
-				1fr 1fr;
-		}
-
-		.experience-butterflies {
-			display: none;
-		}
-
+	.image-modal.is-open img {
+		animation: modal-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+	}
+	@keyframes modal-in {
+		from { opacity: 0; transform: scale(0.85) rotate(-2deg); }
 	}
 
 </style>
@@ -1870,6 +2304,15 @@
 </head>
 
 <body class="is-preload has-castle">
+
+<!-- soft pastel orbs that drift behind the page -->
+<div class="dream" aria-hidden="true">
+	<i style="--s: min(560px, 90vw); --l: -10%; --t: 6%; --c: rgba(255, 186, 224, 0.55); --d: 26s; --dx: 70px; --dy: 50px;"></i>
+	<i style="--s: min(480px, 80vw); --l: 64%; --t: 18%; --c: rgba(206, 182, 255, 0.5); --d: 30s; --dx: -60px; --dy: 70px;"></i>
+	<i style="--s: min(420px, 75vw); --l: 28%; --t: 58%; --c: rgba(255, 226, 150, 0.45); --d: 24s; --dx: 80px; --dy: -60px;"></i>
+	<i style="--s: min(380px, 70vw); --l: 78%; --t: 68%; --c: rgba(168, 214, 255, 0.45); --d: 28s; --dx: -70px; --dy: -40px;"></i>
+</div>
+
 
 <!-- =========================================================
      CASTLE HERO — full-screen night sky above the page.
@@ -2184,443 +2627,162 @@
 
 			<!-- =================================================
 			     EXPERIENCE
+			     The line fills up as you scroll; the ✦ lights up when it reaches a role.
+			     ✏️ data-tags  = which filter shows the role (marketing / metrics / leadership)
+			     ✏️ --accent   = the role's colour
 			     ================================================= -->
 
 			<section id="experience">
 
 				<header class="major">
-					<h2>
-						Experience &amp; Leadership
-					</h2>
+					<h2>Experience &amp; Leadership</h2>
 				</header>
 
-
-				<!-- Floating butterflies -->
-
-				<div
-					class="experience-butterflies"
-					aria-hidden="true"
-				>
-
-					<div
-						class="experience-butterfly"
-						style="
-							left: 2%;
-							top: 8%;
-							animation-delay: 0s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="experience-butterfly gold"
-						style="
-							right: 5%;
-							top: 20%;
-							animation-delay: 2s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="experience-butterfly"
-						style="
-							left: 7%;
-							top: 43%;
-							animation-delay: 4s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="experience-butterfly gold"
-						style="
-							right: 3%;
-							top: 63%;
-							animation-delay: 1s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="experience-butterfly"
-						style="
-							left: 1%;
-							top: 82%;
-							animation-delay: 5s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
+				<!-- Floating butterflies (they fly away from your cursor) -->
+				<div class="experience-butterflies" aria-hidden="true">
+					<div class="experience-butterfly" style="left: 2%; top: 8%; animation-delay: 0s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="experience-butterfly gold" style="right: 5%; top: 20%; animation-delay: 2s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="experience-butterfly" style="left: 7%; top: 43%; animation-delay: 4s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="experience-butterfly gold" style="right: 3%; top: 63%; animation-delay: 1s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="experience-butterfly" style="left: 1%; top: 82%; animation-delay: 5s;"><div class="wing left"></div><div class="wing right"></div></div>
 				</div>
 
+				<!-- Filter -->
+				<div class="mm-row">
+					<div class="mm-filter" role="group" aria-label="Filter experience">
+						<span class="mm-pill" aria-hidden="true"></span>
+						<button type="button" data-filter="all" aria-pressed="true">All</button>
+						<button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+						<button type="button" data-filter="metrics" aria-pressed="false">Metrics</button>
+						<button type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
+					</div>
+					<span class="mm-count" aria-live="polite">10 roles</span>
+				</div>
 
+				<div class="timeline" id="timeline">
 
-				<div class="timeline">
-
+					<span class="tl-fill" aria-hidden="true"></span>
+					<span class="tl-rider" aria-hidden="true"><span class="bfly"><i class="wing left"></i><i class="wing right"></i></span></span>
 
 					<!-- PAPERLESS TRAIL -->
-
-					<div class="experience-item">
-
-						<a
-							href="paperless-trail.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="metrics" style="--accent: #8fb4ff;">
+						<a href="paperless-trail.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Data Analyst Intern | Paperless Trail Incorporation
-								</h3>
-
-								<span class="exp-date">
-									Dec 2026 - Present
-								</span>
-
+								<h3>Data Analyst Intern | Paperless Trail Incorporation</h3>
+								<span class="exp-date">Dec 2026 - Present</span>
 							</div>
-
-							<p>
-								Working with relational databases and SQL to retrieve, organize, and analyze information. Writing queries to filter, list, and count records while building practical experience in database analysis and data management.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Working with relational databases and SQL to retrieve, organize, and analyze information. Writing queries to filter, list, and count records while building practical experience in database analysis and data management.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- AIM CPUS -->
-
-					<div class="experience-item">
-
-						<a
-							href="aim-cpus.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="marketing leadership" style="--accent: #a58cff;">
+						<a href="aim-cpus.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Marketing Head | AIM CPUS
-								</h3>
-
-								<span class="exp-date">
-									Nov 2026 - Present
-								</span>
-
+								<h3>Marketing Head | AIM CPUS</h3>
+								<span class="exp-date">Nov 2026 - Present</span>
 							</div>
-
-							<p>
-								Leading marketing and creative communications for AIM CPUS, with a focus on developing promotional content, supporting organizational branding, and engaging the student community.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Leading marketing and creative communications for AIM CPUS, with a focus on developing promotional content, supporting organizational branding, and engaging the student community.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- MACROASIA -->
-
-					<div class="experience-item">
-
-						<a
-							href="macroasia.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="metrics" style="--accent: #5cc98f;">
+						<a href="macroasia.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Data Cleaning Intern | MacroAsia Corporation
-								</h3>
-
-								<span class="exp-date">
-									Aug 2026 - Present
-								</span>
-
+								<h3>Data Cleaning Intern | MacroAsia Corporation</h3>
+								<span class="exp-date">Aug 2026 - Present</span>
 							</div>
-
-							<p>
-								Diving headfirst into dynamic supply chain operations! I love scrubbing vendor and material records to prep everything seamlessly for SAP migration. Tracking down duplicates and standardizing datasets with advanced Excel brings me so much joy because clean data truly powers brilliant business decisions!
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Diving headfirst into dynamic supply chain operations! I love scrubbing vendor and material records to prep everything seamlessly for SAP migration. Tracking down duplicates and standardizing datasets with advanced Excel brings me so much joy because clean data truly powers brilliant business decisions!</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- AIM EXPLORER -->
-
-					<div class="experience-item">
-
-						<a
-							href="aim-explorer.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="marketing leadership" style="--accent: #c86bff;">
+						<a href="aim-explorer.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									President &amp; Former Graphic Designer | AIM Explorer
-								</h3>
-
-								<span class="exp-date">
-									Jan 2025 - Present
-								</span>
-
+								<h3>President &amp; Former Graphic Designer | AIM Explorer</h3>
+								<span class="exp-date">Jan 2025 - Present</span>
 							</div>
-
-							<p>
-								Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM!
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM!</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- AIM MUN -->
-
-					<div class="experience-item">
-
-						<a
-							href="global-diplomacy.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="leadership" style="--accent: #ff8fc0;">
+						<a href="global-diplomacy.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Undersecretary General of Internal Affairs | AIM Model UN
-								</h3>
-
-								<span class="exp-date">
-									Aug 2025 - Present
-								</span>
-
+								<h3>Undersecretary General of Internal Affairs | AIM Model UN</h3>
+								<span class="exp-date">Aug 2025 - Present</span>
 							</div>
-
-							<p>
-								Orchestrating high-energy global discussions and dynamic training sessions with a smile! It is such a rewarding adventure helping delegates sharpen their public speaking, negotiation, and diplomatic flair while keeping all our internal operations running like clockwork.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Orchestrating high-energy global discussions and dynamic training sessions with a smile! It is such a rewarding adventure helping delegates sharpen their public speaking, negotiation, and diplomatic flair while keeping all our internal operations running like clockwork.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- WADHWANI -->
-
-					<div class="experience-item">
-
-						<a
-							href="wadhwani.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="marketing metrics" style="--accent: #ffa775;">
+						<a href="wadhwani.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Marketing Intern | Wadhwani Foundation
-								</h3>
-
-								<span class="exp-date">
-									Jun 2025 - Aug 2025
-								</span>
-
+								<h3>Marketing Intern | Wadhwani Foundation</h3>
+								<span class="exp-date">Jun 2025 - Aug 2025</span>
 							</div>
-
-							<p>
-								Kicked off my professional journey by championing empowering entrepreneurial initiatives! By analyzing the digital behaviors of modern moms, I helped launch hybrid outreach campaigns that successfully connected over 252K Filipinos with life-changing career upskilling paths.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Kicked off my professional journey by championing empowering entrepreneurial initiatives! By analyzing the digital behaviors of modern moms, I helped launch hybrid outreach campaigns that successfully connected over <span class="metric" data-count="252" data-suffix="K">252K</span> Filipinos with life-changing career upskilling paths.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- DUOLINGO -->
-
-					<div class="experience-item">
-
-						<a
-							href="duolingo.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="marketing" style="--accent: #7dd65a;">
+						<a href="duolingo.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Duolingo English Test Ambassador
-								</h3>
-
-								<span class="exp-date">
-									Nov 2025 - Jul 2026
-								</span>
-
+								<h3>Duolingo English Test Ambassador</h3>
+								<span class="exp-date">Nov 2025 - Jul 2026</span>
 							</div>
-
-							<p>
-								Spreading contagious enthusiasm for global language learning! Crafting lively promotional content allowed me to connect with a thriving community of over 40K followers, cheering test-takers on as they crossed global communication milestones.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Spreading contagious enthusiasm for global language learning! Crafting lively promotional content allowed me to connect with a thriving community of over <span class="metric" data-count="40" data-suffix="K">40K</span> followers, cheering test-takers on as they crossed global communication milestones.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- DATACAMP -->
-
-					<div class="experience-item">
-
-						<a
-							href="datacamp-dep.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="metrics leadership" style="--accent: #45d19b;">
+						<a href="datacamp-dep.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Scholar &amp; Community Leader | DataCamp x Data Engineering Pilipinas
-								</h3>
-
-								<span class="exp-date">
-									Jun 2025 - Present
-								</span>
-
+								<h3>Scholar &amp; Community Leader | DataCamp x Data Engineering Pilipinas</h3>
+								<span class="exp-date">Jun 2025 - Present</span>
 							</div>
-
-							<p>
-								Supercharging my data engineering and data governance toolkit with pure excitement! Beyond winning a merit-based scholarship, I loved leading community initiatives that made data literacy fun and accessible for aspiring tech learners everywhere.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Supercharging my data engineering and data governance toolkit with pure excitement! Beyond winning a merit-based scholarship, I loved leading community initiatives that made data literacy fun and accessible for aspiring tech learners everywhere.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- YOUTHIFY -->
-
-					<div class="experience-item">
-
-						<a
-							href="youthify.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="marketing leadership" style="--accent: #c9a2ff;">
+						<a href="youthify.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Head of Content &amp; Content Writer | Youthify
-								</h3>
-
-								<span class="exp-date">
-									Aug 2022 - Mar 2024
-								</span>
-
+								<h3>Head of Content &amp; Content Writer | Youthify</h3>
+								<span class="exp-date">Aug 2022 - Mar 2024</span>
 							</div>
-
-							<p>
-								Grew from a passionate mental health writer into the Content Head, guiding a brilliant editorial team! I loved crafting deeply empathetic stories that fostered safe, supportive digital communities around psychological well-being.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Grew from a passionate mental health writer into the Content Head, guiding a brilliant editorial team! I loved crafting deeply empathetic stories that fostered safe, supportive digital communities around psychological well-being.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
-
 
 					<!-- GIRLS WHO CODE -->
-
-					<div class="experience-item">
-
-						<a
-							href="girls-who-code.html"
-							class="experience-link"
-						>
-
+					<div class="experience-item" data-tags="metrics" style="--accent: #ff86bd;">
+						<a href="girls-who-code.html" class="experience-link">
 							<div class="experience-header">
-
-								<h3>
-									Alumni &amp; Scholar | Girls Who Code
-								</h3>
-
-								<span class="exp-date">
-									Jun 2023 - Sep 2023
-								</span>
-
+								<h3>Alumni &amp; Scholar | Girls Who Code</h3>
+								<span class="exp-date">Jun 2023 - Sep 2023</span>
 							</div>
-
-							<p>
-								Immersed myself in an incredible sisterhood of code! From building game projects in partnership with the London Stock Exchange Group to mastering Web Development, Cybersecurity, and Data Science tracks, this community ignited my lifelong love for creative tech problem-solving.
-							</p>
-
-							<span class="experience-click">
-								Explore experience →
-							</span>
-
+							<p>Immersed myself in an incredible sisterhood of code! From building game projects in partnership with the London Stock Exchange Group to mastering Web Development, Cybersecurity, and Data Science tracks, this community ignited my lifelong love for creative tech problem-solving.</p>
+							<span class="experience-click">Explore experience →</span>
 						</a>
-
 					</div>
-
 
 				</div>
 
@@ -2630,243 +2792,87 @@
 
 			<!-- =================================================
 			     PROJECTS
+			     Cards tilt toward your cursor; the photos fan out on hover.
+			     ✏️ --accent = the card's colour
 			     ================================================= -->
 
 			<section id="projects">
 
 				<header class="major">
-					<h2>
-						My Projects
-					</h2>
+					<h2>My Projects</h2>
 				</header>
-
 
 				<div class="posts">
 
-
 					<!-- H2GO -->
-
-					<article>
-
+					<article style="--accent: #8fd3ff;">
 						<div class="project-carousel">
-
-							<img
-								src="images/h2go-1.jpg"
-								alt="H2GO product image 1"
-							>
-
-							<img
-								src="images/h2go-2.jpg"
-								alt="H2GO product image 2"
-							>
-
-							<img
-								src="images/h2go-3.jpg"
-								alt="H2GO product image 3"
-							>
-
+							<img src="images/h2go-1.jpg" alt="H2GO product image 1">
+							<img src="images/h2go-2.jpg" alt="H2GO product image 2">
+							<img src="images/h2go-3.jpg" alt="H2GO product image 3">
 						</div>
-
-						<h3>
-							H2GO | Product &amp; Marketing Strategy
-						</h3>
-
-						<span class="project-date">
-							July 2026
-						</span>
-
-						<p>
-							Developed a marketing pitch for a multipurpose water bottle carrier concept for college students and young professionals, using secondary market research to identify consumer needs and shape product positioning.
-						</p>
-
+						<h3>H2GO | Product &amp; Marketing Strategy</h3>
+						<span class="project-date">July 2026</span>
+						<p>Developed a marketing pitch for a multipurpose water bottle carrier concept for college students and young professionals, using secondary market research to identify consumer needs and shape product positioning.</p>
 						<div class="output-box">
-
-							<span class="output-title">
-								The Output
-							</span>
-
-							<p class="output-desc">
-								A presentation pitch detailing market validation, consumer personas, and product positioning strategy.
-							</p>
-
+							<span class="output-title">The Output</span>
+							<p class="output-desc">A presentation pitch detailing market validation, consumer personas, and product positioning strategy.</p>
 						</div>
-
 					</article>
-
-
 
 					<!-- KANIN NA -->
-
-					<article>
-
+					<article style="--accent: #ffd27a;">
 						<div class="project-carousel">
-
-							<img
-								data-image-base="DATA TRIO PRESENTATION"
-								src=""
-								alt="Kanin Na presentation slide 1"
-							>
-
-							<img
-								data-image-base="DATA TRIO PRESENTATION (1)"
-								src=""
-								alt="Kanin Na presentation slide 2"
-							>
-
-							<img
-								data-image-base="DATA TRIO PRESENTATION (2)"
-								src=""
-								alt="Kanin Na presentation slide 3"
-							>
-
+							<img data-image-base="DATA TRIO PRESENTATION" src="" alt="Kanin Na presentation slide 1">
+							<img data-image-base="DATA TRIO PRESENTATION (1)" src="" alt="Kanin Na presentation slide 2">
+							<img data-image-base="DATA TRIO PRESENTATION (2)" src="" alt="Kanin Na presentation slide 3">
 						</div>
-
-						<h3>
-							Kanin Na | Rice Yield Anomaly Forecasting
-						</h3>
-
-						<span class="project-date">
-							May 2026
-						</span>
-
-						<p>
-							Developed a Machine Learning Model to forecast rice yield changes across 3 Philippine provinces, analyzing historical weather and agricultural data. Generated forecasts to help identify potential shortfalls and support agricultural planning.
-						</p>
-
+						<h3>Kanin Na | Rice Yield Anomaly Forecasting</h3>
+						<span class="project-date">May 2026</span>
+						<p>Developed a Machine Learning Model to forecast rice yield changes across <span class="metric" data-count="3">3</span> Philippine provinces, analyzing historical weather and agricultural data. Generated forecasts to help identify potential shortfalls and support agricultural planning.</p>
 						<div class="output-box">
-
-							<span class="output-title">
-								The Output
-							</span>
-
-							<p class="output-desc">
-								A presentation based on machine learning outlining predictive modeling results, data pipeline mechanics, and agricultural impact forecasts.
-							</p>
-
+							<span class="output-title">The Output</span>
+							<p class="output-desc">A presentation based on machine learning outlining predictive modeling results, data pipeline mechanics, and agricultural impact forecasts.</p>
 						</div>
-
 					</article>
-
-
 
 					<!-- STUDENT PERFORMANCE -->
-
-					<article>
-
+					<article style="--accent: #c4adff;">
 						<div class="project-carousel">
-
-							<img
-								data-image-base="tableau 1"
-								src=""
-								alt="Student Performance Analytics Tableau dashboard 1"
-							>
-
-							<img
-								data-image-base="tableau 2"
-								src=""
-								alt="Student Performance Analytics Tableau dashboard 2"
-							>
-
+							<img data-image-base="tableau 1" src="" alt="Student Performance Analytics Tableau dashboard 1">
+							<img data-image-base="tableau 2" src="" alt="Student Performance Analytics Tableau dashboard 2">
 						</div>
-
-						<h3>
-							Student Performance Analytics
-						</h3>
-
-						<span class="project-date">
-							April 2026
-						</span>
-
-						<p>
-							Analyzed academic performance data from 6,607 students across 20 variables to identify factors influencing academic outcomes and translated findings into an interactive dashboard.
-						</p>
-
+						<h3>Student Performance Analytics</h3>
+						<span class="project-date">April 2026</span>
+						<p>Analyzed academic performance data from <span class="metric" data-count="6607">6,607</span> students across <span class="metric" data-count="20">20</span> variables to identify factors influencing academic outcomes and translated findings into an interactive dashboard.</p>
 						<div class="output-box">
-
-							<span class="output-title">
-								The Output
-							</span>
-
-							<p class="output-desc">
-								A Tableau dashboard featuring multi-variable filtering, demographic correlation charts, and key student performance metrics.
-							</p>
-
+							<span class="output-title">The Output</span>
+							<p class="output-desc">A Tableau dashboard featuring multi-variable filtering, demographic correlation charts, and key student performance metrics.</p>
 						</div>
-
 					</article>
 
-
-
 					<!-- FH MOMS -->
-
-					<article>
-
+					<article style="--accent: #ffb0d2;">
 						<div class="project-carousel">
-
-							<img
-								data-image-base="Copy of FHMoms Pubmats"
-								src=""
-								alt="FH Moms campaign social media post 1"
-							>
-
-							<img
-								data-image-base="Copy of FHMoms Pubmats (1)"
-								src=""
-								alt="FH Moms campaign social media post 2"
-							>
-
-							<img
-								data-image-base="Copy of FHMoms Pubmats (2)"
-								src=""
-								alt="FH Moms campaign social media post 3"
-							>
-
+							<img data-image-base="Copy of FHMoms Pubmats" src="" alt="FH Moms campaign social media post 1">
+							<img data-image-base="Copy of FHMoms Pubmats (1)" src="" alt="FH Moms campaign social media post 2">
+							<img data-image-base="Copy of FHMoms Pubmats (2)" src="" alt="FH Moms campaign social media post 3">
 						</div>
-
-						<h3>
-							FH Moms x Wadhwani Foundation | Mom Upskilling Campaign
-						</h3>
-
-						<span class="project-date">
-							July 2025
-						</span>
-
-						<p>
-							Created an approachable social media campaign that promoted career upskilling opportunities for Filipino mothers. The content translated the program's benefits into clear, encouraging messages tailored to the FH Moms community.
-						</p>
-
+						<h3>FH Moms x Wadhwani Foundation | Mom Upskilling Campaign</h3>
+						<span class="project-date">July 2025</span>
+						<p>Created an approachable social media campaign that promoted career upskilling opportunities for Filipino mothers. The content translated the program's benefits into clear, encouraging messages tailored to the FH Moms community.</p>
 						<div class="output-box">
-
-							<span class="output-title">
-								The Output
-							</span>
-
-							<p class="output-desc">
-								A three-post social media campaign designed to raise awareness, encourage engagement, and connect mothers with accessible upskilling opportunities.
-							</p>
-
+							<span class="output-title">The Output</span>
+							<p class="output-desc">A three-post social media campaign designed to raise awareness, encourage engagement, and connect mothers with accessible upskilling opportunities.</p>
 						</div>
-
 					</article>
 
 				</div>
 
-
 				<!-- See-all-projects button -->
-
 				<div class="projects-more">
-
-					<p>
-						Want to know more?
-					</p>
-
-					<a
-						href="projects.html"
-						class="button big primary"
-					>
-						Click to see all projects
-					</a>
-
+					<p>Want to know more?</p>
+					<a href="projects.html" class="button big primary">Click to see all projects</a>
 				</div>
 
 			</section>
@@ -2875,78 +2881,26 @@
 
 			<!-- =================================================
 			     CERTIFICATIONS
+			     A letter that opens itself when it scrolls into view.
 			     ================================================= -->
 
 			<section id="certs-teaser">
 
 				<!-- Butterflies -->
+				<div class="certs-butterfly" style="left: 7%; top: -15px; animation-delay: 0s;"><div class="wing left"></div><div class="wing right"></div></div>
+				<div class="certs-butterfly" style="left: 27%; top: 4px; animation-delay: 2s;"><div class="wing left"></div><div class="wing right"></div></div>
+				<div class="certs-butterfly" style="right: 26%; top: -8px; animation-delay: 3.5s;"><div class="wing left"></div><div class="wing right"></div></div>
+				<div class="certs-butterfly" style="right: 7%; top: 10px; animation-delay: 1s;"><div class="wing left"></div><div class="wing right"></div></div>
 
-				<div
-					class="certs-butterfly"
-					style="
-						left: 7%;
-						top: -15px;
-						animation-delay: 0s;
-					"
-				>
-					<div class="wing left"></div>
-					<div class="wing right"></div>
-				</div>
-
-
-				<div
-					class="certs-butterfly"
-					style="
-						left: 27%;
-						top: 4px;
-						animation-delay: 2s;
-					"
-				>
-					<div class="wing left"></div>
-					<div class="wing right"></div>
-				</div>
-
-
-				<div
-					class="certs-butterfly"
-					style="
-						right: 26%;
-						top: -8px;
-						animation-delay: 3.5s;
-					"
-				>
-					<div class="wing left"></div>
-					<div class="wing right"></div>
-				</div>
-
-
-				<div
-					class="certs-butterfly"
-					style="
-						right: 7%;
-						top: 10px;
-						animation-delay: 1s;
-					"
-				>
-					<div class="wing left"></div>
-					<div class="wing right"></div>
-				</div>
-
-
-
-				<a
-					href="certifications.html"
-					class="certs-box"
-				>
-
-					<h2>
-						My Certifications
-					</h2>
-
-					<p>
-						A growing collection of courses, credentials, and programs I've completed. Click to see them all.
-					</p>
-
+				<a href="certifications.html" class="certs-box envelope" id="envelope">
+					<span class="env-back" aria-hidden="true"></span>
+					<span class="letter">
+						<span class="letter-stamp" aria-hidden="true">✦</span>
+						<h2>My Certifications</h2>
+						<p>A growing collection of courses, credentials, and programs I've completed. Click to see them all.</p>
+					</span>
+					<span class="env-pocket" aria-hidden="true"></span>
+					<span class="env-flap" aria-hidden="true"><span class="shape"></span><span class="seal">✦</span></span>
 				</a>
 
 			</section>
@@ -2955,135 +2909,104 @@
 
 			<!-- =================================================
 			     BEYOND THE METRICS
+			     Four little worlds, one for each page.
 			     ================================================= -->
 
 			<section id="interests">
 
-				<div
-					class="interests-butterflies"
-					aria-hidden="true"
-				>
-
-					<div
-						class="interests-butterfly"
-						style="
-							left: 8%;
-							top: 38px;
-							animation-delay: 0s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="interests-butterfly gold"
-						style="
-							left: 27%;
-							top: 12px;
-							animation-delay: 1.5s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="interests-butterfly"
-						style="
-							right: 28%;
-							top: 20px;
-							animation-delay: 2.4s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="interests-butterfly"
-						style="
-							right: 8%;
-							top: 52px;
-							animation-delay: 0.8s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
-
-					<div
-						class="interests-butterfly gold"
-						style="
-							left: 48%;
-							top: 3px;
-							animation-delay: 4s;
-						"
-					>
-						<div class="wing left"></div>
-						<div class="wing right"></div>
-					</div>
-
+				<div class="interests-butterflies" aria-hidden="true">
+					<div class="interests-butterfly" style="left: 8%; top: 38px; animation-delay: 0s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="interests-butterfly gold" style="left: 27%; top: 12px; animation-delay: 1.5s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="interests-butterfly" style="right: 28%; top: 20px; animation-delay: 2.4s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="interests-butterfly" style="right: 8%; top: 52px; animation-delay: 0.8s;"><div class="wing left"></div><div class="wing right"></div></div>
+					<div class="interests-butterfly gold" style="left: 48%; top: 3px; animation-delay: 4s;"><div class="wing left"></div><div class="wing right"></div></div>
 				</div>
 
-
 				<header class="major">
-
-					<h2>
-						Beyond the Metrics
-					</h2>
-
+					<h2>Beyond the Metrics</h2>
 				</header>
 
-
-				<p class="interests-intro">
-					A quick peek into what fuels my curiosity, creativity, and daily drive:
-				</p>
-
+				<p class="interests-intro">A quick peek into what fuels my curiosity, creativity, and daily drive:</p>
 
 				<div class="interests-grid">
 
-					<a
-						href="volunteering.html"
-						class="interest-card"
-					>
-						<h3>
-							Volunteering
-						</h3>
+					<!-- VOLUNTEERING: a meadow of butterflies -->
+					<a href="volunteering.html" class="interest-card ic-vol">
+						<span class="ic-scene ic-vol-b" aria-hidden="true">
+							<svg class="meadow" viewBox="0 0 160 70" preserveAspectRatio="xMidYMax meet">
+								<g class="fl"><path d="M28 70 Q26 54 28 40" stroke="#8fc79a" stroke-width="2.5" fill="none"/><g fill="#ff9ec7"><circle cx="28" cy="33" r="5.5"/><circle cx="34.5" cy="38" r="5.5"/><circle cx="32" cy="45" r="5.5"/><circle cx="24" cy="45" r="5.5"/><circle cx="21.5" cy="38" r="5.5"/></g><circle cx="28" cy="40" r="4" fill="#f7c04a"/></g>
+								<g class="fl"><path d="M66 70 Q68 50 66 30" stroke="#8fc79a" stroke-width="2.5" fill="none"/><g fill="#ffd27a"><circle cx="66" cy="22" r="6.5"/><circle cx="73.5" cy="28" r="6.5"/><circle cx="70.5" cy="36" r="6.5"/><circle cx="61.5" cy="36" r="6.5"/><circle cx="58.5" cy="28" r="6.5"/></g><circle cx="66" cy="30" r="4.6" fill="#ee6aa7"/></g>
+								<g class="fl"><path d="M104 70 Q102 56 104 44" stroke="#8fc79a" stroke-width="2.5" fill="none"/><g fill="#d6b0ff"><circle cx="104" cy="37" r="5.5"/><circle cx="110.5" cy="42" r="5.5"/><circle cx="108" cy="49" r="5.5"/><circle cx="100" cy="49" r="5.5"/><circle cx="97.5" cy="42" r="5.5"/></g><circle cx="104" cy="44" r="4" fill="#f7c04a"/></g>
+								<g class="fl"><path d="M138 70 Q140 54 138 36" stroke="#8fc79a" stroke-width="2.5" fill="none"/><g fill="#ff9ec7"><circle cx="138" cy="29" r="6"/><circle cx="145" cy="34.5" r="6"/><circle cx="142" cy="42" r="6"/><circle cx="134" cy="42" r="6"/><circle cx="131" cy="34.5" r="6"/></g><circle cx="138" cy="36" r="4.3" fill="#f7c04a"/></g>
+							</svg>
+							<span class="bfly" style="--x: 18%; --y: 20%; --t: 6s; --fx: -16px; --fy: -22px;"><i class="wing left"></i><i class="wing right"></i></span>
+							<span class="bfly gold" style="--x: 58%; --y: 12%; --t: 7.5s; --fx: 18px; --fy: -16px;"><i class="wing left"></i><i class="wing right"></i></span>
+							<span class="bfly" style="--x: 40%; --y: 40%; --t: 5.2s; --fx: 22px; --fy: -30px;"><i class="wing left"></i><i class="wing right"></i></span>
+						</span>
+						<h3>Volunteering</h3>
+						<span class="ic-go" aria-hidden="true">→</span>
 					</a>
 
-
-					<a
-						href="global-diplomacy.html"
-						class="interest-card"
-					>
-						<h3>
-							Global Diplomacy
-						</h3>
+					<!-- GLOBAL DIPLOMACY: bunting and a globe -->
+					<a href="global-diplomacy.html" class="interest-card ic-dip">
+						<span class="ic-scene" aria-hidden="true">
+							<svg class="dip" viewBox="0 0 160 130" preserveAspectRatio="xMidYMid meet">
+								<defs><clipPath id="globeClip"><circle cx="80" cy="84" r="32"/></clipPath></defs>
+								<path d="M0 10 Q80 34 160 10" stroke="#9a86b8" stroke-width="1.2" fill="none"/>
+								<polygon class="pn" points="13,15 27,15 20,31" fill="#ff9ec7"/>
+								<polygon class="pn" points="33,19 47,19 40,35" fill="#ffd27a" style="animation-delay: -0.4s"/>
+								<polygon class="pn" points="53,21.3 67,21.3 60,37" fill="#9fd3ff" style="animation-delay: -0.8s"/>
+								<polygon class="pn" points="73,22 87,22 80,38" fill="#b9ecc8" style="animation-delay: -1.2s"/>
+								<polygon class="pn" points="93,21.3 107,21.3 100,37" fill="#d6b4ff" style="animation-delay: -1.6s"/>
+								<polygon class="pn" points="113,19 127,19 120,35" fill="#ffb38a" style="animation-delay: -2s"/>
+								<polygon class="pn" points="133,15 147,15 140,31" fill="#9fd3ff" style="animation-delay: -2.4s"/>
+								<circle cx="80" cy="84" r="32" fill="#bfe0ff"/>
+								<g clip-path="url(#globeClip)">
+									<g class="land" fill="#a6dba7">
+										<path d="M40 66 q10 -8 20 0 q6 8 -2 14 q-10 6 -16 -2 q-6 -6 -2 -12z"/>
+										<path d="M66 92 q8 -4 12 4 q2 10 -6 14 q-8 0 -8 -8z"/>
+										<path d="M86 64 q12 -4 16 6 q-2 8 -10 8 q-8 -2 -6 -14z"/>
+										<path d="M100 66 q10 -8 20 0 q6 8 -2 14 q-10 6 -16 -2 q-6 -6 -2 -12z"/>
+										<path d="M126 92 q8 -4 12 4 q2 10 -6 14 q-8 0 -8 -8z"/>
+										<path d="M146 64 q12 -4 16 6 q-2 8 -10 8 q-8 -2 -6 -14z"/>
+										<path d="M160 66 q10 -8 20 0 q6 8 -2 14 q-10 6 -16 -2 q-6 -6 -2 -12z"/>
+									</g>
+								</g>
+								<ellipse cx="80" cy="84" rx="32" ry="10" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="1"/>
+								<ellipse cx="80" cy="84" rx="13" ry="32" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="1"/>
+								<circle cx="80" cy="84" r="32" fill="none" stroke="#7fa8d8" stroke-width="1.5"/>
+								<ellipse cx="70" cy="72" rx="9" ry="5" fill="#fff" opacity="0.45" transform="rotate(-30 70 72)"/>
+							</svg>
+						</span>
+						<h3>Global Diplomacy</h3>
+						<span class="ic-go" aria-hidden="true">→</span>
 					</a>
 
-
-					<a
-						href="language-culture.html"
-						class="interest-card"
-					>
-						<h3>
-							Language &amp; Culture
-						</h3>
+					<!-- LANGUAGE & CULTURE: two "how are you?"s -->
+					<a href="language-culture.html" class="interest-card ic-lang">
+						<span class="ic-scene" aria-hidden="true">
+							<span class="bub b-ph">Kumusta ka?</span>
+							<span class="bub b-in" lang="hi">कैसे हो?</span>
+							<svg class="heart" viewBox="0 0 32 30">
+								<defs>
+									<clipPath id="heartL"><rect x="0" y="0" width="16" height="30"/></clipPath>
+									<clipPath id="heartR"><rect x="16" y="0" width="16" height="30"/></clipPath>
+								</defs>
+								<path clip-path="url(#heartL)" d="M16 28 C 6 21, 2 15, 2 9.5 A 6.8 6.8 0 0 1 16 7.5 A 6.8 6.8 0 0 1 30 9.5 C 30 15, 26 21, 16 28 Z" fill="#9fc3ff"/>
+								<path clip-path="url(#heartR)" d="M16 28 C 6 21, 2 15, 2 9.5 A 6.8 6.8 0 0 1 16 7.5 A 6.8 6.8 0 0 1 30 9.5 C 30 15, 26 21, 16 28 Z" fill="#ffb36b"/>
+							</svg>
+						</span>
+						<h3>Language &amp; Culture</h3>
+						<span class="ic-go" aria-hidden="true">→</span>
 					</a>
 
-
-					<a
-						href="creatives-portfolio.html"
-						class="interest-card"
-					>
-						<h3>
-							Creatives Portfolio
-						</h3>
+					<!-- CREATIVES: risograph shapes -->
+					<a href="creatives-portfolio.html" class="interest-card ic-art">
+						<span class="ic-scene" aria-hidden="true">
+							<i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="r r4"></i>
+						</span>
+						<h3>Creatives Portfolio</h3>
+						<span class="ic-go" aria-hidden="true">→</span>
 					</a>
 
 				</div>
@@ -3098,28 +3021,16 @@
 
 			<div class="resume-box">
 
-				<h3>
-					Ready to see my full professional background?
-				</h3>
+				<div class="resume-paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>✦</b></div>
 
-				<p>
-					Download my resume to explore my complete technical toolkit and journey.
-				</p>
+				<h3>Ready to see my full professional background?</h3>
+
+				<p>Download my resume to explore my complete technical toolkit and journey.</p>
 
 				<ul class="actions stacked">
-
 					<li>
-
-						<a
-							href="resume.pdf"
-							target="_blank"
-							class="button primary huge"
-						>
-							Download Resume
-						</a>
-
+						<a href="resume.pdf" target="_blank" class="button primary huge" id="resumeBtn">Download Resume</a>
 					</li>
-
 				</ul>
 
 			</div>
@@ -3245,6 +3156,20 @@
 	>
 
 </div>
+
+
+
+<!-- fairy dust + back to the castle -->
+<canvas id="fairy" aria-hidden="true"></canvas>
+
+<a href="#castle-hero" class="to-top" id="toTop" aria-label="Back to the castle">
+	<span class="tip">Back to the castle</span>
+	<svg viewBox="0 0 32 32" aria-hidden="true">
+		<path d="M5 28 V15 h4 V11 l2 -4 l2 4 v4 h6 v-4 l2 -4 l2 4 v4 h4 v13 z" fill="#f6c9e1"/>
+		<path d="M13 28 v-6 a3 3 0 0 1 6 0 v6 z" fill="#b4467f"/>
+		<path d="M16 2 Q16.6 4.4 19 5 Q16.6 5.6 16 8 Q15.4 5.6 13 5 Q15.4 4.4 16 2 Z" fill="#f5c96e"/>
+	</svg>
+</a>
 
 
 
@@ -3898,6 +3823,391 @@
 })();
 </script>
 
+
+<!-- =========================================================
+     ✦ MAGIC LAYER — everything that moves below the castle
+     ========================================================= -->
+
+<script>
+(function () {
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var fine = window.matchMedia('(pointer: fine)').matches;
+	function $(s, r) { return (r || document).querySelector(s); }
+	function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+	var SPARK = ['#ff8cc6', '#c79bff', '#ffd25e', '#9fd3ff'];
+
+
+	/* ---------- sparkle burst (used on clicks) ---------- */
+	function burst(x, y, n) {
+		if (reduce) return;
+		for (var i = 0; i < n; i++) {
+			var s = document.createElement('span');
+			var a = Math.random() * Math.PI * 2, d = 26 + Math.random() * 50;
+			s.className = 'pop-spark';
+			s.style.left = x + 'px';
+			s.style.top = y + 'px';
+			s.style.setProperty('--dx', Math.cos(a) * d + 'px');
+			s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+			s.style.setProperty('--c', SPARK[i % SPARK.length]);
+			document.body.appendChild(s);
+			setTimeout(function (el) { el.remove(); }, 850, s);
+		}
+	}
+	$$('.experience-link, .interest-card, .envelope, .projects-more .button').forEach(function (el) {
+		el.addEventListener('pointerdown', function (e) { burst(e.clientX, e.clientY, 10); });
+	});
+
+
+	/* ---------- section titles: letters + squiggle ---------- */
+	$$('#main header.major h2').forEach(function (h, n) {
+		var text = h.textContent.replace(/\s+/g, ' ').trim();
+		h.setAttribute('aria-label', text);
+		h.classList.add('fx-title');
+		h.textContent = '';
+		var i = 0;
+		text.split(' ').forEach(function (word, wi) {
+			var w = document.createElement('span');
+			w.className = 'w';
+			w.setAttribute('aria-hidden', 'true');
+			word.split('').forEach(function (c) {
+				var ch = document.createElement('span');
+				ch.className = 'ch';
+				ch.textContent = c;
+				ch.style.setProperty('--i', i++);
+				w.appendChild(ch);
+			});
+			h.appendChild(w);
+			if (wi < text.split(' ').length - 1) h.appendChild(document.createTextNode(' '));
+		});
+		var id = 'sq' + n;
+		h.insertAdjacentHTML('beforeend',
+			'<svg class="squiggle" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">' +
+			'<defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#ff9fd0"/><stop offset=".55" stop-color="#c79bff"/><stop offset="1" stop-color="#f5c96e"/></linearGradient></defs>' +
+			'<path pathLength="1" stroke="url(#' + id + ')" d="M4 9 C 40 2, 70 15, 105 8 S 170 2, 205 9 S 265 14, 292 6"/>' +
+			'<path class="spk" d="M296 -2 Q297.5 3 302 4 Q297.5 5 296 10 Q294.5 5 290 4 Q294.5 3 296 -2 Z" fill="#ff8cc6"/>' +
+			'</svg>');
+		h.addEventListener('mouseenter', function () {
+			if (reduce) return;
+			h.classList.remove('wave');
+			void h.offsetWidth;
+			h.classList.add('wave');
+		});
+	});
+
+
+	/* ---------- experience timeline ---------- */
+	var tl = $('#timeline');
+	var fill = $('.tl-fill', tl);
+	var rider = $('.tl-rider', tl);
+	var items = $$('.experience-item', tl);
+
+	// "Now" badge on roles that are still going
+	$$('.exp-date', tl).forEach(function (d) {
+		if (/present/i.test(d.textContent)) {
+			var b = document.createElement('span');
+			b.className = 'now-badge';
+			b.textContent = 'Now';
+			d.insertBefore(b, d.firstChild);
+		}
+	});
+
+	// soft spotlight that follows the cursor inside each role
+	$$('.experience-link', tl).forEach(function (a) {
+		a.addEventListener('pointermove', function (e) {
+			var r = a.getBoundingClientRect();
+			a.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+			a.style.setProperty('--my', (e.clientY - r.top) + 'px');
+		});
+	});
+
+	// roles slide in as they arrive
+	if ('IntersectionObserver' in window && !reduce) {
+		var itemIO = new IntersectionObserver(function (es) {
+			es.forEach(function (e) {
+				if (e.isIntersecting) { e.target.classList.add('in'); itemIO.unobserve(e.target); }
+			});
+		}, { threshold: 0.15 });
+		items.forEach(function (it) { itemIO.observe(it); });
+	} else {
+		items.forEach(function (it) { it.classList.add('in'); });
+	}
+
+	function updateTimeline() {
+		var r = tl.getBoundingClientRect();
+		var max = tl.offsetHeight - 20;
+		var h = reduce ? max : Math.max(0, Math.min(max, window.innerHeight * 0.62 - r.top));
+		fill.style.height = h + 'px';
+		rider.style.transform = 'translateY(' + h + 'px)';
+		items.forEach(function (it) {
+			var on = !it.classList.contains('is-out') && it.offsetTop + 22 <= h + 2;
+			if (on !== it.classList.contains('lit')) it.classList.toggle('lit', on);
+		});
+	}
+
+	// Marketing / Metrics / Leadership filter
+	var chips = $$('.mm-filter button');
+	var pill = $('.mm-pill');
+	var count = $('.mm-count');
+	function movePill(btn) {
+		pill.style.width = btn.offsetWidth + 'px';
+		pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+	}
+	chips.forEach(function (b) {
+		b.addEventListener('click', function () {
+			var f = b.getAttribute('data-filter'), n = 0;
+			chips.forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+			movePill(b);
+			items.forEach(function (it) {
+				var ok = f === 'all' || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
+				it.classList.toggle('is-out', !ok);
+				it.inert = !ok;
+				if (ok) { n++; it.classList.add('in'); }
+			});
+			count.textContent = n + (n === 1 ? ' role' : ' roles');
+			var t0 = performance.now();
+			(function follow() {
+				updateTimeline();
+				if (performance.now() - t0 < 600) requestAnimationFrame(follow);
+			})();
+		});
+	});
+	movePill(chips[0]);
+
+
+	/* ---------- numbers count up ---------- */
+	$$('.metric').forEach(function (m) {
+		var final = m.textContent;
+		var to = parseFloat(m.getAttribute('data-count'));
+		var suf = m.getAttribute('data-suffix') || '';
+		if (reduce || !('IntersectionObserver' in window)) { m.classList.add('lit'); return; }
+		m.textContent = '0' + suf;
+		var io = new IntersectionObserver(function (es) {
+			if (!es[0].isIntersecting) return;
+			io.disconnect();
+			m.classList.add('lit');
+			var t0 = performance.now(), dur = to > 50 ? 1500 : 900;
+			(function step(t) {
+				var p = Math.min(1, (t - t0) / dur);
+				var v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+				m.textContent = p < 1 ? v.toLocaleString('en-US') + suf : final;
+				if (p < 1) requestAnimationFrame(step);
+			})(t0);
+		}, { threshold: 1 });
+		io.observe(m);
+	});
+
+
+	/* ---------- project photos fan out ---------- */
+	function layoutFan(car) {
+		var imgs = $$('img', car).filter(function (im) { return im.style.display !== 'none'; });
+		var n = imgs.length, cw = car.clientWidth;
+		imgs.forEach(function (im, i) {
+			var k = i - (n - 1) / 2;
+			var iw = im.offsetWidth || 150;
+			var room = n > 1 ? Math.max(0, (cw - iw) / 2 / ((n - 1) / 2)) : 0;
+			im.style.setProperty('--x', (k * Math.min(iw * 0.42, room * 0.62)).toFixed(1) + 'px');
+			im.style.setProperty('--x2', (k * Math.min(iw * 0.82, room)).toFixed(1) + 'px');
+			im.style.setProperty('--r', (k * 7) + 'deg');
+			im.style.setProperty('--r2', (k * 10) + 'deg');
+			im.style.zIndex = 4 - Math.round(Math.abs(k) * 2);
+		});
+	}
+	var fans = $$('#projects .project-carousel');
+	fans.forEach(function (car) {
+		$$('img', car).forEach(function (im) {
+			im.addEventListener('load', function () { layoutFan(car); });
+			im.addEventListener('error', function () { setTimeout(function () { layoutFan(car); }, 0); });
+		});
+		layoutFan(car);
+	});
+
+
+	/* ---------- cards tilt toward the cursor ---------- */
+	function tilt(el, max) {
+		if (!fine || reduce) return;
+		el.addEventListener('pointermove', function (e) {
+			var r = el.getBoundingClientRect();
+			var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+			el.style.setProperty('--rx', ((0.5 - py) * max).toFixed(2) + 'deg');
+			el.style.setProperty('--ry', ((px - 0.5) * max).toFixed(2) + 'deg');
+			el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+			el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+		});
+		el.addEventListener('pointerleave', function () {
+			el.style.setProperty('--rx', '0deg');
+			el.style.setProperty('--ry', '0deg');
+		});
+	}
+	$$('#projects .posts article').forEach(function (a) { tilt(a, 6); });
+	$$('.interest-card').forEach(function (a) { tilt(a, 14); });
+
+
+	/* ---------- the certifications letter opens itself ---------- */
+	var env = $('#envelope');
+	if (reduce || !('IntersectionObserver' in window)) {
+		env.classList.add('open');
+	} else {
+		var envIO = new IntersectionObserver(function (es) {
+			if (!es[0].isIntersecting) return;
+			envIO.disconnect();
+			setTimeout(function () { env.classList.add('open'); }, 450);
+		}, { threshold: 0.55 });
+		envIO.observe(env);
+	}
+
+
+	/* ---------- resume: magnetic button + paper plane ---------- */
+	var rb = $('#resumeBtn');
+	if (rb) {
+		if (fine && !reduce) {
+			rb.addEventListener('pointermove', function (e) {
+				var r = rb.getBoundingClientRect();
+				var dx = (e.clientX - r.left - r.width / 2) / r.width;
+				var dy = (e.clientY - r.top - r.height / 2) / r.height;
+				rb.style.transform = 'translate(' + (dx * 12).toFixed(1) + 'px,' + (dy * 10).toFixed(1) + 'px)';
+			});
+			rb.addEventListener('pointerleave', function () { rb.style.transform = ''; });
+		}
+		rb.addEventListener('click', function () {
+			if (reduce) return;
+			var r = rb.getBoundingClientRect();
+			var x = r.left + r.width / 2, y = r.top;
+			burst(x, y + r.height / 2, 16);
+			var p = document.createElement('div');
+			p.className = 'paper-plane';
+			p.style.left = x + 'px';
+			p.style.top = y + 'px';
+			p.innerHTML = '<svg viewBox="0 0 48 48"><path d="M4 22 L44 6 L32 42 L22 28 Z" fill="#fff" stroke="#c46b9d" stroke-width="2" stroke-linejoin="round"/><path d="M44 6 L22 28 L20 38 L26 31" fill="#f3d9ec" stroke="#c46b9d" stroke-width="2" stroke-linejoin="round"/></svg>';
+			document.body.appendChild(p);
+			var tx = window.innerWidth - x + 80, ty = -y - 120;
+			p.animate([
+				{ transform: 'translate(0,0) rotate(0deg) scale(0.5)', opacity: 0 },
+				{ transform: 'translate(-40px,-50px) rotate(-20deg) scale(1)', opacity: 1, offset: 0.18 },
+				{ transform: 'translate(' + (tx * 0.35) + 'px,' + (ty * 0.2 - 90) + 'px) rotate(8deg) scale(1.1)', offset: 0.55 },
+				{ transform: 'translate(' + tx + 'px,' + ty + 'px) rotate(-18deg) scale(0.8)', opacity: 0.9 }
+			], { duration: 1600, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
+			setTimeout(function () { p.remove(); }, 1700);
+		});
+	}
+
+
+	/* ---------- butterflies shy away from the cursor ---------- */
+	if (fine && !reduce) {
+		[['#experience', '.experience-butterfly'], ['#certs-teaser', '.certs-butterfly'], ['#interests', '.interests-butterfly']].forEach(function (pair) {
+			var sec = $(pair[0]);
+			if (!sec) return;
+			var bfs = $$(pair[1], sec);
+			bfs.forEach(function (b) { b._ox = 0; b._oy = 0; });
+			sec.addEventListener('pointermove', function (e) {
+				bfs.forEach(function (b) {
+					var r = b.getBoundingClientRect();
+					var cx = r.left + r.width / 2 - b._ox, cy = r.top + r.height / 2 - b._oy;
+					var dx = cx - e.clientX, dy = cy - e.clientY, d = Math.hypot(dx, dy) || 1;
+					if (d < 120) {
+						var push = (120 - d) / 120 * 90;
+						b._ox = dx / d * push; b._oy = dy / d * push;
+						b.classList.add('flee');
+					} else if (d > 220 && (b._ox || b._oy)) {
+						b._ox = 0; b._oy = 0;
+						b.classList.remove('flee');
+					}
+					b.style.translate = b._ox.toFixed(1) + 'px ' + b._oy.toFixed(1) + 'px';
+				});
+			});
+			sec.addEventListener('pointerleave', function () {
+				bfs.forEach(function (b) { b._ox = 0; b._oy = 0; b.style.translate = '0px 0px'; b.classList.remove('flee'); });
+			});
+		});
+	}
+
+
+	/* ---------- fairy dust that follows the cursor ---------- */
+	if (fine && !reduce) {
+		var fc = document.getElementById('fairy');
+		var fx = fc.getContext('2d');
+		var dpr = Math.min(window.devicePixelRatio || 1, 2);
+		var parts = [], last = null, running = false;
+		function sizeFairy() {
+			fc.width = window.innerWidth * dpr;
+			fc.height = window.innerHeight * dpr;
+			fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+		sizeFairy();
+		window.addEventListener('resize', sizeFairy);
+		function star(x, y, r, rot) {
+			fx.save();
+			fx.translate(x, y);
+			fx.rotate(rot);
+			fx.beginPath();
+			fx.moveTo(0, -r);
+			fx.quadraticCurveTo(0, 0, r, 0);
+			fx.quadraticCurveTo(0, 0, 0, r);
+			fx.quadraticCurveTo(0, 0, -r, 0);
+			fx.quadraticCurveTo(0, 0, 0, -r);
+			fx.fill();
+			fx.restore();
+		}
+		function frame() {
+			fx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+			var now = performance.now();
+			parts = parts.filter(function (p) { return now - p.t0 < p.life; });
+			parts.forEach(function (p) {
+				var k = (now - p.t0) / p.life;
+				p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.rot += p.vr;
+				fx.globalAlpha = (1 - k) * 0.9;
+				fx.fillStyle = p.c;
+				if (p.dot) { fx.beginPath(); fx.arc(p.x, p.y, p.r * (1 - k * 0.5), 0, 6.283); fx.fill(); }
+				else star(p.x, p.y, p.r * (1 - k * 0.4), p.rot);
+			});
+			fx.globalAlpha = 1;
+			if (parts.length) requestAnimationFrame(frame); else running = false;
+		}
+		window.addEventListener('pointermove', function (e) {
+			if (e.pointerType !== 'mouse') return;
+			if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 14) return;
+			last = { x: e.clientX, y: e.clientY };
+			if (parts.length > 90) return;
+			parts.push({
+				x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8,
+				vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 0.4,
+				r: 2.5 + Math.random() * 3.5, rot: Math.random() * 3, vr: (Math.random() - 0.5) * 0.08,
+				c: SPARK[Math.floor(Math.random() * SPARK.length)],
+				dot: Math.random() < 0.35, t0: performance.now(), life: 650 + Math.random() * 450
+			});
+			if (!running) { running = true; requestAnimationFrame(frame); }
+		}, { passive: true });
+	}
+
+
+	/* ---------- back to the castle ---------- */
+	var toTop = $('#toTop');
+	var hero = document.getElementById('castle-hero');
+
+
+	/* ---------- one scroll loop for everything ---------- */
+	var ticking = false;
+	function onScroll() {
+		ticking = false;
+		updateTimeline();
+		toTop.classList.toggle('show', window.scrollY > (hero ? hero.offsetHeight * 0.8 : 600));
+	}
+	window.addEventListener('scroll', function () {
+		if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+	}, { passive: true });
+	window.addEventListener('resize', function () {
+		fans.forEach(layoutFan);
+		var on = $('.mm-filter button[aria-pressed="true"]');
+		if (on) movePill(on);
+		onScroll();
+	});
+	window.addEventListener('load', function () {
+		fans.forEach(layoutFan);
+		movePill($('.mm-filter button[aria-pressed="true"]'));
+		onScroll();
+	});
+	onScroll();
+})();
+</script>
 
 </body>
 </html>
