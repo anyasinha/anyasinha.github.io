@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
 
 	<style>
 		/* =========================================================
@@ -51,8 +51,8 @@
 				var(--space-0) 0%,
 				var(--space-1) 26%,
 				var(--space-2) 60%,
-				#3a2f86 78%,
-				#6c7fc4 90%,
+				#3a2f86 80%,
+				#6c7fc4 92%,
 				var(--sky) 100%);
 		}
 		img { max-width: 100%; }
@@ -111,8 +111,8 @@
 			display: inline-flex; align-items: center; gap: .45em;
 			padding: .55em 1.05em;
 			border-radius: 999px;
-			border: 1px solid var(--line);
-			background: rgba(255,255,255,.07);
+			border: 1px solid rgba(255,255,255,.22);
+			background: rgba(11, 8, 35, .35);
 			font-weight: 600; font-size: .88rem;
 			text-decoration: none;
 			-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -153,58 +153,269 @@
 		.motion-toggle .mt-ico { font-size: .7em; letter-spacing: -.1em; }
 
 		/* =========================================================
-		   HERO — the club logo with the crew in orbit
+		   LAUNCH — the rocket takes off as you scroll
 		   ========================================================= */
-		.hero { min-height: 100vh; padding: 1.4rem 0 3rem; }
-		.toplinks { display: flex; gap: .7rem; flex-wrap: wrap; }
-
-		.hero-grid {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-			grid-template-areas: "copy orbit" "intro orbit";
-			align-items: center;
-			column-gap: 2.5rem;
-			padding-top: clamp(2rem, 6vh, 4rem);
+		.launch { position: relative; height: 260vh; }
+		.stage {
+			position: sticky; top: 0;
+			height: 100vh; height: 100svh;
+			overflow: hidden;
+			--rh: min(56vh, 480px);          /* rocket height */
+			--rw: calc(var(--rh) * .476);   /* rocket width */
+			--rx: 68%;                       /* rocket position across */
 		}
-		.hero-copy { grid-area: copy; align-self: end; }
-		.hero-intro { grid-area: intro; align-self: start; }
-		.orbit-wrap { grid-area: orbit; }
+		.sky {
+			position: absolute; inset: 0;
+			background: linear-gradient(180deg, #1d1857 0%, #36348f 32%, #6a70c2 58%, #a3bde4 82%, #f1d4e8 100%);
+		}
+		.sky::after {
+			content: ""; position: absolute; inset: 0;
+			background: radial-gradient(55% 36% at 30% 100%, rgba(255, 217, 21, .32), transparent 70%);
+		}
+		.clouds { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+		.clouds-back { z-index: 1; }
+		.clouds-front { z-index: 5; }
+		.cloud { position: absolute; height: auto; fill: #fff; filter: drop-shadow(0 10px 14px rgba(40, 30, 110, .18)); }
+		.cloud.soft { fill: #e3e6f8; opacity: .85; }
 
+		.ground { position: absolute; inset: 0; z-index: 2; pointer-events: none; will-change: transform; }
+		.hill { position: absolute; left: 0; bottom: 0; width: 100%; height: 26%; }
+		.pad {
+			position: absolute; left: var(--rx); bottom: 11%;
+			width: calc(var(--rw) * 1.9); height: 4.6%;
+			transform: translateX(-50%);
+			background: #3a2f86;
+			border-radius: 6px 6px 0 0;
+			box-shadow: 0 10px 0 #241a62;
+			overflow: hidden;
+		}
+		.pad::before {
+			content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30%;
+			background: repeating-linear-gradient(135deg, var(--yellow) 0 10px, var(--visor) 10px 20px);
+		}
+		.pad-glow {
+			position: absolute; left: var(--rx); bottom: 8%;
+			width: calc(var(--rw) * 3.4); aspect-ratio: 2.4;
+			transform: translateX(-50%);
+			border-radius: 50%;
+			background: radial-gradient(closest-side, rgba(255, 140, 40, .75), rgba(210, 45, 198, .25) 60%, transparent);
+			opacity: 0; transition: opacity .6s ease;
+		}
+		.tower {
+			position: absolute;
+			bottom: 15.6%;
+			left: calc(var(--rx) - var(--rw) * 1.08);
+			width: calc(var(--rw) * .34);
+			height: calc(var(--rh) * .95);
+			border: 3px solid #4a3f9a;
+			border-bottom: 0;
+			background:
+				repeating-linear-gradient(45deg, transparent 0 14px, #4a3f9a 14px 17px),
+				repeating-linear-gradient(-45deg, transparent 0 14px, #4a3f9a 14px 17px),
+				rgba(42, 31, 107, .55);
+		}
+		.tower::before {   /* beacon */
+			content: ""; position: absolute; left: 50%; top: -14px;
+			width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+			background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d;
+			animation: beacon 1.4s steps(2) infinite;
+		}
+		@keyframes beacon { 50% { opacity: .2; } }
+		.arm {
+			position: absolute; left: 100%; top: 40%;
+			width: calc(var(--rw) * .58); height: 9px;
+			border-radius: 0 5px 5px 0;
+			background: var(--yellow);
+			transform-origin: 0 50%;
+			transition: transform 1.1s cubic-bezier(.3, 1.3, .5, 1);
+		}
+
+		.rocket {
+			position: absolute; z-index: 4;
+			left: var(--rx); bottom: 15.6%;
+			width: var(--rw); height: var(--rh);
+			padding: 0; border: 0; background: none;
+			cursor: pointer;
+			transform: translate(-50%, 0);
+			will-change: transform;
+			--thrust: 0;
+		}
+		.rocket > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+		.rocket .win {
+			position: absolute; left: 34%; top: 34.762%; width: 32%;
+			aspect-ratio: 1;
+			border-radius: 50%;
+			overflow: hidden;
+			background: radial-gradient(circle at 50% 75%, #3b2b8f, #120a30 75%);
+			box-shadow: inset 0 0 0 2px rgba(0,0,0,.25);
+		}
+		.rocket .win::after {  /* glass glare */
+			content: ""; position: absolute; inset: 0; border-radius: 50%;
+			background: linear-gradient(140deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 72%, rgba(255,255,255,.16) 100%);
+			pointer-events: none;
+		}
+		.peeker {
+			position: absolute; left: -22%; top: -6%; width: 144%;
+			animation: peek 5.6s ease-in-out infinite;
+		}
+		@keyframes peek {
+			0%, 6%    { transform: translateY(64%); }
+			18%       { transform: translateY(5%) rotate(-7deg); }
+			30%       { transform: translateY(3%) rotate(7deg); }
+			42%       { transform: translateY(4%) rotate(0deg); }
+			54%, 100% { transform: translateY(64%); }
+		}
+		.rocket.popped .peeker, .stage.flying .peeker { animation: none; transform: translateY(3%); transition: transform .35s cubic-bezier(.2, 1.5, .4, 1); }
+		.rocket .decal {
+			position: absolute; left: 39%; top: 57.143%; width: 22%;
+			aspect-ratio: 1; border-radius: 50%;
+			overflow: hidden; background: #fff;
+		}
+		.rocket .decal img { position: absolute; max-width: none; width: 197%; left: -53.4%; top: -2.7%; }
+		.flame {
+			position: absolute; left: 50%; top: 91%;
+			width: 38%; height: 48%;
+			transform: translateX(-50%) scaleY(var(--thrust));
+			transform-origin: 50% 0;
+			opacity: 0;
+			transition: opacity .35s ease;
+			pointer-events: none;
+		}
+		.flame::before {
+			content: ""; position: absolute; left: -60%; right: -60%; top: -10%; height: 70%;
+			border-radius: 50%;
+			background: radial-gradient(closest-side, rgba(255, 200, 80, .55), transparent);
+		}
+		.flame svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 0; animation: flick .08s linear infinite alternate; }
+		@keyframes flick { from { transform: scale(.93, .9); } to { transform: scale(1.05, 1.06); } }
+		.stage.ignited .flame { opacity: 1; }
+		.stage.ignited .pad-glow { opacity: 1; }
+		.stage.ignited .arm { transform: rotate(-72deg); }
+
+		.bubble {
+			position: absolute; right: 92%; top: 22%;
+			padding: .5em .9em;
+			border-radius: 16px 16px 4px 16px;
+			background: #fff; color: var(--visor);
+			font-family: var(--display); font-size: .72rem; font-weight: 700;
+			white-space: nowrap;
+			opacity: 0; transform: translateY(8px) scale(.9);
+			transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.5, .4, 1);
+			pointer-events: none;
+		}
+		.rocket.popped .bubble { opacity: 1; transform: none; }
+
+		.launch-copy {
+			position: absolute; z-index: 6;
+			left: max(1.25rem, (100% - 1200px) / 2);
+			top: 0;
+			width: min(600px, 52%);
+			padding-top: 1.4rem;
+			will-change: transform, opacity;
+		}
+		.toplinks { display: flex; gap: .7rem; flex-wrap: wrap; }
 		.kicker {
 			display: inline-flex; align-items: center; gap: .55em;
-			margin: 0 0 1.1rem;
+			margin: clamp(3rem, 14vh, 9rem) 0 1rem;
 			font-weight: 600; font-size: .92rem;
-			color: var(--muted);
+			color: rgba(255,255,255,.85);
 		}
 		.kicker::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-
-		.hero h1 { font-size: clamp(2.7rem, 7.2vw, 5.7rem); font-weight: 800; line-height: .98; }
-		.hero h1 .l1 { display: block; color: var(--yellow); }
-		.hero h1 .l2 { display: block; white-space: nowrap; }
-		.hero h1 .o {                     /* the mascot is the "o" */
+		.launch h1 { font-size: clamp(2.7rem, 7.2vw, 5.7rem); font-weight: 800; line-height: .98; text-shadow: 0 6px 30px rgba(20, 12, 70, .35); }
+		.launch h1 .l1 { display: block; color: var(--yellow); }
+		.launch h1 .l2 { display: block; white-space: nowrap; }
+		.launch h1 .o {                     /* the mascot is the "o" */
 			display: inline-block;
 			width: .74em; height: .74em;
 			margin: 0 .02em;
 			vertical-align: -.04em;
 			animation: bob 4s ease-in-out infinite;
 		}
-		.no-sheet .hero h1 .o { border: .1em solid currentColor; background: none; box-shadow: none; }
+		.no-sheet .launch h1 .o { border: .1em solid currentColor; background: none; box-shadow: none; }
 		@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-.08em) rotate(6deg); } }
-
-		.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0 0; }
+		.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0 1.8rem; }
 		.chip {
 			padding: .45em .95em;
 			border-radius: 999px;
 			font-size: .86rem; font-weight: 600;
-			border: 1px solid var(--line);
-			background: rgba(255,255,255,.06);
+			border: 1px solid rgba(255,255,255,.22);
+			background: rgba(11, 8, 35, .4);
 		}
 		.chip.lead { background: var(--yellow); color: var(--visor); border-color: var(--yellow); }
 
-		.hero-intro p { margin: 1.6rem 0 1.8rem; max-width: 36em; color: #ded9f7; font-size: 1.08rem; }
+		.count {
+			position: absolute; z-index: 7;
+			left: var(--rx);
+			top: calc(84.4% - var(--rh) - 14px);
+			transform: translate(-50%, -100%);
+			font-family: var(--display); font-weight: 800;
+			font-size: clamp(3rem, 8vw, 6.5rem);
+			line-height: 1;
+			color: #fff;
+			text-shadow: 0 0 0 transparent, 0 8px 30px rgba(20, 12, 70, .45);
+			pointer-events: none;
+			white-space: nowrap;
+		}
+		.count.word { font-size: clamp(1.6rem, 3.6vw, 2.6rem); color: var(--yellow); }
+
+		.cue {
+			position: absolute; z-index: 7; left: 50%; bottom: 3%;
+			display: flex; flex-direction: column; align-items: center; gap: .2rem;
+			transform: translateX(-50%);
+			font-weight: 700; font-size: .85rem;
+			color: #fff;
+			opacity: 0; transition: opacity .4s ease;
+			pointer-events: none;
+		}
+		.cue svg { width: 22px; height: 22px; animation: nudge 1.4s ease-in-out infinite; }
+		@keyframes nudge { 50% { transform: translateY(5px); } }
+		.cue.show { opacity: 1; }
+
+		.alt {
+			position: absolute; z-index: 7;
+			right: clamp(18px, 3vw, 40px); top: 22%; bottom: 30%;
+			width: 6px; border-radius: 3px;
+			background: rgba(255,255,255,.25);
+			--fill: 0;
+		}
+		.alt::before {
+			content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+			height: calc(var(--fill) * 100%);
+			border-radius: 3px;
+			background: linear-gradient(0deg, var(--cyan), var(--yellow));
+		}
+		.alt span {
+			position: absolute; right: 16px;
+			transform: translateY(50%);
+			font-size: .74rem; font-weight: 700; white-space: nowrap;
+			color: rgba(255,255,255,.6);
+			transition: color .3s ease;
+		}
+		.alt span::after {
+			content: ""; position: absolute; right: -16px; top: 50%;
+			width: 12px; height: 12px; margin: -6px -3px 0 0;
+			border-radius: 50%; background: #fff; opacity: .5;
+		}
+		.alt span.on { color: var(--yellow); }
+		.alt span.on::after { background: var(--yellow); opacity: 1; box-shadow: 0 0 10px var(--yellow); }
+
+		canvas.smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+		/* =========================================================
+		   IN ORBIT — the club logo with the crew in orbit
+		   ========================================================= */
+		.orbit-sec { padding: 4rem 0 3rem; }
+		.orbit-grid {
+			display: grid;
+			grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+			align-items: center;
+			column-gap: 2.5rem;
+		}
+		.orbit-copy h2 { font-size: clamp(2rem, 5.4vw, 3.8rem); font-weight: 800; }
+		.orbit-copy h2 em { font-style: normal; color: var(--yellow); }
+		.orbit-copy p { margin: 1.4rem 0 1.8rem; max-width: 34em; color: #ded9f7; font-size: 1.08rem; }
 		.hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-		/* orbit system */
 		.orbit {
 			--os: min(560px, 46vw);
 			position: relative;
@@ -257,6 +468,8 @@
 			transition: opacity .15s ease;
 		}
 		.sat:hover .tag, .sat:focus-visible .tag { opacity: 1; }
+		.mini-rocket { position: absolute; left: 0; top: 0; width: 5.5%; pointer-events: none; will-change: transform; }
+		.mini-rocket svg { display: block; width: 100%; height: auto; overflow: visible; }
 		.orbit-hint { text-align: center; color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
 
 		/* =========================================================
@@ -310,6 +523,9 @@
 		.season-stage[data-season="christmas"] .b1 { background-color: rgba(225, 40, 50, .45); }
 		.season-stage[data-season="christmas"] .b2 { background-color: rgba(20, 165, 80, .42); }
 		.season-stage[data-season="christmas"] .b3 { background-color: rgba(130, 180, 240, .3); }
+		.season-stage[data-season="valentine"] .b1 { background-color: rgba(255, 60, 110, .5); transform: scale(1.1); }
+		.season-stage[data-season="valentine"] .b2 { background-color: rgba(210, 45, 198, .42); }
+		.season-stage[data-season="valentine"] .b3 { background-color: rgba(255, 170, 200, .38); }
 
 		.patch {
 			--ring: var(--purple);
@@ -321,6 +537,7 @@
 		}
 		.season-stage[data-season="halloween"] .patch { --ring: #ff7a1a; --ringText: #1b0d24; }
 		.season-stage[data-season="christmas"] .patch { --ring: #d6262f; --ringText: #fff; }
+		.season-stage[data-season="valentine"] .patch { --ring: #e8335f; --ringText: #fff; }
 		.patch .ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 40s linear infinite; }
 		.patch .ring circle.band { fill: var(--ring); transition: fill .6s ease; }
 		.patch .ring circle.stitch { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1; stroke-dasharray: 3 3; }
@@ -352,7 +569,7 @@
 		}
 		.season-btn .mini {
 			position: relative;
-			width: 88px; height: 88px;
+			width: 84px; height: 84px;
 			border-radius: 50%;
 			background: #fff;
 			overflow: hidden;
@@ -454,7 +671,6 @@
 		.suit[aria-pressed="true"] .stk { box-shadow: 0 0 0 4px var(--yellow); }
 		.suit[aria-pressed="true"] { color: var(--yellow); }
 		.closet-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
-		.closet-foot p { margin: 0; color: var(--muted); font-size: .92rem; }
 
 		/* =========================================================
 		   FROM THE FEED · fanned Instagram posts
@@ -495,7 +711,247 @@
 			z-index: 10;
 			box-shadow: 0 40px 60px -18px rgba(0,0,0,.7), 0 0 0 4px var(--yellow);
 		}
-		.fan-hint { text-align: center; color: var(--muted); font-size: .88rem; margin: 1rem 0 0; }
+
+		/* =========================================================
+		   MINUTES YAPPING · our Wrapped, Explorer edition
+		   ========================================================= */
+		.wrapped {
+			--wbg: #1e0b3a;
+			--wfg: #ffffff;
+			position: relative;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+			gap: clamp(2rem, 5vw, 4.5rem);
+			padding: clamp(2rem, 5vw, 4.5rem);
+			border-radius: 40px;
+			overflow: hidden;
+			isolation: isolate;
+			background: var(--wbg);
+			color: var(--wfg);
+			transition: background-color .8s ease, color .6s ease;
+			box-shadow: 0 50px 90px -40px rgba(0,0,0,.7);
+		}
+		.w-shape {
+			position: absolute; z-index: -1;
+			left: var(--x, 50%); top: var(--y, 50%);
+			transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1));
+			background: var(--c, #fe5ca7);
+			transition: left .9s cubic-bezier(.3, 1.25, .45, 1), top .9s cubic-bezier(.3, 1.25, .45, 1), transform .9s cubic-bezier(.3, 1.25, .45, 1), background-color .7s ease, border-color .7s ease;
+			pointer-events: none;
+		}
+		.w-circle { width: 34%; aspect-ratio: 1; border-radius: 50%; }
+		.w-pill { width: 30%; aspect-ratio: 2.6; border-radius: 999px; }
+		.w-ring { width: 17%; aspect-ratio: 1; border-radius: 50%; background: transparent !important; border: clamp(10px, 1.5vw, 18px) solid var(--c, #2b36e0); }
+		.w-dot { width: 6%; aspect-ratio: 1; border-radius: 50%; }
+
+		.w-copy { position: relative; }
+		.w-kick { margin: 0 0 .9rem; font-weight: 700; font-size: .95rem; opacity: .85; }
+		.w-copy h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 800; line-height: .92; letter-spacing: -.03em; }
+		.w-copy p.w-lead { max-width: 24em; margin: 1.3rem 0 1.6rem; font-size: 1.08rem; opacity: .9; }
+		.w-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+		.w-btn {
+			display: inline-flex; align-items: center; gap: .5em;
+			padding: .7em 1.15em;
+			border-radius: 999px;
+			border: 2px solid currentColor;
+			background: transparent;
+			font-weight: 700; font-size: .88rem;
+			cursor: pointer;
+			transition: transform .2s ease;
+		}
+		.w-btn:hover { transform: translateY(-2px); }
+		.w-btn svg { width: 1em; height: 1em; }
+		.w-count { font-family: var(--display); font-weight: 700; font-size: .9rem; min-width: 3.5em; }
+
+		.story {
+			position: relative;
+			width: min(380px, 78vw);
+			aspect-ratio: 4 / 5;
+			border-radius: 22px;
+			overflow: hidden;
+			background: #120a26;
+			box-shadow: 0 0 0 6px rgba(255,255,255,.18), 0 40px 70px -30px rgba(0,0,0,.75);
+			touch-action: pan-y;
+			user-select: none; -webkit-user-select: none;
+			outline: none;
+		}
+		.story:focus-visible { box-shadow: 0 0 0 6px var(--yellow), 0 40px 70px -30px rgba(0,0,0,.75); }
+		.story .slide {
+			position: absolute; inset: 0;
+			width: 100%; height: 100%;
+			object-fit: cover;
+			opacity: 0;
+			transform: scale(1.06) rotate(1.5deg);
+			transition: opacity .4s ease, transform .55s cubic-bezier(.2, 1.1, .3, 1);
+			-webkit-user-drag: none;
+		}
+		.story .slide.on { opacity: 1; transform: none; }
+		.story .slide-missing {
+			position: absolute; inset: 0;
+			display: none; align-items: center; justify-content: center; text-align: center;
+			padding: 2rem; font-size: .88rem; color: #fff;
+		}
+		.story.is-missing .slide-missing { display: flex; }
+		.bars {
+			position: absolute; left: 12px; right: 12px; top: 10px; z-index: 3;
+			display: flex; gap: 5px;
+		}
+		.bars span { flex: 1; height: 3.5px; border-radius: 2px; background: rgba(255,255,255,.4); overflow: hidden; }
+		.bars i { display: block; height: 100%; width: 0; background: #fff; }
+		.tap {
+			position: absolute; top: 0; bottom: 0; z-index: 2;
+			padding: 0; border: 0; background: none; cursor: pointer;
+		}
+		.tap.prev { left: 0; width: 34%; }
+		.tap.next { right: 0; width: 66%; }
+		.tap:focus-visible { outline-offset: -6px; }
+		.replay {
+			position: absolute; left: 50%; bottom: 8%; z-index: 4;
+			transform: translateX(-50%);
+			display: inline-flex; align-items: center; gap: .5em;
+			padding: .8em 1.3em;
+			border: 0; border-radius: 999px;
+			background: #c7f433; color: #1e0b3a;
+			font-family: var(--display); font-weight: 700; font-size: .82rem;
+			cursor: pointer;
+			box-shadow: 0 12px 26px -10px rgba(0,0,0,.6);
+		}
+		.replay[hidden] { display: none; }
+		.replay svg { width: 1.1em; height: 1.1em; }
+
+		/* =========================================================
+		   CLUB QUIZ · flowcharts + the calculator that always agrees
+		   ========================================================= */
+		.quiz { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+		.flows { position: relative; display: flex; justify-content: center; padding: 10px 0 0; }
+		.flow-card {
+			position: relative;
+			width: clamp(140px, 17vw, 210px);
+			aspect-ratio: 9 / 16;
+			padding: 0; border: 0; border-radius: 16px;
+			overflow: hidden;
+			background: #d9bedd;
+			cursor: zoom-in;
+			box-shadow: 0 30px 50px -22px rgba(0,0,0,.7), 0 0 0 4px rgba(255,255,255,.9);
+			transition: transform .45s cubic-bezier(.2, 1.3, .4, 1), box-shadow .3s ease;
+		}
+		.flow-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+		.flow-card.f1 { transform: rotate(-6deg) translateX(10%); z-index: 1; }
+		.flow-card.f2 { transform: rotate(5deg) translate(-10%, 18px); background: #aee4fc; }
+		.flow-card:hover, .flow-card:focus-visible { z-index: 3; transform: rotate(0deg) translateY(-14px) scale(1.04); box-shadow: 0 40px 60px -20px rgba(0,0,0,.75), 0 0 0 4px var(--yellow); }
+		.flow-card.missing img { display: none; }
+		.flow-card.missing::after {
+			content: attr(data-missing);
+			position: absolute; inset: 0;
+			display: flex; align-items: center; justify-content: center; text-align: center;
+			padding: 1rem; font-size: .78rem; color: var(--visor);
+		}
+		.flows-hint { text-align: center; color: var(--muted); font-size: .88rem; margin: 1.6rem 0 0; }
+
+		.calc-zone { display: flex; align-items: center; justify-content: center; gap: clamp(1.2rem, 3vw, 2.2rem); flex-wrap: wrap; }
+		.calc {
+			position: relative;
+			width: min(330px, 100%);
+			padding: 22px 20px 22px;
+			border-radius: 34px;
+			background: linear-gradient(160deg, #fbc3d6 0%, #f59bbd 55%, #ec7fa8 100%);
+			box-shadow:
+				inset 0 4px 0 rgba(255,255,255,.55),
+				inset 0 -8px 0 rgba(160, 40, 90, .25),
+				0 34px 60px -26px rgba(0,0,0,.7);
+			color: #6d2a4d;
+		}
+		.calc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+		.calc-top .stickers { display: flex; gap: 6px; }
+		.calc-top .stk { width: 38px; transform: rotate(-10deg); filter: drop-shadow(0 3px 4px rgba(100, 20, 60, .35)); }
+		.calc-top .stk + .stk { transform: rotate(12deg); }
+		.solar {
+			width: 46%; height: 30px; border-radius: 6px;
+			background:
+				repeating-linear-gradient(90deg, transparent 0 22%, rgba(255,255,255,.12) 22% 24%),
+				linear-gradient(180deg, #4a3c3f, #2c2226);
+			box-shadow: inset 0 0 0 3px rgba(255,255,255,.25);
+		}
+		.lcd {
+			display: flex; flex-direction: column; justify-content: center;
+			height: 92px;
+			padding: 8px 16px;
+			border-radius: 12px;
+			background: linear-gradient(180deg, #c9cfb6, #b8bfa3);
+			box-shadow: inset 0 3px 8px rgba(0,0,0,.28), 0 0 0 4px rgba(120, 30, 70, .18);
+			font-family: 'VT323', 'Courier New', monospace;
+			font-size: 30px; line-height: 1.05;
+			color: #272f22;
+			letter-spacing: .05em;
+			text-transform: uppercase;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.lcd span { display: block; min-height: 1.05em; }
+		.lcd .cur::after { content: "_"; animation: blink 1s steps(2) infinite; }
+		@keyframes blink { 50% { opacity: 0; } }
+		.keys-label { margin: 16px 2px 10px; font-weight: 700; font-size: .8rem; color: #7a2b55; }
+		.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+		.key {
+			min-height: 46px;
+			padding: .4em .6em;
+			border: 0; border-radius: 14px;
+			background: #fdf0e8;
+			color: #8a2d5c;
+			font-weight: 700; font-size: .86rem; line-height: 1.15;
+			cursor: pointer;
+			box-shadow: 0 5px 0 #d77ea3, 0 8px 12px -6px rgba(120, 20, 70, .5);
+			transition: transform .08s ease, box-shadow .08s ease, background .2s ease;
+		}
+		.key:hover { background: #fff; }
+		.key:active, .key.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #d77ea3; }
+		.key:disabled { cursor: wait; }
+		.key.picked { background: var(--yellow); color: var(--visor); }
+
+		.result { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+		.flip {
+			position: relative;
+			width: clamp(180px, 20vw, 240px);
+			aspect-ratio: 1086 / 1448;
+			perspective: 1200px;
+		}
+		.flip-inner {
+			position: absolute; inset: 0;
+			transform-style: preserve-3d;
+			transition: transform .9s cubic-bezier(.3, 1.3, .5, 1);
+		}
+		.flip.open .flip-inner { transform: rotateY(180deg); }
+		.flip-face {
+			position: absolute; inset: 0;
+			border-radius: 18px;
+			-webkit-backface-visibility: hidden; backface-visibility: hidden;
+			overflow: hidden;
+		}
+		.flip-front {
+			display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+			border: 3px dashed rgba(255,255,255,.35);
+			background: rgba(255,255,255,.05);
+			color: var(--muted);
+			text-align: center; padding: 1rem;
+		}
+		.flip-front b { font-family: var(--display); font-size: 4rem; line-height: 1; color: rgba(255,255,255,.55); }
+		.flip-front span { font-weight: 600; font-size: .88rem; }
+		.flip-back {
+			transform: rotateY(180deg);
+			padding: 0; border: 0;
+			background: #fdf3eb;
+			cursor: zoom-in;
+			box-shadow: 0 30px 50px -20px rgba(0,0,0,.7), 0 0 0 4px #fff;
+		}
+		.flip-back img { display: block; width: 100%; height: 100%; object-fit: cover; }
+		.again { visibility: hidden; }
+		.result.done .again { visibility: visible; }
+
+		.heart-pop {
+			position: fixed; z-index: 70; pointer-events: none;
+			width: 18px; height: 18px; margin: -9px 0 0 -9px;
+		}
 
 		/* =========================================================
 		   WEEKLY carousel (posters already live in images/)
@@ -578,7 +1034,6 @@
 		.landing h2 { font-size: clamp(1rem, 4.5vw, 2.8rem); font-weight: 800; overflow-wrap: anywhere; color: var(--visor); }
 		.landing p { margin: 1rem 0 1.8rem; color: #2e2560; max-width: 32em; }
 		.landing .btn { background: var(--visor); color: #fff; box-shadow: 0 14px 30px -12px rgba(30, 15, 58, .6); }
-		.landing .btn.ghost { background: transparent; color: var(--visor); box-shadow: inset 0 0 0 2px rgba(30,15,58,.35); }
 		.landing-crew { position: relative; height: 100%; min-height: 220px; }
 		.landing-crew .stk { position: absolute; filter: drop-shadow(0 14px 18px rgba(30,15,58,.35)); }
 		.landing-crew .c1 { width: 62%; right: 6%; top: 2%; animation: drift 6s ease-in-out infinite; }
@@ -619,24 +1074,49 @@
 		   RESPONSIVE
 		   ========================================================= */
 		@media (max-width: 900px) {
-			.hero { min-height: 0; }
-			.hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "orbit" "intro"; row-gap: 1.5rem; }
+			.orbit-grid { grid-template-columns: 1fr; row-gap: 2rem; }
 			.orbit { --os: min(500px, 88vw); }
 			.season-stage { grid-template-columns: 1fr; text-align: center; }
 			.seasons { justify-content: center; }
 			.wardrobe { grid-template-columns: 1fr; }
+			.wrapped { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+			.w-copy p.w-lead { margin-left: auto; margin-right: auto; }
+			.w-ctrl { justify-content: center; }
+			.quiz { grid-template-columns: 1fr; }
 			.landing-card { grid-template-columns: 1fr; }
 			.landing-crew { min-height: 200px; max-width: 320px; width: 100%; margin: 0 auto; }
+		}
+		@media (max-width: 760px) {
+			.launch { height: 220vh; }
+			.stage { --rh: min(38vh, 300px); --rx: 50%; }
+			.launch-copy { width: auto; right: 1.25rem; }
+			.kicker { margin-top: 2.2rem; }
+			.launch h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+			.chips { margin: 1rem 0 1.2rem; gap: .4rem; }
+			.chip { font-size: .74rem; padding: .4em .75em; }
+			.alt, .desk-only { display: none; }
+			.bubble { right: auto; left: 92%; border-radius: 16px 16px 16px 4px; }
+			.count { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+			.count.word { font-size: 1.4rem; }
+		}
+		@media (max-width: 760px) and (max-height: 720px) {
+			.stage { --rh: 28vh; }
+			.kicker { margin-top: 1.4rem; }
 		}
 		@media (max-width: 560px) {
 			body { font-size: 1rem; }
 			.sec { padding: 4.5rem 0; }
 			.closet { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem .5rem; }
 			.suit { font-size: .66rem; }
-			.season-btn .mini { width: 74px; height: 74px; }
+			.seasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+			.season-btn { font-size: .72rem; }
+			.season-btn .mini { width: min(62px, 100%); height: auto; aspect-ratio: 1; }
 			.fan { --cw: 128px; --k: .5; }
 			.traj-labels span { font-size: .82rem; }
 			.wk-arrow { width: 40px; height: 40px; }
+			.wrapped { border-radius: 28px; padding: 2rem 1.2rem 2.2rem; }
+			.w-circle { width: 52%; } .w-pill { width: 46%; } .w-ring { width: 26%; } .w-dot { width: 9%; }
+			.flow-card { width: 42vw; }
 			.lightbox { padding: 70px 16px; }
 			.lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
 			.lb-prev { left: calc(50% - 58px); }
@@ -648,11 +1128,15 @@
 		}
 
 		/* motion paused (button) or reduced by the visitor's settings */
-		.paused .hero h1 .o, .paused .patch .ring, .paused .porthole .who, .paused .landing-crew .stk { animation-play-state: paused; }
+		.paused .launch h1 .o, .paused .patch .ring, .paused .porthole .who, .paused .landing-crew .stk,
+		.paused .peeker, .paused .flame svg, .paused .tower::before, .paused .cue svg { animation-play-state: paused; }
 		@media (prefers-reduced-motion: reduce) {
 			html { scroll-behavior: auto; }
-			.hero h1 .o, .patch .ring, .porthole .who, .landing-crew .stk { animation: none; }
-			.post, .wk-slide { transition: none; }
+			.launch { height: auto; }
+			.stage { position: relative; }
+			.launch h1 .o, .patch .ring, .porthole .who, .landing-crew .stk, .peeker, .flame svg, .tower::before, .cue svg { animation: none; }
+			.peeker { transform: translateY(5%); }
+			.post, .wk-slide, .story .slide, .w-shape, .flip-inner, .flow-card { transition: none; }
 		}
 	</style>
 </head>
@@ -660,25 +1144,137 @@
 	<canvas id="stars" aria-hidden="true"></canvas>
 	<button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause motion"><span class="mt-ico" aria-hidden="true">❚❚</span><span class="mt-txt">Pause motion</span></button>
 
-	<!-- ================= HERO ================= -->
-	<header class="hero">
-		<div class="wrap">
-			<nav class="toplinks" aria-label="Back">
-				<a class="pill" href="index.html">&larr; Home</a>
-				<a class="pill" href="index.html#experience">&larr; Experience</a>
-			</nav>
+	<!-- a cloud shape, reused by every cloud in the launch -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<symbol id="cloudShape" viewBox="0 0 120 64"><path d="M20 62 C 6 62 0 50 6 40 C 10 32 20 30 26 33 C 28 20 42 12 54 18 C 62 6 84 8 88 24 C 100 20 112 30 108 42 C 118 44 120 62 106 62 Z"/></symbol>
+	</svg>
 
-			<div class="hero-grid">
-				<div class="hero-copy">
-					<p class="kicker">Student organization</p>
-					<h1 aria-label="AIM Explorer">
-						<span class="l1" aria-hidden="true">AIM</span>
-						<span class="l2" aria-hidden="true">Expl<span class="o stk s-classic"></span>rer</span>
-					</h1>
-					<div class="chips">
-						<span class="chip lead">President</span>
-						<span class="chip">Former Graphic Designer</span>
-						<span class="chip">Jan 2025 &ndash; Present</span>
+	<!-- ================= LAUNCH =================
+	     The rocket sits on the pad, the countdown runs, and as you scroll it takes off into space.
+	     The mascot peeks out of the rocket window. -->
+	<header class="launch" id="launch">
+		<div class="stage" id="stage">
+			<div class="sky" id="sky" aria-hidden="true"></div>
+
+			<div class="clouds clouds-back" id="cloudsBack" aria-hidden="true">
+				<svg class="cloud soft" style="left:4%; top:70%; width:13%"><use href="#cloudShape"/></svg>
+				<svg class="cloud" style="left:34%; top:64%; width:10%"><use href="#cloudShape"/></svg>
+				<svg class="cloud soft" style="left:78%; top:30%; width:13%"><use href="#cloudShape"/></svg>
+				<svg class="cloud" style="left:86%; top:56%; width:10%"><use href="#cloudShape"/></svg>
+				<svg class="cloud soft desk-only" style="left:47%; top:14%; width:9%"><use href="#cloudShape"/></svg>
+			</div>
+
+			<div class="ground" id="ground" aria-hidden="true">
+				<svg class="hill" viewBox="0 0 1000 200" preserveAspectRatio="none">
+					<path d="M0 70 C 140 20 260 40 380 60 C 520 84 640 30 780 40 C 880 48 950 70 1000 60 L1000 200 L0 200 Z" fill="#4a3f9a"/>
+					<path d="M0 110 C 160 80 300 96 460 104 C 640 112 760 86 1000 96 L1000 200 L0 200 Z" fill="#2a1f6b"/>
+					<g fill="#ffd915" opacity=".8"><circle cx="120" cy="118" r="2.4"/><circle cx="210" cy="112" r="2"/><circle cx="820" cy="104" r="2.4"/><circle cx="900" cy="110" r="2"/><circle cx="330" cy="120" r="1.8"/></g>
+				</svg>
+				<div class="pad-glow"></div>
+				<div class="tower"><i class="arm"></i></div>
+				<div class="pad"></div>
+			</div>
+
+			<canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
+
+			<button class="rocket" id="rocket" type="button" aria-label="Say hi to the astronaut in the rocket">
+				<svg viewBox="0 0 200 420" aria-hidden="true">
+					<defs>
+						<clipPath id="rkBody"><path d="M100 14 C140 40 160 110 160 190 L160 330 C160 346 148 356 132 356 L68 356 C52 356 40 346 40 330 L40 190 C40 110 60 40 100 14 Z"/></clipPath>
+						<linearGradient id="rkShade" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1edff"/><stop offset="1" stop-color="#c3b9ee"/></linearGradient>
+						<linearGradient id="rkFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e14bd4"/><stop offset="1" stop-color="#8a1f9c"/></linearGradient>
+					</defs>
+					<path d="M58 258 C30 280 14 322 12 378 C28 366 44 360 62 356 Z" fill="url(#rkFin)"/>
+					<path d="M142 258 C170 280 186 322 188 378 C172 366 156 360 138 356 Z" fill="url(#rkFin)"/>
+					<path d="M74 350 L126 350 L134 386 L66 386 Z" fill="#7d74b0"/>
+					<path d="M66 379 L134 379 L134 386 L66 386 Z" fill="#4c4385"/>
+					<g clip-path="url(#rkBody)">
+						<rect width="200" height="420" fill="url(#rkShade)"/>
+						<rect width="200" height="94" fill="#4f239d"/>
+						<rect y="94" width="200" height="9" fill="#ffd915"/>
+						<rect y="298" width="200" height="14" fill="#09cbeb"/>
+						<rect y="316" width="200" height="5" fill="#d22dc6"/>
+						<path d="M62 118 C 57 180 57 260 62 330" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/>
+					</g>
+					<path d="M95 314 L105 314 L104 392 L96 392 Z" fill="#4f239d"/>
+					<circle cx="100" cy="178" r="41" fill="#ffd915"/>
+					<circle cx="100" cy="178" r="35.5" fill="#d9a900"/>
+					<g fill="#fff6c0"><circle cx="100" cy="139.5" r="1.9"/><circle cx="127.2" cy="150.8" r="1.9"/><circle cx="138.5" cy="178" r="1.9"/><circle cx="127.2" cy="205.2" r="1.9"/><circle cx="100" cy="216.5" r="1.9"/><circle cx="72.8" cy="205.2" r="1.9"/><circle cx="61.5" cy="178" r="1.9"/><circle cx="72.8" cy="150.8" r="1.9"/></g>
+					<circle cx="100" cy="262" r="25" fill="#4f239d"/>
+					<circle cx="100" cy="30" r="4" fill="#ff7ab8"/>
+				</svg>
+				<span class="win"><span class="peeker stk s-classic" id="peeker"></span></span>
+				<!-- ✏️ the club logo on the rocket -->
+				<span class="decal"><img src="images/explorer/club_logo.png" alt=""></span>
+				<span class="flame" aria-hidden="true">
+					<svg viewBox="0 0 80 160" preserveAspectRatio="none">
+						<defs>
+							<linearGradient id="fl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd915"/><stop offset=".35" stop-color="#ff7a1a"/><stop offset=".75" stop-color="#d22dc6" stop-opacity=".7"/><stop offset="1" stop-color="#d22dc6" stop-opacity="0"/></linearGradient>
+							<linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffd915" stop-opacity="0"/></linearGradient>
+						</defs>
+						<path d="M6 0 C -2 46 18 96 40 160 C 62 96 82 46 74 0 Z" fill="url(#fl1)"/>
+						<path d="M20 0 C 14 34 26 70 40 112 C 54 70 66 34 60 0 Z" fill="url(#fl2)"/>
+					</svg>
+				</span>
+				<!-- ✏️ EDIT: what the astronaut says when you tap the rocket -->
+				<span class="bubble" aria-hidden="true">Scroll to launch!</span>
+			</button>
+
+			<div class="clouds clouds-front" id="cloudsFront" aria-hidden="true">
+				<svg class="cloud" style="left:56%; top:20%; width:24%"><use href="#cloudShape"/></svg>
+				<svg class="cloud soft" style="left:8%; top:34%; width:20%"><use href="#cloudShape"/></svg>
+				<svg class="cloud" style="left:70%; top:56%; width:18%"><use href="#cloudShape"/></svg>
+				<svg class="cloud soft" style="left:30%; top:74%; width:16%"><use href="#cloudShape"/></svg>
+			</div>
+
+			<div class="launch-copy" id="launchCopy">
+				<nav class="toplinks" aria-label="Back">
+					<a class="pill" href="index.html">&larr; Home</a>
+					<a class="pill" href="index.html#experience">&larr; Experience</a>
+				</nav>
+				<p class="kicker">Student organization</p>
+				<h1 aria-label="AIM Explorer">
+					<span class="l1" aria-hidden="true">AIM</span>
+					<span class="l2" aria-hidden="true">Expl<span class="o stk s-classic"></span>rer</span>
+				</h1>
+				<div class="chips">
+					<span class="chip lead">President</span>
+					<span class="chip">Former Graphic Designer</span>
+					<span class="chip">Jan 2025 &ndash; Present</span>
+				</div>
+				<a class="btn" href="#orbitSec" id="launchBtn">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2.4 4.5 5.6 4.5 9.5V17h-9v-4.5C7.5 8.6 9 5.4 12 3z"/><path d="M9.5 20.5 12 18l2.5 2.5"/><circle cx="12" cy="10" r="1.6"/></svg>
+					Launch
+				</a>
+			</div>
+
+			<div class="count" id="count" aria-hidden="true"></div>
+
+			<div class="alt" id="alt" aria-hidden="true">
+				<span style="bottom:0%">Launch pad</span>
+				<span style="bottom:33.3%">Clouds</span>
+				<span style="bottom:66.6%">Space</span>
+				<span style="bottom:100%">Orbit</span>
+			</div>
+
+			<p class="cue" id="cue" aria-hidden="true">
+				Scroll to launch
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+			</p>
+		</div>
+	</header>
+
+	<main>
+		<!-- ================= IN ORBIT ================= -->
+		<section class="orbit-sec" id="orbitSec">
+			<div class="wrap orbit-grid">
+				<div class="orbit-copy">
+					<h2>Now in <em>orbit.</em></h2>
+					<!-- ✏️ EDIT: your intro paragraph -->
+					<p>Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM.</p>
+					<div class="hero-cta">
+						<a class="btn" href="#rebrand">See the rebrand</a>
+						<a class="btn ghost" href="https://www.instagram.com/aimexplorerofficial/" target="_blank" rel="noopener noreferrer">@aimexplorerofficial</a>
 					</div>
 				</div>
 
@@ -693,24 +1289,17 @@
 							<img src="images/explorer/club_logo.png" alt="AIM Explorer logo" style="width:197%; left:-53.4%; top:-2.7%">
 							<span class="ph">Upload images/explorer/club_logo.png</span>
 						</div>
+						<!-- the rocket that just launched, now circling the logo -->
+						<span class="mini-rocket" id="miniRocket" aria-hidden="true">
+							<svg viewBox="0 0 40 84"><path d="M20 2 C30 10 34 26 34 40 L34 62 C34 66 31 68 28 68 L12 68 C9 68 6 66 6 62 L6 40 C6 26 10 10 20 2 Z" fill="#f4f1ff"/><path d="M20 2 C27 7 31 14 32.6 20 L7.4 20 C9 14 13 7 20 2 Z" fill="#4f239d"/><path d="M6 50 L0 70 L8 66 Z M34 50 L40 70 L32 66 Z" fill="#d22dc6"/><circle cx="20" cy="36" r="7" fill="#ffd915"/><circle cx="20" cy="36" r="4.6" fill="#a3bde4"/><path d="M13 68 L27 68 L20 84 Z" fill="#ffb21a"/></svg>
+						</span>
 						<!-- the crew: filled in by the script below -->
 					</div>
 					<p class="orbit-hint">Tap anyone in orbit to suit them up.</p>
 				</div>
-
-				<div class="hero-intro">
-					<!-- ✏️ EDIT: your intro paragraph -->
-					<p>Steering our energetic marketing community with full creative passion! From spearheading exciting rebranding campaigns and setting vibrant visual identities as a designer to now leading our core team, I love turning fresh student stories into magnetic marketing gold that celebrates undergraduate life at AIM.</p>
-					<div class="hero-cta">
-						<a class="btn" href="#rebrand">See the rebrand</a>
-						<a class="btn ghost" href="https://www.instagram.com/aimexplorerofficial/" target="_blank" rel="noopener noreferrer">@aimexplorerofficial</a>
-					</div>
-				</div>
 			</div>
-		</div>
-	</header>
+		</section>
 
-	<main>
 		<!-- ================= TRAJECTORY ================= -->
 		<section class="trajectory" aria-label="From designer to president">
 			<div class="wrap">
@@ -756,14 +1345,15 @@
 							<img class="lg on" data-season="original" src="images/explorer/club_logo.png" alt="AIM Explorer logo" style="width:205%; left:-57.6%; top:-4.9%">
 							<img class="lg" data-season="halloween" src="images/explorer/halloween_logo.png" alt="AIM Explorer Halloween logo" style="width:92.3%; left:3.2%; top:7.7%">
 							<img class="lg" data-season="christmas" src="images/explorer/christmas_logo.png" alt="AIM Explorer Christmas logo" style="width:94%; left:6.1%; top:-14.5%">
+							<img class="lg" data-season="valentine" src="images/explorer/VALENTINESLOGO.png" alt="AIM Explorer Valentine's logo" style="width:111.8%; left:-4.6%; top:-32.3%">
 							<span class="ph" id="facePh">Upload images/explorer/club_logo.png</span>
 						</div>
 					</div>
 
 					<div class="season-panel">
-						<h3>One logo, three seasons</h3>
+						<h3>One logo, four seasons</h3>
 						<!-- ✏️ EDIT -->
-						<p>I made Halloween and Christmas editions of the logo. Pick a season.</p>
+						<p>I made the Halloween and Christmas editions of the logo. Pick a season.</p>
 						<div class="seasons" role="group" aria-label="Logo season">
 							<button class="season-btn" type="button" data-season="original" aria-pressed="true">
 								<span class="mini"><img src="images/explorer/club_logo.png" alt="" style="width:205%; left:-57.6%; top:-4.9%"></span>
@@ -776,6 +1366,10 @@
 							<button class="season-btn" type="button" data-season="christmas" aria-pressed="false">
 								<span class="mini"><img src="images/explorer/christmas_logo.png" alt="" style="width:94%; left:6.1%; top:-14.5%"></span>
 								<span>Christmas</span>
+							</button>
+							<button class="season-btn" type="button" data-season="valentine" aria-pressed="false">
+								<span class="mini"><img src="images/explorer/VALENTINESLOGO.png" alt="" style="width:111.8%; left:-4.6%; top:-32.3%"></span>
+								<span>Valentine's</span>
 							</button>
 						</div>
 					</div>
@@ -829,6 +1423,107 @@
 					<button class="post" type="button" style="--x:0%; --r:0deg"><img src="images/explorer/3.png" alt="Instagram post: the ghost astronaut, 'Boo!!!!'"></button>
 					<button class="post" type="button" style="--x:80%; --r:7deg"><img src="images/explorer/4.png" alt="Instagram post: the princess astronaut, 'To be a princess is to know which club to choose!'"></button>
 					<button class="post" type="button" style="--x:160%; --r:14deg"><img src="images/explorer/5.png" alt="Instagram post: the love-struck astronaut, 'What's the verdict: Cat?'"></button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= MINUTES YAPPING ================= -->
+		<section class="sec" id="yapping">
+			<div class="wrap">
+				<div class="wrapped" id="wrapped">
+					<i class="w-shape w-circle"></i><i class="w-shape w-pill"></i><i class="w-shape w-ring"></i><i class="w-shape w-dot"></i>
+
+					<div class="w-copy">
+						<!-- ✏️ EDIT -->
+						<p class="w-kick">Wrapped: Explorer edition</p>
+						<h2>Minutes<br>Yapping</h2>
+						<p class="w-lead">Your BSDSBA semester, wrapped. Tap through it like a story.</p>
+						<div class="w-ctrl">
+							<button class="w-btn" type="button" id="wPause" aria-pressed="false">
+								<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+								<span>Pause</span>
+							</button>
+							<button class="w-btn" type="button" id="wFull">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+								Full size
+							</button>
+							<span class="w-count" id="wCount" aria-live="polite">1 / 7</span>
+						</div>
+					</div>
+
+					<!-- ✏️ EDIT: one <img class="slide"> per slide, in the order they play.
+					     data-bg = the colour around the story while that slide shows, data-fg = the text colour on top of it.
+					     "That's a wrap" (6.png) is placed last so the story ends on it. -->
+					<div class="story" id="story" tabindex="0" role="group" aria-roledescription="story" aria-label="Minutes Yapping, 7 slides. Use the left and right arrow keys to move.">
+						<div class="bars" aria-hidden="true"></div>
+						<img class="slide on" src="images/explorer/minutes%20yapping/1.png" data-bg="#1e0b3a" data-fg="#ffffff" alt="Your BSDSBA life wrapped. Swipe to see your semester." draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/2.png" data-bg="#fe5ca7" data-fg="#1e0b3a" alt="This semester, you spent 98,678 minutes yapping. Your most replayed thought: I'll do this tomorrow." draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/3.png" data-bg="#c7f433" data-fg="#1e0b3a" alt="You were in the top 0.01% of procrastinators. You really made sure to submit no sooner than 11:59 PM!" draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/4.png" data-bg="#1e0b3a" data-fg="#ffffff" alt="Your most skipped: 9 AM classes, breakfast, the assigned readings, sleep, PATHFIT, proofreading and drinking water." draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/5.png" data-bg="#ff6b20" data-fg="#1e0b3a" alt="Your top 5 places: McDonald's, KRC, Caseroom, bed and benches." draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/7.png" data-bg="#c7f433" data-fg="#1e0b3a" alt="Your Blend: you and your LTmate, a 38% groupwork match." draggable="false">
+						<img class="slide" src="images/explorer/minutes%20yapping/6.png" data-bg="#2b36e0" data-fg="#ffffff" alt="That's a wrap. Same chaos next sem? We'll see you there! #BSDSBAWrapped" draggable="false">
+						<span class="slide-missing" id="slideMissing"></span>
+						<button class="tap prev" type="button" aria-label="Previous slide"></button>
+						<button class="tap next" type="button" aria-label="Next slide"></button>
+						<button class="replay" type="button" id="wReplay" hidden>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>
+							Replay
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= CLUB QUIZ ================= -->
+		<section class="sec" id="quiz">
+			<div class="wrap">
+				<div class="sec-head"><span class="stk s-princess" aria-hidden="true"></span><h2>Club quiz</h2></div>
+				<!-- ✏️ EDIT -->
+				<p class="sec-lead">What's your perfect school club? Follow a flowchart, or let the calculator work it out.</p>
+
+				<div class="quiz">
+					<div>
+						<div class="flows">
+							<button class="flow-card f1" type="button" aria-label="Open flowchart 1 full size"><img src="images/explorer/club%20quiz/1.png" alt="What's your perfect school club? Flowchart starting with: I think that I am competitive, creative, observant or collaborative."></button>
+							<button class="flow-card f2" type="button" aria-label="Open flowchart 2 full size"><img src="images/explorer/club%20quiz/2.png" alt="What's your perfect school club? Flowchart starting with: I think that I am innovative, detail oriented, expressive or resourceful."></button>
+						</div>
+						<p class="flows-hint">Tap a flowchart to read it full size.</p>
+					</div>
+
+					<div class="calc-zone">
+						<div class="calc">
+							<div class="calc-top">
+								<span class="solar" aria-hidden="true"></span>
+								<span class="stickers" aria-hidden="true"><span class="stk s-love"></span><span class="stk s-classic"></span></span>
+							</div>
+							<div class="lcd" id="lcd" aria-live="polite"><span id="lcd1">I think that</span><span id="lcd2" class="cur">I am...</span></div>
+							<p class="keys-label" id="keysLabel">Start here: pick one</p>
+							<!-- ✏️ the traits, taken from the two flowcharts -->
+							<div class="keys" role="group" aria-labelledby="keysLabel">
+								<button class="key" type="button">Competitive</button>
+								<button class="key" type="button">Creative</button>
+								<button class="key" type="button">Observant</button>
+								<button class="key" type="button">Collaborative</button>
+								<button class="key" type="button">Innovative</button>
+								<button class="key" type="button">Detail Oriented</button>
+								<button class="key" type="button">Expressive</button>
+								<button class="key" type="button">Resourceful</button>
+							</div>
+						</div>
+
+						<div class="result" id="result">
+							<div class="flip" id="flip">
+								<div class="flip-inner">
+									<div class="flip-face flip-front"><b>?</b><span>Your club</span></div>
+									<button class="flip-face flip-back" type="button" id="joinCard" tabindex="-1" aria-label="Open the result full size">
+										<img src="images/explorer/JOIN%20EXPLORER.png" alt="According to our calculations... you need to join Explorer!">
+									</button>
+								</div>
+							</div>
+							<button class="btn ghost again" type="button" id="again">Try another</button>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -895,7 +1590,7 @@
 
 	<footer class="wrap page-end">
 		<a class="pill" href="index.html#experience">&larr; Back to Experience</a>
-		<a class="pill" href="#">Back to top &uarr;</a>
+		<a class="pill" href="#launch">Back to the launch pad &uarr;</a>
 	</footer>
 
 	<div class="toast" id="toast" role="status"></div>
@@ -937,6 +1632,10 @@
 
 		const $ = (s, r = document) => r.querySelector(s);
 		const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+		const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+		const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+		const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+		const easeOut = t => 1 - Math.pow(1 - t, 3);
 		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let paused = reduce;
 
@@ -945,7 +1644,7 @@
 		probe.onerror = () => document.documentElement.classList.add('no-sheet');
 		probe.src = SHEET;
 
-		/* ---------- missing logo placeholders ---------- */
+		/* ---------- missing image placeholders ---------- */
 		function watchImg(img, onMissing) {
 			const bad = () => onMissing();
 			if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) bad();
@@ -959,7 +1658,7 @@
 		function showFacePh(img) {
 			const face = $('#face');
 			face.classList.toggle('missing', !!img.dataset.missing);
-			$('#facePh').textContent = 'Upload ' + img.getAttribute('src');
+			$('#facePh').textContent = 'Upload ' + decodeURI(img.getAttribute('src'));
 		}
 
 		/* ---------- motion toggle ---------- */
@@ -974,6 +1673,13 @@
 		}
 		if (reduce) setPaused(true);
 		mBtn.addEventListener('click', () => setPaused(!paused));
+
+		/* ---------- toast ---------- */
+		const toast = $('#toast'); let toastT = 0;
+		function say(msg) {
+			toast.textContent = msg; toast.classList.add('show');
+			clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1600);
+		}
 
 		/* =========================================================
 		   STARFIELD
@@ -1021,18 +1727,162 @@
 		function starFade() {
 			const max = document.documentElement.scrollHeight - innerHeight;
 			const p = max > 0 ? scrollY / max : 0;
-			sc.style.opacity = Math.max(0, Math.min(1, (0.92 - p) / 0.25)).toFixed(3);
+			sc.style.opacity = Math.max(0, Math.min(1, (0.93 - p) / 0.2)).toFixed(3);
 		}
 		sizeStars(); starFade();
 		addEventListener('scroll', starFade, { passive: true });
 
 		/* =========================================================
+		   LAUNCH
+		   ========================================================= */
+		const launch = $('#launch'), stage = $('#stage'), rocket = $('#rocket'), peeker = $('#peeker');
+		const skyEl = $('#sky'), groundEl = $('#ground'), cBack = $('#cloudsBack'), cFront = $('#cloudsFront');
+		const lCopy = $('#launchCopy'), cue = $('#cue'), countEl = $('#count'), altEl = $('#alt');
+		const altStops = $$('span', altEl);
+		const smokeC = $('#smoke'), smx = smokeC.getContext('2d');
+		let ignited = false, lpS = 0, mood = 'classic', smokeW = 0, smokeH = 0, SD = 1, launchVisible = true;
+		let puffs = [], streaks = [];
+		const countTimers = [];
+
+		// a soft round puff, drawn once and reused for all the smoke
+		const puffImg = document.createElement('canvas');
+		puffImg.width = puffImg.height = 64;
+		(() => {
+			const g = puffImg.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+			gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.55, 'rgba(236,232,255,.7)'); gr.addColorStop(1, 'rgba(220,214,250,0)');
+			g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+		})();
+
+		function sizeSmoke() {
+			SD = Math.min(1.5, window.devicePixelRatio || 1);
+			smokeW = stage.clientWidth; smokeH = stage.clientHeight;
+			smokeC.width = smokeW * SD; smokeC.height = smokeH * SD;
+			smx.setTransform(SD, 0, 0, SD, 0, 0);
+		}
+		sizeSmoke();
+
+		function launchProgress() {
+			const r = launch.getBoundingClientRect(), span = r.height - innerHeight;
+			launchVisible = r.bottom > 0;
+			return span > 0 ? clamp(-r.top / span) : 0;
+		}
+
+		function setMood(m) {
+			if (m === mood) return;
+			mood = m;
+			peeker.className = 'peeker stk s-' + m;
+		}
+
+		function ignite() {
+			if (ignited) return;
+			ignited = true;
+			countTimers.forEach(clearTimeout);
+			countEl.textContent = '';
+			stage.classList.add('ignited');
+			cue.classList.add('show');
+		}
+
+		// ✏️ EDIT: the countdown
+		function countdown() {
+			const steps = [['3', 900], ['2', 1700], ['1', 2500], ['Ignition!', 3300]];
+			steps.forEach(([txt, at], i) => countTimers.push(setTimeout(() => {
+				countEl.textContent = txt;
+				countEl.classList.toggle('word', i === steps.length - 1);
+				countEl.animate([{ transform: 'translate(-50%,-100%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-100%) scale(1.12)', opacity: 1, offset: .35 }, { transform: 'translate(-50%,-100%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-100%) scale(.9)', opacity: 0 }], { duration: 780, easing: 'ease-out', fill: 'forwards' });
+				if (i === steps.length - 1) ignite();
+			}, at)));
+		}
+		if (reduce) { /* stays still on the pad */ } else countdown();
+
+		// tap the rocket: the astronaut pops up and says hi
+		let popT = 0;
+		rocket.addEventListener('click', () => {
+			rocket.classList.add('popped');
+			clearTimeout(popT); popT = setTimeout(() => rocket.classList.remove('popped'), 2200);
+			if (!reduce) rocket.animate([{ translate: '0 0' }, { translate: '0 -10px' }, { translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+		});
+		$('#launchBtn').addEventListener('click', e => {
+			e.preventDefault();
+			$('#orbitSec').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+		});
+
+		function renderLaunch(dt, t) {
+			const target = launchProgress();
+			if (!launchVisible && lpS === target) return;
+			lpS += (target - lpS) * Math.min(1, dt / 16 * .16);
+			if (Math.abs(target - lpS) < .0006) lpS = target;
+			const p = reduce ? 0 : lpS, H = smokeH, k = paused ? 0 : dt / 16;
+			if (!ignited && p > .004) ignite();
+
+			const gy = H * 1.15 * easeIO(clamp(p / .7));
+			const climb = H * .16 * easeOut(clamp(p / .6)) + H * 1.4 * Math.pow(clamp((p - .64) / .36), 2.1);
+			const shakeAmt = ignited && !paused ? (.7 + 3.2 * smooth(.02, .12, p) * (1 - smooth(.35, .55, p))) : 0;
+			const sxv = (Math.random() - .5) * shakeAmt, syv = (Math.random() - .5) * shakeAmt * .6;
+
+			groundEl.style.transform = `translateY(${gy.toFixed(1)}px)`;
+			skyEl.style.opacity = (1 - smooth(.14, .62, p)).toFixed(3);
+			cBack.style.transform = `translateY(${(gy * .8).toFixed(1)}px)`;
+			cBack.style.opacity = (1 - smooth(.4, .66, p)).toFixed(3);
+			cFront.style.transform = `translateY(${(-H * .85 + p * H * 2.7).toFixed(1)}px)`;
+			cFront.style.opacity = (smooth(.12, .2, p) * (1 - smooth(.6, .78, p))).toFixed(3);
+			lCopy.style.opacity = (1 - smooth(0, .16, p)).toFixed(3);
+			lCopy.style.transform = `translateY(${(-p * 260).toFixed(1)}px)`;
+			lCopy.style.visibility = p > .17 ? 'hidden' : '';
+			rocket.style.transform = `translate(calc(-50% + ${sxv.toFixed(1)}px), ${(-climb + syv).toFixed(1)}px)`;
+			rocket.style.setProperty('--thrust', (ignited ? .55 + .8 * smooth(.01, .3, p) : 0).toFixed(3));
+			if (ignited) cue.classList.toggle('show', p < .03);
+			stage.classList.toggle('flying', p > .1);
+			setMood(p < .1 ? 'classic' : p < .7 ? 'ohno' : 'love');
+			altEl.style.setProperty('--fill', p.toFixed(3));
+			const stop = p < .2 ? 0 : p < .45 ? 1 : p < .8 ? 2 : 3;
+			altStops.forEach((s, i) => s.classList.toggle('on', i === stop));
+
+			/* smoke and speed lines */
+			smx.clearRect(0, 0, smokeW, smokeH);
+			if (reduce) return;
+			const nx = rocket.offsetLeft + sxv;
+			const ny = rocket.offsetTop + rocket.offsetHeight * .93 - climb;
+			if (ignited && k > 0 && puffs.length < 260) {
+				const onPad = p < .06;
+				const n = onPad ? 2 : 3;
+				for (let i = 0; i < n; i++) {
+					const side = Math.random() < .5 ? -1 : 1;
+					puffs.push(onPad
+						? { x: nx + side * Math.random() * 10, wy: ny - gy + 6, vx: side * (1.4 + Math.random() * 3.4), vy: -.2 - Math.random() * .9, r: 10 + Math.random() * 12, g: .35, life: 0, max: 120 + Math.random() * 90 }
+						: { x: nx + (Math.random() - .5) * 14, wy: ny - gy + 10, vx: (Math.random() - .5) * .8, vy: .4 + Math.random() * .8, r: 8 + Math.random() * 10, g: .28, life: 0, max: 80 + Math.random() * 50 });
+				}
+			}
+			for (let i = puffs.length - 1; i >= 0; i--) {
+				const q = puffs[i];
+				q.life += k; q.x += q.vx * k; q.wy += q.vy * k; q.vx *= Math.pow(.985, k); q.r += q.g * k;
+				const a = 1 - q.life / q.max;
+				if (a <= 0) { puffs.splice(i, 1); continue; }
+				const y = q.wy + gy;
+				if (y - q.r > smokeH + 40) continue;
+				smx.globalAlpha = a * .75;
+				smx.drawImage(puffImg, q.x - q.r, y - q.r, q.r * 2, q.r * 2);
+			}
+			const speed = smooth(.35, .55, p) * (1 - smooth(.92, 1, p));
+			if (speed > .01) {
+				if (!streaks.length) streaks = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random(), l: .04 + Math.random() * .08, v: .012 + Math.random() * .018 }));
+				smx.strokeStyle = '#ffffff'; smx.lineWidth = 1.4;
+				for (const s of streaks) {
+					s.y += s.v * k * (1 + speed);
+					if (s.y > 1.1) { s.y = -.1; s.x = Math.random(); }
+					smx.globalAlpha = .45 * speed;
+					smx.beginPath(); smx.moveTo(s.x * smokeW, s.y * smokeH); smx.lineTo(s.x * smokeW, (s.y - s.l) * smokeH); smx.stroke();
+				}
+			}
+			smx.globalAlpha = 1;
+		}
+
+		/* =========================================================
 		   ORBIT
 		   ========================================================= */
-		const orbit = $('#orbit');
+		const orbit = $('#orbit'), miniRocket = $('#miniRocket');
 		const RINGS = [
-			{ rx: .46, ry: .17, tilt: -14 * Math.PI / 180, speed: .00011, size: '' },
-			{ rx: .35, ry: .11, tilt: 16 * Math.PI / 180, speed: -.00016, size: 'small' }
+			{ rx: .46, ry: .17, tilt: -14 * Math.PI / 180, speed: .00011 },
+			{ rx: .35, ry: .11, tilt: 16 * Math.PI / 180, speed: -.00016 }
 		];
 		const sats = CREW.map((c, i) => {
 			const b = document.createElement('button');
@@ -1047,15 +1897,17 @@
 			return { el: b, ring: RINGS[i < 5 ? 0 : 1], phase: (i % 5) / 5 * Math.PI * 2 + (i < 5 ? 0 : .6) };
 		});
 		let hoverSat = false, orbitT = 0, lastT = 0, orbitVisible = true;
+		function ringPoint(R, th, W) {
+			const ex = Math.cos(th) * R.rx * W, ey = Math.sin(th) * R.ry * W;
+			return [W / 2 + ex * Math.cos(R.tilt) - ey * Math.sin(R.tilt), W / 2 + ex * Math.sin(R.tilt) + ey * Math.cos(R.tilt)];
+		}
 		function placeSats(dt) {
 			const W = orbit.clientWidth;
 			if (!paused && !hoverSat) orbitT += dt;
 			for (const s of sats) {
 				const R = s.ring;
 				const th = s.phase + orbitT * R.speed * 6;
-				const ex = Math.cos(th) * R.rx * W, ey = Math.sin(th) * R.ry * W;
-				const x = W / 2 + ex * Math.cos(R.tilt) - ey * Math.sin(R.tilt);
-				const y = W / 2 + ex * Math.sin(R.tilt) + ey * Math.cos(R.tilt);
+				const [x, y] = ringPoint(R, th, W);
 				const depth = Math.sin(th);                 // + = in front of the logo
 				const sc2 = .78 + .3 * (depth + 1) / 2;
 				const w = s.el.offsetWidth;
@@ -1063,6 +1915,14 @@
 				s.el.style.zIndex = depth > 0 ? 10 : 2;
 				s.el.style.opacity = depth > 0 ? 1 : .82;
 			}
+			// the little rocket flies a wider lap, nose first
+			const R = { rx: .52, ry: .24, tilt: -24 * Math.PI / 180 };
+			const th = 1.2 + orbitT * .0011;
+			const [x, y] = ringPoint(R, th, W), [x2, y2] = ringPoint(R, th + .01, W);
+			const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + 90;
+			const depth = Math.sin(th), mw = miniRocket.offsetWidth, mh = miniRocket.offsetHeight;
+			miniRocket.style.transform = `translate(${(x - mw / 2).toFixed(1)}px, ${(y - mh / 2).toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(.8 + .35 * (depth + 1) / 2).toFixed(3)})`;
+			miniRocket.style.zIndex = depth > 0 ? 11 : 1;
 		}
 
 		/* =========================================================
@@ -1086,12 +1946,12 @@
 		/* =========================================================
 		   SEASONS
 		   ========================================================= */
-		const stage = $('#seasonStage'), face = $('#face');
+		const stageS = $('#seasonStage'), face = $('#face');
 		let season = 'original';
 		function setSeason(s) {
 			if (s === season) return;
 			season = s;
-			stage.dataset.season = s;
+			stageS.dataset.season = s;
 			$$('.season-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.season === s));
 			const swap = () => {
 				$$('img.lg', face).forEach(img => img.classList.toggle('on', img.dataset.season === s));
@@ -1106,11 +1966,11 @@
 		}
 		$$('.season-btn').forEach(b => b.addEventListener('click', () => setSeason(b.dataset.season)));
 
-		/* particles: confetti dots / bats / snow */
+		/* particles: confetti dots / bats / snow / hearts */
 		const fc = $('#seasonFx'), fx = fc.getContext('2d');
 		let FW = 0, FH = 0, parts = [], stageVisible = false;
 		function sizeFx() {
-			const r = stage.getBoundingClientRect();
+			const r = stageS.getBoundingClientRect();
 			FW = r.width; FH = r.height;
 			fc.width = FW * DPR; fc.height = FH * DPR;
 			fx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1118,11 +1978,15 @@
 		function makePart(fresh) {
 			if (season === 'halloween') return { x: fresh ? Math.random() * FW : -30, y: FH * (.08 + Math.random() * .6), s: .9 + Math.random() * 1.3, v: .5 + Math.random() * .8, f: Math.random() * 6, a: Math.random() * 6 };
 			if (season === 'christmas') return { x: Math.random() * FW, y: fresh ? Math.random() * FH : -8, r: .8 + Math.random() * 2.4, v: .35 + Math.random() * .8, a: Math.random() * 6 };
+			if (season === 'valentine') {
+				const cols = ['#ff3d6e', '#ff7ab8', '#e8335f', '#ffc2d6', '#d22dc6'];
+				return { x: Math.random() * FW, y: fresh ? Math.random() * FH : FH + 20, s: .6 + Math.random() * 1.1, v: .3 + Math.random() * .6, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] };
+			}
 			const cols = ['#09cbeb', '#ffd915', '#d22dc6', '#7b5cd6'];
 			return { x: Math.random() * FW, y: fresh ? Math.random() * FH : FH + 10, r: 2 + Math.random() * 5, v: .15 + Math.random() * .35, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] };
 		}
 		function resetFx() {
-			const n = season === 'halloween' ? 9 : season === 'christmas' ? 90 : 26;
+			const n = season === 'halloween' ? 9 : season === 'christmas' ? 90 : season === 'valentine' ? 24 : 26;
 			parts = Array.from({ length: n }, () => makePart(true));
 		}
 		function bat(x, y, s, flap) {
@@ -1142,6 +2006,13 @@
 			fx.beginPath(); fx.moveTo(-1.3, -1.6); fx.lineTo(-1, -3.4); fx.lineTo(-.3, -2); fx.moveTo(1.3, -1.6); fx.lineTo(1, -3.4); fx.lineTo(.3, -2); fx.fill();
 			fx.restore();
 		}
+		function heartPath(ctx, x, y, s) {
+			ctx.beginPath();
+			ctx.moveTo(x, y + 3 * s);
+			ctx.bezierCurveTo(x - 7 * s, y - 2 * s, x - 4 * s, y - 8 * s, x, y - 4 * s);
+			ctx.bezierCurveTo(x + 4 * s, y - 8 * s, x + 7 * s, y - 2 * s, x, y + 3 * s);
+			ctx.closePath();
+		}
 		function drawFx(dt) {
 			fx.clearRect(0, 0, FW, FH);
 			const k = paused ? 0 : dt / 16;
@@ -1156,6 +2027,11 @@
 					fx.globalAlpha = .85; fx.fillStyle = '#fff';
 					fx.beginPath(); fx.arc(p.x + Math.sin(p.a) * 8, p.y, p.r, 0, Math.PI * 2); fx.fill();
 					if (p.y > FH + 10) parts[i] = makePart(false);
+				} else if (season === 'valentine') {
+					p.y -= p.v * k; p.a += .025 * k;
+					fx.globalAlpha = .8; fx.fillStyle = p.c;
+					heartPath(fx, p.x + Math.sin(p.a) * 14, p.y, p.s * 1.5); fx.fill();
+					if (p.y < -20) parts[i] = makePart(false);
 				} else {
 					p.y -= p.v * k; p.a += .015 * k;
 					fx.globalAlpha = .75; fx.fillStyle = p.c;
@@ -1170,11 +2046,6 @@
 		/* =========================================================
 		   PALETTE: copy hex
 		   ========================================================= */
-		const toast = $('#toast'); let toastT = 0;
-		function say(msg) {
-			toast.textContent = msg; toast.classList.add('show');
-			clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1600);
-		}
 		$$('.swatch').forEach(b => b.addEventListener('click', () => {
 			const hex = b.dataset.hex;
 			const done = () => say('Copied ' + hex);
@@ -1194,7 +2065,6 @@
 			b.addEventListener('click', () => pick(c.key));
 			closet.appendChild(b);
 		});
-		// rivets around the porthole
 		for (let i = 0; i < 16; i++) {
 			const a = i / 16 * Math.PI * 2, r = $('#porthole');
 			const d = document.createElement('i'); d.className = 'rivet';
@@ -1217,13 +2087,14 @@
 		}
 
 		/* =========================================================
-		   LIGHTBOX (sticker sheet, posts, weekly posters)
+		   LIGHTBOX (sticker sheet, posts, slides, posters)
 		   ========================================================= */
 		const lb = $('#lightbox'), lbImg = $('.lb-img', lb), lbCap = $('.lb-caption', lb);
 		let lbItems = [], lbI = 0, lastFocus = null, onStep = null;
 		function renderLb() { const it = lbItems[lbI]; lbImg.src = it.src; lbImg.alt = it.alt || ''; lbCap.textContent = it.cap || ''; }
 		function openLb(items, i, stepCb) {
-			lbItems = items; lbI = i; onStep = stepCb || null;
+			if (!items.length) return;
+			lbItems = items; lbI = Math.max(0, i); onStep = stepCb || null;
 			lb.classList.toggle('single', items.length < 2);
 			renderLb();
 			lastFocus = document.activeElement;
@@ -1267,6 +2138,175 @@
 		});
 
 		/* =========================================================
+		   MINUTES YAPPING · story player
+		   ========================================================= */
+		const story = $('#story'), wSlides = $$('.slide', story), barsEl = $('.bars', story), wCard = $('#wrapped');
+		const wShapes = $$('.w-shape', wCard), wCount = $('#wCount'), wPause = $('#wPause'), wReplay = $('#wReplay');
+		const W_DUR = 5200;   // ✏️ how long each slide stays up (milliseconds)
+		const W_COLS = ['#fe5ca7', '#ff6b20', '#c7f433', '#2b36e0', '#1e0b3a'];
+		// where the four shapes sit for each slide: [left %, top %, rotation, size]
+		const W_SPOTS = [
+			[[88, 8, 0, 1], [6, 92, -20, 1], [95, 78, 0, 1], [12, 10, 0, 1]],
+			[[8, 96, 0, 1.1], [92, 8, 30, 1], [4, 12, 0, .9], [90, 92, 0, 1.2]],
+			[[97, 50, 0, 1.15], [10, 6, -10, 1], [16, 94, 0, 1.1], [72, 4, 0, 1]],
+			[[2, 30, 0, 1], [88, 96, 18, 1.1], [92, 12, 0, 1], [30, 96, 0, 1]],
+			[[90, 96, 0, 1.2], [4, 52, 80, 1], [62, 4, 0, .9], [97, 30, 0, 1.3]],
+			[[12, 4, 0, 1.05], [96, 70, -30, 1], [4, 88, 0, 1.15], [50, 98, 0, 1]],
+			[[50, -6, 0, 1.2], [8, 80, 25, 1.1], [94, 90, 0, 1.2], [94, 14, 0, 1.4]]
+		];
+		let wi = 0, wEl = 0, wPlaying = !reduce, wInView = false, wHold = false, wDone = false;
+		const wBars = wSlides.map(() => { const s = document.createElement('span'); s.innerHTML = '<i></i>'; barsEl.appendChild(s); return $('i', s); });
+		const wMissing = new Set();
+		wSlides.forEach((img, i) => watchImg(img, () => { wMissing.add(i); if (i === wi) story.classList.add('is-missing'); }));
+
+		function wShow(i) {
+			wi = (i + wSlides.length) % wSlides.length;
+			wEl = 0; wDone = false; wReplay.hidden = true;
+			wSlides.forEach((s, j) => s.classList.toggle('on', j === wi));
+			wBars.forEach((b, j) => b.style.width = j < wi ? '100%' : '0%');
+			const s = wSlides[wi], bg = s.dataset.bg || '#1e0b3a';
+			wCard.style.setProperty('--wbg', bg);
+			wCard.style.setProperty('--wfg', s.dataset.fg || '#fff');
+			const cols = W_COLS.filter(c => c.toLowerCase() !== bg.toLowerCase());
+			const spots = W_SPOTS[wi % W_SPOTS.length];
+			wShapes.forEach((sh, k) => {
+				const [x, y, r, sc3] = spots[k];
+				sh.style.setProperty('--x', x + '%'); sh.style.setProperty('--y', y + '%');
+				sh.style.setProperty('--r', r + 'deg'); sh.style.setProperty('--s', sc3);
+				sh.style.setProperty('--c', cols[(k + wi) % cols.length]);
+			});
+			wCount.textContent = (wi + 1) + ' / ' + wSlides.length;
+			story.classList.toggle('is-missing', wMissing.has(wi));
+			$('#slideMissing').textContent = 'Upload ' + decodeURI(s.getAttribute('src'));
+		}
+		function wSetPlaying(on) {
+			wPlaying = on;
+			wPause.setAttribute('aria-pressed', !on);
+			$('span', wPause).textContent = on ? 'Pause' : 'Play';
+			wPause.querySelector('svg').innerHTML = on
+				? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
+				: '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>';
+			if (on && wDone) wShow(0);
+		}
+		function wTick(dt) {
+			if (!wPlaying || !wInView || wHold || wDone || paused) return;
+			wEl += dt;
+			wBars[wi].style.width = Math.min(100, wEl / W_DUR * 100) + '%';
+			if (wEl >= W_DUR) {
+				if (wi < wSlides.length - 1) wShow(wi + 1);
+				else { wDone = true; wReplay.hidden = false; }
+			}
+		}
+		function wGo(d) {
+			if (d > 0 && wi === wSlides.length - 1) { wBars[wi].style.width = '100%'; wDone = true; wReplay.hidden = false; return; }
+			wShow(wi + d < 0 ? 0 : wi + d);
+		}
+		// tap left / right, hold to pause, swipe on touch
+		let downAt = 0, downX = 0, swiped = false;
+		story.addEventListener('pointerdown', e => { downAt = performance.now(); downX = e.clientX; swiped = false; wHold = true; });
+		const release = e => {
+			if (!wHold) return;
+			wHold = false;
+			if (e && e.type === 'pointerup' && Math.abs(e.clientX - downX) > 45) { swiped = true; wGo(e.clientX < downX ? 1 : -1); }
+		};
+		story.addEventListener('pointerup', release);
+		story.addEventListener('pointerleave', release);
+		story.addEventListener('pointercancel', release);
+		const tapOk = () => !swiped && performance.now() - downAt < 350;
+		$('.tap.prev', story).addEventListener('click', e => { if (e.detail === 0 || tapOk()) wGo(-1); });
+		$('.tap.next', story).addEventListener('click', e => { if (e.detail === 0 || tapOk()) wGo(1); });
+		story.addEventListener('keydown', e => {
+			if (e.key === 'ArrowRight') { e.preventDefault(); wGo(1); }
+			if (e.key === 'ArrowLeft') { e.preventDefault(); wGo(-1); }
+		});
+		wReplay.addEventListener('click', e => { e.stopPropagation(); wShow(0); if (!wPlaying) wSetPlaying(true); });
+		wPause.addEventListener('click', () => wSetPlaying(!wPlaying));
+		$('#wFull').addEventListener('click', () => {
+			const ok = wSlides.map((s, i) => i).filter(i => !wMissing.has(i));
+			if (!ok.length) return say('Upload the Minutes Yapping slides first');
+			wSetPlaying(false);
+			openLb(ok.map(i => ({ src: wSlides[i].src, alt: wSlides[i].alt, cap: 'Minutes Yapping · ' + (i + 1) + ' / ' + wSlides.length })), Math.max(0, ok.indexOf(wi)), j => wShow(ok[j]));
+		});
+		if (reduce) wSetPlaying(false);
+		wShow(0);
+
+		/* =========================================================
+		   CLUB QUIZ · the calculator always comes to the same answer
+		   ========================================================= */
+		const flowCards = $$('.flow-card');
+		const flowItems = flowCards.map((c, i) => ({ src: $('img', c).src, alt: $('img', c).alt, cap: 'Flowchart ' + (i + 1) }));
+		flowCards.forEach((c, i) => {
+			const img = $('img', c);
+			c.dataset.missing = 'Upload ' + decodeURI(img.getAttribute('src'));
+			watchImg(img, () => c.classList.add('missing'));
+			c.addEventListener('click', () => {
+				const ok = flowCards.map((_, j) => j).filter(j => !flowCards[j].classList.contains('missing'));
+				if (!c.classList.contains('missing')) openLb(ok.map(j => flowItems[j]), ok.indexOf(i));
+			});
+		});
+		const lcd1 = $('#lcd1'), lcd2 = $('#lcd2'), keys = $$('.key'), flip = $('#flip'), result = $('#result'), joinCard = $('#joinCard');
+		// ✏️ EDIT: what the calculator screen says at the end (two lines)
+		const ANSWER = ['You need to', 'join Explorer♡'];
+		let calcBusy = false, joinMissing = false;
+		watchImg($('img', joinCard), () => { joinMissing = true; });
+		const wait = ms => new Promise(r => setTimeout(r, ms));
+		async function typeOut(el, text) {
+			el.textContent = '';
+			for (const ch of text) { el.textContent += ch; await wait(45); }
+		}
+		async function calculate(key) {
+			if (calcBusy) return;
+			calcBusy = true;
+			keys.forEach(k => { k.disabled = true; k.classList.toggle('picked', k === key); });
+			flip.classList.remove('open'); result.classList.remove('done');
+			joinCard.tabIndex = -1;
+			lcd1.textContent = key.textContent.trim();
+			lcd2.classList.remove('cur');
+			if (!reduce) {
+				const end = performance.now() + 1300;
+				while (performance.now() < end) {
+					lcd2.textContent = Array.from({ length: 10 }, (_, i) => i === 3 ? '.' : Math.floor(Math.random() * 10)).join('');
+					await wait(60);
+				}
+				lcd2.textContent = 'calculating...';
+				await wait(500);
+				await typeOut(lcd1, ANSWER[0]);
+				lcd2.classList.add('cur');
+				await typeOut(lcd2, ANSWER[1]);
+			} else {
+				lcd1.textContent = ANSWER[0]; lcd2.textContent = ANSWER[1]; lcd2.classList.add('cur');
+			}
+			await wait(reduce ? 0 : 250);
+			if (!joinMissing) { flip.classList.add('open'); joinCard.tabIndex = 0; }
+			result.classList.add('done');
+			heartsFrom(flip);
+			keys.forEach(k => k.disabled = false);
+			calcBusy = false;
+		}
+		keys.forEach(k => k.addEventListener('click', () => calculate(k)));
+		$('#again').addEventListener('click', () => {
+			flip.classList.remove('open'); result.classList.remove('done');
+			joinCard.tabIndex = -1;
+			keys.forEach(k => k.classList.remove('picked'));
+			lcd1.textContent = 'I think that'; lcd2.textContent = 'I am...'; lcd2.classList.add('cur');
+			keys[0].focus();
+		});
+		joinCard.addEventListener('click', () => openLb([{ src: $('img', joinCard).src, alt: $('img', joinCard).alt, cap: 'According to our calculations...' }], 0));
+		function heartsFrom(el) {
+			if (reduce) return;
+			const r = el.getBoundingClientRect(), cols = ['#ff7ab8', '#d22dc6', '#ffd915', '#09cbeb', '#e8335f'];
+			for (let i = 0; i < 16; i++) {
+				const h = document.createElement('span');
+				h.className = 'heart-pop';
+				h.innerHTML = `<svg viewBox="0 0 24 24"><path fill="${cols[i % cols.length]}" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>`;
+				h.style.left = (r.left + r.width / 2) + 'px'; h.style.top = (r.top + r.height / 2) + 'px';
+				document.body.appendChild(h);
+				const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 110;
+				h.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d - 40}px) scale(${.8 + Math.random() * .8}) rotate(${Math.random() * 60 - 30}deg)`, opacity: 0 }], { duration: 1000 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' }).onfinish = () => h.remove();
+			}
+		}
+
+		/* =========================================================
 		   WEEKLY CAROUSEL
 		   ========================================================= */
 		const track = $('.wk-track'), slides = $$('.wk-slide', track), dotsWrap = $('.wk-dots');
@@ -1297,7 +2337,7 @@
 			const s = slides[i];
 			track.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
 		}
-		function update() {
+		function updateWeekly() {
 			const c = track.scrollLeft + track.clientWidth / 2;
 			let best = 0, bd = Infinity;
 			slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } });
@@ -1307,7 +2347,7 @@
 			prevBtn.disabled = best === 0; nextBtn.disabled = best === slides.length - 1;
 		}
 		let raf2;
-		track.addEventListener('scroll', () => { cancelAnimationFrame(raf2); raf2 = requestAnimationFrame(update); }, { passive: true });
+		track.addEventListener('scroll', () => { cancelAnimationFrame(raf2); raf2 = requestAnimationFrame(updateWeekly); }, { passive: true });
 		prevBtn.addEventListener('click', () => goTo(cur - 1));
 		nextBtn.addEventListener('click', () => goTo(cur + 1));
 		track.addEventListener('keydown', e => {
@@ -1315,7 +2355,7 @@
 			if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
 			if (e.key === 'Enter') openWeekly(cur);
 		});
-		update();
+		updateWeekly();
 
 		/* =========================================================
 		   VISIBILITY + MAIN LOOP
@@ -1323,21 +2363,25 @@
 		if ('IntersectionObserver' in window) {
 			new IntersectionObserver(es => es.forEach(e => {
 				if (e.target === orbit) orbitVisible = e.isIntersecting;
-				if (e.target === stage) stageVisible = e.isIntersecting;
+				if (e.target === stageS) stageVisible = e.isIntersecting;
+				if (e.target === story) wInView = e.isIntersecting;
 				if (e.target === fan && e.isIntersecting) fan.classList.add('dealt');
-			}), { threshold: .15 }).observe(orbit);
+			}), { threshold: .2 }).observe(orbit);
 			const io2 = new IntersectionObserver(es => es.forEach(e => {
-				if (e.target === stage) stageVisible = e.isIntersecting;
+				if (e.target === stageS) stageVisible = e.isIntersecting;
+				if (e.target === story) wInView = e.isIntersecting;
 				if (e.target === fan && e.isIntersecting) { fan.classList.add('dealt'); io2.unobserve(fan); }
-			}), { threshold: .2 });
-			io2.observe(stage); io2.observe(fan);
-		} else { stageVisible = true; fan.classList.add('dealt'); }
+			}), { threshold: .35 });
+			io2.observe(stageS); io2.observe(fan); io2.observe(story);
+		} else { stageVisible = true; wInView = true; fan.classList.add('dealt'); }
 
 		function loop(t) {
 			const dt = Math.min(50, t - (lastT || t)); lastT = t;
 			drawStars(t);
+			renderLaunch(dt || 16, t);
 			if (orbitVisible) placeSats(dt);
 			if (stageVisible) drawFx(dt);
+			wTick(dt);
 			requestAnimationFrame(loop);
 		}
 		requestAnimationFrame(loop);
@@ -1345,8 +2389,10 @@
 		let rz = 0;
 		addEventListener('resize', () => {
 			clearTimeout(rz);
-			rz = setTimeout(() => { sizeStars(); sizeFx(); resetFx(); update(); placeRider(); starFade(); }, 150);
+			rz = setTimeout(() => { sizeStars(); sizeFx(); resetFx(); sizeSmoke(); updateWeekly(); placeRider(); starFade(); }, 150);
 		});
+		// coming back with the browser's back button: put things back as they were
+		addEventListener('pageshow', e => { if (e.persisted) { lastT = 0; } });
 	})();
 	</script>
 </body>
